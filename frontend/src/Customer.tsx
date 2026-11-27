@@ -1,0 +1,644 @@
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import {
+  AudioLines,
+  Check,
+  CircleAlert,
+  Keyboard,
+  Mic,
+  Minus,
+  Plus,
+  Send,
+  ShieldCheck,
+  ShoppingBag,
+  Sparkles,
+  Square,
+  Trash2,
+  Volume2,
+  VolumeX,
+  X,
+} from 'lucide-react'
+import {
+  ApiError,
+  api,
+  json,
+  money,
+  type Capability,
+  type Cart,
+  type Item,
+  type Lang,
+  type Menu,
+  type Order,
+  type Reply,
+  type Transcript,
+} from './data'
+import { hasCopy, t } from './i18n'
+import { ItemCard, MenuTitle, StatusPill } from './components'
+import { browserSpeechAvailable, useVoice } from './useVoice'
+
+const empty: Cart = { items: [], version: 0, total_paise: 0, requires_confirmation: false }
+const formatError = (error: unknown, lang: Lang) =>
+  error instanceof ApiError
+    ? hasCopy(error.code)
+      ? t(lang, error.code)
+      : lang === 'en-IN'
+        ? error.message
+        : t(lang, 'generic')
+    : t(lang, 'generic')
+
+export default function Customer({ lang }: { lang: Lang }) {
+  const [params] = useSearchParams()
+  const code = params.get('table') ?? '4'
+  const valid = /^(?:[1-9]|1[0-2])$/.test(code)
+  return valid ? (
+    <TableOrder key={code} table={Number(code)} lang={lang} />
+  ) : (
+    <main className="shell standalone">
+      <p role="alert">{t(lang, 'invalidTable')}</p>
+      <Link className="primary" to="/?table=4">
+        {t(lang, 'defaultTable')}
+      </Link>
+    </main>
+  )
+}
+
+function TableOrder({ table, lang }: { table: number; lang: Lang }) {
+  const [menu, setMenu] = useState<Menu | null>(null)
+  const [cap, setCap] = useState<Capability | null>(null)
+  const [session, setSession] = useState('')
+  const [cart, setCart] = useState<Cart>(empty)
+  const [order, setOrder] = useState<Order | null>(null)
+  const [replies, setReplies] = useState<Reply[]>([])
+  const [category, setCategory] = useState('')
+  const [external, setExternal] = useState(false)
+  const [draft, setDraft] = useState('')
+  const [textOpen, setTextOpen] = useState(false)
+  const [review, setReview] = useState('')
+  const [error, setError] = useState<unknown>(null)
+  const [init, setInit] = useState(0)
+  const [busy, setBusy] = useState(false)
+  const action = useRef(false)
+  const input = useRef<HTMLInputElement>(null)
+  const key = `dineflow-table-${table}`
+  const latest = replies.at(-1)
+  const words = (key: Parameters<typeof t>[1]) => t(lang, key)
+
+  useEffect(() => {
+    let alive = true
+    async function loadSession() {
+      try {
+        const existing = sessionStorage.getItem(key)
+        if (existing) {
+          try {
+            const recovered = await api<Cart & { order: Order | null; table_number: number }>(
+              `/sessions/${existing}/cart`,
+            )
+            if (recovered.table_number === table) {
+              if (alive) {
+                setCart(recovered)
+                setOrder(recovered.order)
+                setSession(existing)
+              }
+              return
+            }
+          } catch (e) {
+            if (!(e instanceof ApiError) || (e.status !== 404 && e.status !== 422)) throw e
+          }
+        }
+        const created = await api<{ session_id: string; cart: Cart }>(
+          '/sessions',
+          json('POST', { table_number: table, language: lang }),
+        )
+        if (alive) {
+          sessionStorage.setItem(key, created.session_id)
+          setCart(created.cart)
+          setSession(created.session_id)
+        }
+      } catch (e) {
+        if (alive) setError(e)
+      }
+    }
+    void loadSession()
+    const getMenu = () =>
+      api<Menu>('/restaurants/1/menu').then((data) => {
+        if (alive) setMenu(data)
+      })
+    void getMenu().catch((e) => {
+      if (alive) setError(e)
+    })
+    const refresh = () => {
+      void api<Capability>('/capabilities')
+        .then((data) => {
+          if (alive) setCap(data)
+        })
+        .catch(() => {})
+      void getMenu().catch(() => {})
+    }
+    void api<Capability>('/capabilities')
+      .then((data) => {
+        if (alive) setCap(data)
+      })
+      .catch(() => {})
+    const timer = setInterval(refresh, 5000)
+    return () => {
+      alive = false
+      clearInterval(timer)
+    }
+    // Changing the display language preserves the table's session and cart.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, table, init])
+
+  const orderId = order?.id
+  useEffect(() => {
+    if (!orderId) return
+    let alive = true
+    const refresh = () =>
+      api<Order>(`/orders/${orderId}`)
+        .then((data) => {
+          if (alive) setOrder(data)
+        })
+        .catch(() => {})
+    const timer = setInterval(refresh, 2500)
+    return () => {
+      alive = false
+      clearInterval(timer)
+    }
+  }, [orderId])
+
+  async function send(text: string, source: 'local' | 'browser' | 'text' = 'text', confirmed = false) {
+    if (action.current || !session || !text.trim()) return
+    action.current = true
+    setBusy(true)
+    setError(null)
+    try {
+      const result = await api<Reply>(
+        '/conversations/message',
+        json('POST', {
+          session_id: session,
+          text: text.trim(),
+          language: lang,
+          source,
+          confirmation_confident: confirmed,
+        }),
+      )
+      setCart(result.cart)
+      if (result.order) setOrder(result.order)
+      setReplies((old) => [...old.slice(-19), result])
+      setReview('')
+      setDraft('')
+      voice.speak(result.assistant_message)
+    } catch (e) {
+      if (e instanceof ApiError && e.code === 'uncertain_confirmation') showDraft(text)
+      else setError(e)
+    } finally {
+      action.current = false
+      setBusy(false)
+      voice.complete()
+    }
+  }
+
+  function showDraft(text: string) {
+    setReview(text)
+    setDraft(text)
+    setTextOpen(true)
+  }
+
+  const voice = useVoice(lang, cap, async (value: Transcript, source) => {
+    if (value.needs_review) {
+      showDraft(value.transcript)
+      voice.complete()
+      return
+    }
+    await send(value.transcript, source, value.confirmation_confident)
+  })
+
+  useEffect(() => {
+    voice.cancel()
+    setReview('')
+  }, [lang, voice.cancel])
+  const working = ['requesting', 'listening', 'processing'].includes(voice.phase)
+  const blocked = !session || busy || working
+  const visible = menu?.items.filter((item) => !category || item.category === category) ?? []
+  const recommendations =
+    latest?.recommended_items.map((item) => menu?.items.find((current) => current.id === item.id) ?? item) ??
+    []
+  const voiceLabel = (
+    {
+      ready: 'mic',
+      requesting: 'requesting',
+      listening: 'listening',
+      processing: 'processing',
+      responding: 'responding',
+      error: 'retry',
+    } as const
+  )[voice.phase]
+  const count = cart.items.reduce((sum, i) => sum + i.quantity, 0)
+
+  async function changeCart(path: string, method: string, body?: unknown) {
+    if (action.current || blocked) return
+    action.current = true
+    setBusy(true)
+    setError(null)
+    try {
+      setCart(await api<Cart>(`/sessions/${session}/cart/items${path}`, json(method, body)))
+    } catch (e) {
+      setError(e)
+    } finally {
+      action.current = false
+      setBusy(false)
+    }
+  }
+  const add = (id: string) => void changeCart('', 'POST', { item_id: id })
+  function formSubmit(event: FormEvent) {
+    event.preventDefault()
+    if (!blocked) void send(draft)
+  }
+  function openText(text = '') {
+    if (text) setDraft(text)
+    setTextOpen(true)
+    requestAnimationFrame(() => input.current?.focus())
+  }
+
+  return (
+    <main className="shell customer">
+      <section className="hero">
+        <div className="hero-copy">
+          <p>{words('welcome')}</p>
+          <h1>{words('restaurant')}</h1>
+          <div className="hero-meta">
+            <span className="table-badge">
+              {words('table')} {String(table).padStart(2, '0')}
+            </span>
+            <span>{words('demo')}</span>
+          </div>
+        </div>
+      </section>
+      <div className="order-grid">
+        <section aria-labelledby="voice-title" className="panel voice-panel">
+          <div className="panel-head">
+            <div className="section-title">
+              <span className="tile">
+                <AudioLines size={23} />
+              </span>
+              <div>
+                <h2 id="voice-title">{words('assistant')}</h2>
+                <p>{words('assistantIntro')}</p>
+              </div>
+            </div>
+            <button
+              className="icon-button mute"
+              type="button"
+              onClick={voice.toggleMute}
+              aria-label={words(voice.muted ? 'unmute' : 'mute')}
+              title={words(voice.muted ? 'unmute' : 'mute')}
+            >
+              {voice.muted ? <VolumeX size={20} /> : <Volume2 size={20} />}
+            </button>
+          </div>
+          <div className={`voice-stage phase-${voice.phase}`}>
+            <span className="speech-badge">
+              <i className={cap?.speech.available && !external ? 'online' : ''} />
+              {words(external ? 'browser' : 'local')}
+            </span>
+            <button
+              type="button"
+              className="microphone"
+              disabled={!session || busy || ['requesting', 'processing'].includes(voice.phase)}
+              onClick={() => {
+                setError(null)
+                void voice.start(external)
+              }}
+              aria-label={words(voice.phase === 'listening' ? 'submitAudio' : voiceLabel)}
+            >
+              {voice.phase === 'listening' ? (
+                <Square size={26} fill="currentColor" />
+              ) : voice.phase === 'processing' ? (
+                <span className="spinner" />
+              ) : (
+                <Mic size={33} />
+              )}
+            </button>
+            <strong role="status">
+              {voice.progress !== null && voice.phase === 'processing'
+                ? `${words('uploading')} ${voice.progress}%`
+                : words(voiceLabel)}
+              {voice.phase === 'listening' && ` · 0:${String(voice.elapsed).padStart(2, '0')}`}
+            </strong>
+            <p>{words('tap')}</p>
+            {working && !busy && (
+              <button type="button" className="plain control-small" onClick={voice.cancel}>
+                <X size={15} />
+                {words('cancel')}
+              </button>
+            )}
+            {voice.phase === 'responding' && (
+              <button type="button" className="plain control-small" onClick={voice.stopSpeech}>
+                {words('stop')}
+              </button>
+            )}
+          </div>
+          {(voice.error || error || (cap && !cap.speech.available && !external)) && (
+            <div className="notice" role="alert">
+              <CircleAlert size={17} />
+              <div>
+                {voice.error && hasCopy(voice.error)
+                  ? words(voice.error)
+                  : error
+                    ? formatError(error, lang)
+                    : words('speech_unavailable')}
+                {!error && cap && !cap.speech.available && lang === 'en-IN' && (
+                  <small>{cap.speech.message}</small>
+                )}
+                {Boolean(error) && (!menu || !session) && (
+                  <button
+                    className="plain"
+                    onClick={() => {
+                      setError(null)
+                      setInit((i) => i + 1)
+                    }}
+                  >
+                    {words('retry')}
+                  </button>
+                )}
+              </div>
+            </div>
+          )}
+          {latest && (
+            <div className="latest" aria-live="polite">
+              <div className="transcript">
+                <span>{words('transcript')}</span>
+                <p>{latest.transcript}</p>
+                <button className="plain" type="button" disabled={blocked} onClick={() => openText()}>
+                  {words('typeCorrection')}
+                </button>
+              </div>
+              <div className="answer">
+                <AudioLines size={19} />
+                <p>{latest.assistant_message}</p>
+                <button
+                  type="button"
+                  className="icon-button"
+                  disabled={working}
+                  aria-label={words('replay')}
+                  onClick={() => voice.speak(latest.assistant_message, true)}
+                >
+                  <Volume2 size={18} />
+                </button>
+              </div>
+            </div>
+          )}
+          {replies.length > 1 && (
+            <details className="history">
+              <summary>{words('conversation')}</summary>
+              {replies.slice(0, -1).map((reply, i) => (
+                <div key={i}>
+                  <strong>{reply.transcript}</strong>
+                  <p>{reply.assistant_message}</p>
+                </div>
+              ))}
+            </details>
+          )}
+          {voice.noVoice && latest && <p className="microcopy">{words('noVoice')}</p>}
+          <div className="prompt-row">
+            <span>
+              <Sparkles size={15} />
+              {words('prompts')}
+            </span>
+            {(['vegetarianPrompt', 'dosaPrompt', 'totalPrompt'] as const).map((prompt) => (
+              <button
+                type="button"
+                className="prompt"
+                key={prompt}
+                disabled={blocked}
+                onClick={() => openText(words(prompt))}
+              >
+                {words(prompt)}
+              </button>
+            ))}
+          </div>
+          {review && (
+            <div className="notice" role="status">
+              <CircleAlert size={17} />
+              <div>
+                {words('reviewTranscript')}
+                <small>{review}</small>
+              </div>
+            </div>
+          )}
+          <div className="voice-footer">
+            <button
+              type="button"
+              className="plain"
+              aria-expanded={textOpen}
+              onClick={() => (textOpen ? setTextOpen(false) : openText())}
+            >
+              <Keyboard size={18} />
+              {words('type')}
+            </button>
+            <span>
+              <ShieldCheck size={16} />
+              {words(external ? 'consent' : 'privacy')}
+            </span>
+          </div>
+          {textOpen && (
+            <form className="text-form" onSubmit={formSubmit}>
+              <input
+                ref={input}
+                value={draft}
+                onChange={(e) => setDraft(e.target.value)}
+                placeholder={words('typeHint')}
+                aria-label={words('typeHint')}
+                maxLength={500}
+              />
+              <button
+                className="primary"
+                type="submit"
+                disabled={blocked || !draft.trim()}
+                aria-label={words('send')}
+              >
+                <Send size={18} />
+              </button>
+            </form>
+          )}
+          {browserSpeechAvailable && (
+            <details className="external">
+              <summary>{words('external')}</summary>
+              <label>
+                <input
+                  type="checkbox"
+                  checked={external}
+                  disabled={working}
+                  onChange={(e) => {
+                    voice.cancel()
+                    setExternal(e.target.checked)
+                  }}
+                />
+                {words('consent')}
+              </label>
+            </details>
+          )}
+        </section>
+
+        <aside aria-labelledby="cart-title" className="panel cart-panel">
+          <div className="panel-head">
+            <div className="section-title">
+              <span className="tile">
+                <ShoppingBag size={21} />
+              </span>
+              <h2 id="cart-title">{words('cart')}</h2>
+            </div>
+            <span className="count">{count}</span>
+          </div>
+          {!count ? (
+            <div className="empty-cart">
+              <span>
+                <ShoppingBag size={26} />
+              </span>
+              <strong>{words('empty')}</strong>
+              <p>{words('emptyHint')}</p>
+            </div>
+          ) : (
+            <ul className="cart-lines">
+              {cart.items.map((item) => (
+                <li key={item.id}>
+                  <div>
+                    <strong>{item.names[lang]}</strong>
+                    {item.instruction && <small>{words(item.instruction)}</small>}
+                    {!item.available && <small>{words('unavailable')}</small>}
+                    <div className="stepper">
+                      <button
+                        type="button"
+                        disabled={blocked}
+                        aria-label={words(item.quantity > 1 ? 'less' : 'remove')}
+                        onClick={() =>
+                          void changeCart(
+                            '/' + item.id,
+                            item.quantity === 1 ? 'DELETE' : 'PATCH',
+                            item.quantity > 1 ? { quantity: item.quantity - 1 } : undefined,
+                          )
+                        }
+                      >
+                        {item.quantity > 1 ? <Minus size={14} /> : <Trash2 size={14} />}
+                      </button>
+                      <span>{item.quantity}</span>
+                      <button
+                        type="button"
+                        disabled={blocked || item.quantity >= 20 || !item.available}
+                        aria-label={words('more')}
+                        onClick={() =>
+                          void changeCart('/' + item.id, 'PATCH', { quantity: item.quantity + 1 })
+                        }
+                      >
+                        <Plus size={14} />
+                      </button>
+                    </div>
+                  </div>
+                  <strong>{money(item.line_total_paise, lang)}</strong>
+                </li>
+              ))}
+            </ul>
+          )}
+          <div className="totals">
+            <p>
+              <span>{words('subtotal')}</span>
+              <span>{money(cart.total_paise, lang)}</span>
+            </p>
+            <p>
+              <strong>{words('total')}</strong>
+              <strong>{money(cart.total_paise, lang)}</strong>
+            </p>
+            <small>{words('inclusive')}</small>
+          </div>
+          {cart.requires_confirmation ? (
+            <div className="confirmation">
+              <strong>{words('pending')}</strong>
+              <div>
+                <button
+                  className="primary"
+                  type="button"
+                  disabled={blocked}
+                  onClick={() => void send(words('confirm'))}
+                >
+                  {words('confirm')}
+                </button>
+                <button
+                  className="plain"
+                  type="button"
+                  disabled={blocked}
+                  onClick={() => void send(words('cancelCommand'))}
+                >
+                  {words('cancel')}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <button
+              className="primary review-button"
+              type="button"
+              disabled={!count || blocked}
+              onClick={() => void send(words('reviewCommand'))}
+            >
+              {words('review')}
+            </button>
+          )}
+          {order && (
+            <div className="placed" aria-live="polite">
+              <div>
+                <Check size={18} />
+                <strong>
+                  {words('placed')} · {order.number}
+                </strong>
+              </div>
+              <StatusPill status={order.status} lang={lang} />
+              <Link to={`/order/${order.id}`}>{words('track')}</Link>
+            </div>
+          )}
+        </aside>
+      </div>
+      {recommendations.length > 0 && (
+        <section className="menu-section">
+          <MenuTitle>
+            <h2>{words('recommendations')}</h2>
+          </MenuTitle>
+          <div className="menu-grid">
+            {recommendations.map((item: Item) => (
+              <ItemCard key={item.id} item={item} lang={lang} disabled={blocked} add={add} />
+            ))}
+          </div>
+        </section>
+      )}
+      <section className="menu-section" aria-labelledby="menu-title">
+        <MenuTitle>
+          <div>
+            <h2 id="menu-title">{words('browse')}</h2>
+            <p>{words('menuIntro')}</p>
+          </div>
+        </MenuTitle>
+        <div className="filters" aria-label={words('browse')}>
+          <button type="button" aria-pressed={!category} onClick={() => setCategory('')}>
+            {words('all')}
+          </button>
+          {menu?.categories.map((c) => (
+            <button
+              type="button"
+              key={c.id}
+              aria-pressed={category === c.id}
+              onClick={() => setCategory(c.id)}
+            >
+              {c.names[lang]}
+            </button>
+          ))}
+        </div>
+        {!menu && !error ? (
+          <p role="status">{words('loading')}</p>
+        ) : (
+          <div className="menu-grid">
+            {visible.map((item) => (
+              <ItemCard key={item.id} item={item} lang={lang} disabled={blocked} add={add} />
+            ))}
+          </div>
+        )}
+      </section>
+    </main>
+  )
+}

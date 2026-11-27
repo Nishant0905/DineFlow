@@ -1,0 +1,18 @@
+name: dineflow
+
+services:
+  dineflow:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      STT_PROVIDER: ${STT_PROVIDER:-local}
+      WHISPER_THREADS: ${WHISPER_THREADS:-4}
+      MAX_AUDIO_SECONDS: ${MAX_AUDIO_SECONDS:-30}
+      MAX_AUDIO_MB: ${MAX_AUDIO_MB:-10}
+      STT_TIMEOUT: ${STT_TIMEOUT:-60}
+    volumes:
+      - dineflow_data:/data
+volumes:
+  dineflow_data:

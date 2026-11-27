@@ -1,0 +1,194 @@
+import asyncio
+import contextlib
+import logging
+import math
+import re
+import shutil
+import unicodedata
+import wave
+from array import array
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from typing import Protocol
+
+import httpx
+
+log = logging.getLogger("uvicorn.error")
+LANGUAGES = {"en-IN": "en", "hi-IN": "hi", "kn-IN": "kn"}
+
+
+class SpeechProblem(Exception):
+    def __init__(self, status, code, detail):
+        super().__init__(detail)
+        self.status, self.code = status, code
+
+
+class SpeechProvider(Protocol):
+    async def start(self): ...
+    async def close(self): ...
+    def capability(self) -> dict: ...
+    async def transcribe(self, audio: bytes, language: str) -> dict: ...
+
+
+class LocalWhisper:
+    def __init__(self, settings):
+        self.settings = settings
+        self.process = None
+        self.worker = asyncio.Lock()
+        self.startup = None
+        self.client = httpx.AsyncClient(base_url=f"http://127.0.0.1:{settings.port}",
+                                        trust_env=False, timeout=settings.timeout)
+        self.ready = False
+        self.detail = "Local speech is starting."
+
+    def capability(self):
+        running = self.process is not None and self.process.returncode is None
+        return {"provider": self.settings.provider, "available": self.ready and running,
+                "message": self.detail if running or not self.ready else "Local speech stopped."}
+
+    async def start(self):
+        if self.settings.provider != "local":
+            self.detail = ("Local speech is disabled." if self.settings.provider == "disabled"
+                           else "Unsupported speech provider. Set STT_PROVIDER=local for offline speech.")
+            log.info(self.detail)
+            return
+        if not shutil.which(self.settings.binary) or not self.settings.model.is_file() or not shutil.which("ffmpeg"):
+            self.detail = "Local speech requires whisper-server, the multilingual model and FFmpeg."
+            log.warning(self.detail)
+            return
+        self.startup = asyncio.create_task(self._launch())
+
+    async def _launch(self):
+        self.ready = False
+        self.detail = "Local speech is starting."
+        try:
+            self.process = await asyncio.create_subprocess_exec(
+                self.settings.binary, "--host", "127.0.0.1", "--port", str(self.settings.port),
+                "-m", str(self.settings.model.resolve()), "-t", str(self.settings.threads), "--no-gpu", "--suppress-nst",
+                stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL,
+            )
+            for _ in range(60):
+                if self.process.returncode is not None:
+                    break
+                with contextlib.suppress(httpx.HTTPError):
+                    response = await self.client.get("/", timeout=.3)
+                    if response.is_success and self.process.returncode is None:
+                        self.ready, self.detail = True, "Local multilingual Whisper is ready."
+                        log.info(self.detail)
+                        return
+                await asyncio.sleep(.25)
+        except OSError:
+            pass
+        self.detail = "Local Whisper could not load. Check its executable, model and port."
+        log.warning(self.detail)
+        await self._stop_process()
+
+    async def _stop_process(self):
+        self.ready = False
+        if self.process and self.process.returncode is None:
+            with contextlib.suppress(ProcessLookupError):
+                self.process.kill()
+            await self.process.wait()
+
+    async def close(self):
+        if self.startup:
+            self.startup.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await self.startup
+        await self._stop_process()
+        await self.client.aclose()
+
+    async def _convert(self, audio, folder):
+        source = Path(folder) / "upload"
+        normalized = Path(folder) / "audio.wav"
+        source.write_bytes(audio)
+        proc = await asyncio.create_subprocess_exec(
+            "ffmpeg", "-nostdin", "-hide_banner", "-v", "error", "-protocol_whitelist", "file,pipe",
+            "-f", self._format(audio), "-i", str(source), "-map", "0:a:0",
+            "-t", str(self.settings.max_seconds + 1), "-vn", "-ac", "1", "-ar", "16000",
+            "-c:a", "pcm_s16le", str(normalized),
+            stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL,
+        )
+        try:
+            result = await asyncio.wait_for(proc.wait(), 12)
+        except (TimeoutError, asyncio.CancelledError) as exc:
+            with contextlib.suppress(ProcessLookupError):
+                proc.kill()
+            await proc.wait()
+            if isinstance(exc, asyncio.CancelledError):
+                raise
+            raise SpeechProblem(504, "audio_timeout", "Audio conversion timed out.") from exc
+        if result:
+            raise SpeechProblem(422, "invalid_audio", "The audio was damaged or contained no audio track.")
+        with wave.open(str(normalized)) as wav:
+            frames = wav.getnframes()
+            if frames > self.settings.max_seconds * 16000:
+                raise SpeechProblem(422, "audio_duration", "This recording exceeded the time limit.")
+            samples = array("h", wav.readframes(frames))
+        rms = math.sqrt(sum(n*n for n in samples) / max(1, frames))
+        if frames < 4000 or rms < 45:
+            raise SpeechProblem(422, "no_speech", "No clear speech was detected. Please try again.")
+        return normalized.read_bytes()
+
+    @staticmethod
+    def _format(audio):
+        if audio.startswith(b"\x1a\x45\xdf\xa3"):
+            return "matroska"
+        if audio.startswith(b"RIFF") and audio[8:12] == b"WAVE":
+            return "wav"
+        if audio[4:8] == b"ftyp":
+            return "mov"
+        if audio.startswith(b"OggS"):
+            return "ogg"
+        raise SpeechProblem(415, "audio_format", "Use WebM, MP4, Ogg or WAV audio.")
+
+    async def transcribe(self, audio, language):
+        self._format(audio)
+        if not self.capability()["available"]:
+            raise SpeechProblem(503, "speech_unavailable", self.capability()["message"])
+        if self.worker.locked():
+            raise SpeechProblem(429, "speech_busy", "Local speech is busy. Please try again shortly.")
+        async with self.worker:
+            with TemporaryDirectory(prefix="dineflow-audio-") as folder:
+                normalized = await self._convert(audio, folder)
+                try:
+                    result = await self.client.post("/inference", files={
+                        "file": ("audio.wav", normalized, "audio/wav"),
+                        "language": (None, LANGUAGES[language]),
+                        "response_format": (None, "verbose_json"),
+                        "temperature": (None, "0"),
+                        "temperature_inc": (None, "0"),
+                        "suppress_non_speech": (None, "true"),
+                    })
+                    result.raise_for_status()
+                    data = result.json()
+                except httpx.TimeoutException as exc:
+                    await self._stop_process()
+                    await self.start()
+                    raise SpeechProblem(504, "speech_timeout", "Transcription timed out. Try a shorter recording.") from exc
+                except (httpx.HTTPError, ValueError) as exc:
+                    raise SpeechProblem(503, "speech_failed", "Local transcription failed. Please try again.") from exc
+        return analyze_transcript(data, language)
+
+
+def analyze_transcript(data, language):
+    all_segments = data.get("segments", [])
+    segments = [s for s in all_segments if s.get("no_speech_prob", 1) < .6]
+    transcript = " ".join(s.get("text", "").strip() for s in segments).strip()
+    if len(transcript) > 500:
+        raise SpeechProblem(422, "long_transcript", "Try a shorter request.")
+    if not re.search(r"[^\W\d_]", transcript, re.UNICODE) or re.fullmatch(r"[\[(].*[\])]", transcript):
+        raise SpeechProblem(422, "no_speech", "No clear speech was detected. Please try again.")
+
+    # Accept the selected native script and Latin menu names or transliterations.
+    scripts = {"en-IN": ("LATIN",), "hi-IN": ("LATIN", "DEVANAGARI"), "kn-IN": ("LATIN", "KANNADA")}[language]
+    letters = [unicodedata.name(char, "") for char in transcript if char.isalpha()]
+    expected_script = letters and sum(name.startswith(scripts) for name in letters) / len(letters) >= .8
+    probabilities = [w["probability"] for s in segments for w in s.get("words", [])
+                     if w.get("word", "").strip() and isinstance(w.get("probability"), (int, float))]
+    mean = sum(probabilities) / len(probabilities) if probabilities else 0
+    # Review unexpected script or uncertain decoding. Final consent requires a higher threshold.
+    confident = bool(expected_script and "�" not in transcript and mean >= .58 and min(probabilities) >= .08)
+    safe_confirmation = confident and len(segments) == len(all_segments) and mean >= .80 and min(probabilities) >= .30
+    return {"transcript": transcript, "language": language, "provider": "local",
+            "needs_review": not confident, "confirmation_confident": safe_confirmation}

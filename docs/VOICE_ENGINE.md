@@ -1,0 +1,13 @@
+# Voice engine
+
+DineFlow uses whisper.cpp **v1.8.3**, built from the tagged archive and checked against its pinned SHA-256. The default model is the public multilingual Whisper **base** GGML conversion at a pinned Hugging Face revision. It occupies **147,951,465 bytes** (about 148 MB decimal). Both are MIT-licensed. A successful Docker build contains the model and executable. The speech server needs no token, network service, CUDA or GPU. [whisper.cpp release](https://github.com/ggml-org/whisper.cpp/releases/tag/v1.8.3) · [base model and checksum](https://huggingface.co/ggerganov/whisper.cpp/blob/fb5ed9369c26eaf08392504d8446da431e0fffb9/ggml-base.bin)
+
+The Compose container starts on CPU with four threads by default. Allow 4 GB memory for Docker Desktop as a starting point, including its VM and build work. Inference latency varies with CPU, VM settings and clip. Each upload has one inference slot. Concurrent requests receive a retryable 429. Conversion has a 12-second timeout, and inference defaults to 60 seconds. A timed-out worker restarts. The defaults accept up to 30 seconds of audio and 10 MiB per upload. The browser stops a little early to leave room for codec padding.
+
+1. The browser prompts for capture permission, records via MediaRecorder and stops the microphone tracks before upload. A recording or upload can be cancelled. Hiding or leaving the page stops active capture.
+2. FastAPI bounds the multipart body and reads it into a temporary directory. FFmpeg accepts identified WebM, MP4, WAV or Ogg containers and produces mono 16-bit PCM at 16 kHz. It rejects malformed media, oversize audio, long clips and near-silence. Temporary files are removed even on processing errors.
+3. Whisper keeps the model loaded in a loopback-only subprocess. The selected language guides inference. The app displays the actual transcript and prompts for review when token scores indicate uncertainty. Verbal final confirmation uses a stricter score gate and exact phrases. These heuristics do not certify speech accuracy.
+4. Speech synthesis selects a locally installed voice in the chosen locale or language. It offers mute, stop and replay. Playback ends before the next recording begins. The UI keeps the localized reply visible if synthesis is unavailable.
+5. Browser speech is an optional, explicitly enabled alternative. Browser support, regional coverage, confidence values and internet requirements vary. Audio may reach the browser vendor. Selecting browser speech affects recognition only.
+
+Use [the test report](TESTING.md) to see which output formats, languages and microphone paths were exercised. Speech is a single-speaker, tap-to-talk interaction. Short, discrete requests work best.
