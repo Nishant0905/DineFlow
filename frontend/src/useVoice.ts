@@ -58,6 +58,8 @@ export function useVoice(
   const [elapsed, setElapsed] = useState(0)
   const [progress, setProgress] = useState<number | null>(null)
   const [muted, setMuted] = useState(() => localStorage.getItem('dineflow-mute') === 'true')
+  const [level, setLevel] = useState(0)
+  const [processingSeconds, setProcessingSeconds] = useState(0)
   const [noVoice, setNoVoice] = useState(false)
   const active = useRef({
     generation: 0,
@@ -67,6 +69,7 @@ export function useVoice(
     stream: null as MediaStream | null,
     recognition: null as BrowserSpeech | null,
     xhr: null as XMLHttpRequest | null,
+    meter: null as AudioContext | null,
     utterance: null as SpeechSynthesisUtterance | null,
   })
   const callback = useRef(onTranscript)
@@ -80,6 +83,12 @@ export function useVoice(
     setPhase((p) => (p === 'responding' ? 'ready' : p))
   }, [audio])
 
+  const stopMeter = useCallback(() => {
+    if (audio.meter) void audio.meter.close().catch(() => {})
+    audio.meter = null
+    setLevel(0)
+  }, [audio])
+
   const cancel = useCallback(() => {
     audio.generation++
     clearInterval(audio.timer)
@@ -89,17 +98,18 @@ export function useVoice(
     audio.stream = null
     audio.recognition?.abort()
     audio.recognition = null
+    stopMeter()
     audio.xhr?.abort()
     audio.xhr = null
     stopSpeech()
     setProgress(null)
     setPhase('ready')
     setError('')
-  }, [audio, stopSpeech])
+  }, [audio, stopMeter, stopSpeech])
 
   useEffect(() => {
     const hidden = () => {
-      if (document.hidden && (audio.stream || audio.recognition)) cancel()
+      if (document.hidden) cancel()
     }
     document.addEventListener('visibilitychange', hidden)
     window.addEventListener('pagehide', cancel)
@@ -122,6 +132,17 @@ export function useVoice(
       synth?.removeEventListener('voiceschanged', available)
     }
   }, [lang])
+
+  useEffect(() => {
+    setProcessingSeconds(0)
+    if (phase !== 'processing') return
+    const start = performance.now()
+    const clock = window.setInterval(
+      () => setProcessingSeconds(Math.floor((performance.now() - start) / 1000)),
+      250,
+    )
+    return () => clearInterval(clock)
+  }, [phase])
 
   function fail(code: string) {
     setError(code)
@@ -159,11 +180,12 @@ export function useVoice(
     if (audio.recording?.state === 'recording') audio.recording.stop()
     audio.stream?.getTracks().forEach((track) => track.stop())
     audio.stream = null
+    stopMeter()
     audio.recognition?.stop()
     setPhase('processing')
   }
 
-  async function start(external: boolean) {
+  async function start(external: boolean, autoSend = false) {
     if (['requesting', 'processing'].includes(phase)) return
     if (phase === 'listening') {
       stopRecording()
@@ -184,13 +206,32 @@ export function useVoice(
       return
     }
     const max = cap?.max_audio_seconds ?? 30
-    const limitTimer = () => {
+    const limitTimer = (sample?: () => number) => {
       const start = performance.now()
       clearInterval(audio.timer)
+      let voicedSamples = 0
+      let lastVoice = 0
       audio.timer = window.setInterval(() => {
+        if (!current() || document.hidden) return
         const seconds = (performance.now() - start) / 1000
         setElapsed(Math.floor(seconds))
-        if (seconds >= Math.max(1, max - 0.5)) stopRecording()
+        if (sample) {
+          const rms = sample()
+          setLevel(Math.min(1, rms * 9))
+          if (rms >= 0.018) {
+            voicedSamples++
+            lastVoice = seconds
+          }
+        }
+        if (autoSend && voicedSamples < 3 && seconds >= 7) {
+          cancel()
+          fail('no_speech')
+        } else if (
+          seconds >= Math.max(1, max - 0.5) ||
+          (autoSend && voicedSamples >= 3 && seconds - lastVoice >= 1.1)
+        ) {
+          stopRecording()
+        }
       }, 100)
     }
     if (external && Recognition) {
@@ -259,6 +300,29 @@ export function useVoice(
         return
       }
       audio.stream = stream
+      let sampleLevel: (() => number) | undefined
+      if (typeof AudioContext !== 'undefined') {
+        try {
+          const context = new AudioContext()
+          audio.meter = context
+          const analyser = context.createAnalyser()
+          analyser.fftSize = 1024
+          context.createMediaStreamSource(stream).connect(analyser)
+          const values = new Float32Array(analyser.fftSize)
+          void context.resume().catch(() => {})
+          sampleLevel = () => {
+            analyser.getFloatTimeDomainData(values)
+            return Math.sqrt(values.reduce((sum, value) => sum + value * value, 0) / values.length)
+          }
+        } catch {
+          stopMeter()
+        }
+      }
+      if (autoSend && !sampleLevel) {
+        cancel()
+        fail('micUnsupported')
+        return
+      }
       const mimeType = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus'].find((m) =>
         MediaRecorder.isTypeSupported(m),
       )
@@ -283,9 +347,10 @@ export function useVoice(
         }
       }
       recorder.onstop = async () => {
-        clearInterval(audio.timer)
         stream.getTracks().forEach((track) => track.stop())
         if (!current()) return
+        clearInterval(audio.timer)
+        stopMeter()
         audio.recording = null
         audio.stream = null
         if (!bytes) {
@@ -309,10 +374,11 @@ export function useVoice(
       }
       recorder.start(200)
       setPhase('listening')
-      limitTimer()
+      limitTimer(sampleLevel)
     } catch {
       audio.stream?.getTracks().forEach((track) => track.stop())
       audio.stream = null
+      stopMeter()
       if (current()) fail('micPermission')
     }
   }
@@ -328,6 +394,8 @@ export function useVoice(
     error,
     elapsed,
     progress,
+    level,
+    processingSeconds,
     muted,
     noVoice,
     start,

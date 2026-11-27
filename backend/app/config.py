@@ -18,6 +18,8 @@ class Settings:
     binary: str = os.getenv("WHISPER_BINARY", "whisper-server")
     model: Path = Path(os.getenv("WHISPER_MODEL_PATH", "models/ggml-base.bin"))
     port: int = number("WHISPER_PORT", 8178, 1024, 65535)
+    indic_models: str = os.getenv("INDIC_MODEL_DIR", "")
+    language_diagnostics: bool = os.getenv("WHISPER_LANGUAGE_DIAGNOSTICS", "0") == "1"
     threads: int = number("WHISPER_THREADS", 4, 1, 16)
     max_seconds: int = number("MAX_AUDIO_SECONDS", 30, 3, 60)
     max_mb: int = number("MAX_AUDIO_MB", 10, 1, 20)

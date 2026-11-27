@@ -1,0 +1,152 @@
+[
+  {
+    "model": "base",
+    "model_bytes": 147951465,
+    "cold_ready_ms": 1002,
+    "whisper_memory_kib": "{'VmHWM': 245708, 'VmRSS': 245708}",
+    "warm_median_ms": 1238.0,
+    "samples": [
+      {
+        "locale": "en-IN",
+        "expected": "I want something vegetarian under two hundred rupees.",
+        "latency_ms": 1186,
+        "transcript": "I want something vegetarian under 200 rupees.",
+        "language": "en-IN",
+        "provider": "local",
+        "needs_review": false,
+        "confirmation_confident": true,
+        "transcription_ms": 1184
+      },
+      {
+        "locale": "en-IN",
+        "expected": "Give me two masala dosas and one filter coffee.",
+        "latency_ms": 1207,
+        "transcript": "Give me to masala doses and one filtr coffee.",
+        "language": "en-IN",
+        "provider": "local",
+        "needs_review": false,
+        "confirmation_confident": false,
+        "transcription_ms": 1204
+      },
+      {
+        "locale": "hi-IN",
+        "expected": "दो सौ रुपये से कम शाकाहारी व्यंजन बताओ।",
+        "latency_ms": 1261,
+        "transcript": "200 Rupesi Kamsha Kahaari Vyonjan Bha Tao",
+        "language": "hi-IN",
+        "provider": "local",
+        "needs_review": true,
+        "confirmation_confident": false,
+        "transcription_ms": 1258
+      },
+      {
+        "locale": "hi-IN",
+        "expected": "दो मसाला डोसा और एक फ़िल्टर कॉफ़ी चाहिए।",
+        "latency_ms": 1269,
+        "transcript": "2 masala dosa & 1 filter coffee",
+        "language": "hi-IN",
+        "provider": "local",
+        "needs_review": false,
+        "confirmation_confident": false,
+        "transcription_ms": 1266
+      },
+      {
+        "locale": "kn-IN",
+        "expected": "ಇನ್ನೂರು ರೂಪಾಯಿ ಒಳಗೆ ಸಸ್ಯಾಹಾರಿ ತೋರಿಸಿ.",
+        "latency_ms": 1270,
+        "transcript": "کیνு رுப்பாய்வள் அگுசா ச் சாரி தோரிசி",
+        "language": "kn-IN",
+        "provider": "local",
+        "needs_review": true,
+        "confirmation_confident": false,
+        "transcription_ms": 1267
+      },
+      {
+        "locale": "kn-IN",
+        "expected": "ಎರಡು ಮಸಾಲೆ ದೋಸೆ ಮತ್ತು ಒಂದು ಫಿಲ್ಟರ್ ಕಾಫಿ ಕೊಡಿ.",
+        "latency_ms": 1215,
+        "transcript": "گیرے رو مسالے 12 مطوگن دو فیلٹر کف ی کوری",
+        "language": "kn-IN",
+        "provider": "local",
+        "needs_review": true,
+        "confirmation_confident": false,
+        "transcription_ms": 1213
+      }
+    ]
+  },
+  {
+    "model": "small-q5_1",
+    "model_bytes": 190085487,
+    "cold_ready_ms": 1201,
+    "whisper_memory_kib": "{'VmHWM': 355188, 'VmRSS': 355188}",
+    "warm_median_ms": 5185.5,
+    "samples": [
+      {
+        "locale": "en-IN",
+        "expected": "I want something vegetarian under two hundred rupees.",
+        "latency_ms": 4318,
+        "transcript": "I want something vegetarian under 200 rupees.",
+        "language": "en-IN",
+        "provider": "local",
+        "needs_review": false,
+        "confirmation_confident": true,
+        "transcription_ms": 4315
+      },
+      {
+        "locale": "en-IN",
+        "expected": "Give me two masala dosas and one filter coffee.",
+        "latency_ms": 4407,
+        "transcript": "Give me two Masala Dosses and one filled Trakoffi.",
+        "language": "en-IN",
+        "provider": "local",
+        "needs_review": false,
+        "confirmation_confident": false,
+        "transcription_ms": 4404
+      },
+      {
+        "locale": "hi-IN",
+        "expected": "दो सौ रुपये से कम शाकाहारी व्यंजन बताओ।",
+        "latency_ms": 6140,
+        "transcript": "200 रुपे सिक्ष्ट्ट्ट्ट् ट्ट्ट्ट्ट्ट्ट्ट्ट्ट् ट्ट्ट्ट्ट्ट्ट्ट्ट्ट् ट्ट्ट्ट्ट्ट्ट्ट्ट्ट् ट्ट्ट्ट्ट्ट्ट्ट्ट्ट् ट्ट्ट्ट्ट्ट्ट्ट्ट्ट् ट्ट्ट्ट्ट्ट्ट्ट्ट्ट् ट्ट्ट्ट्",
+        "language": "hi-IN",
+        "provider": "local",
+        "needs_review": false,
+        "confirmation_confident": false,
+        "transcription_ms": 6137
+      },
+      {
+        "locale": "hi-IN",
+        "expected": "दो मसाला डोसा और एक फ़िल्टर कॉफ़ी चाहिए।",
+        "latency_ms": 4625,
+        "transcript": "2 मसाला दोसा और एक फिल्� �र कोफी चाहीे",
+        "language": "hi-IN",
+        "provider": "local",
+        "needs_review": true,
+        "confirmation_confident": false,
+        "transcription_ms": 4620
+      },
+      {
+        "locale": "kn-IN",
+        "expected": "ಇನ್ನೂರು ರೂಪಾಯಿ ಒಳಗೆ ಸಸ್ಯಾಹಾರಿ ತೋರಿಸಿ.",
+        "latency_ms": 5784,
+        "transcript": "ಸಿರಿರಿಕಾರಿಕಾರಿಕಾರಿಕ� �ರಿಕಾರಿಕಾರಿಕಾರಿಕಾರಿಕ� �ರಿಕಾರಿಕಾರಿಕಾರಿಕಾರಿಕ� �ರಿಕಾರಿಕಾರಿಕಾರಿಕಾರಿಕ� �ರಿಕಾರಿಕಾರಿಕಾರಿಕಾರಿಕ� �ರಿಕಾರಿಕಾರ�",
+        "language": "kn-IN",
+        "provider": "local",
+        "needs_review": true,
+        "confirmation_confident": false,
+        "transcription_ms": 5781
+      },
+      {
+        "locale": "kn-IN",
+        "expected": "ಎರಡು ಮಸಾಲೆ ದೋಸೆ ಮತ್ತು ಒಂದು ಫಿಲ್ಟರ್ ಕಾಫಿ ಕೊಡಿ.",
+        "latency_ms": 5746,
+        "transcript": "ಸಿರಿರಿರಿರಿರಿರಿರಿರಿರ� �ರಿರಿರಿರಿರಿರಿರಿರಿರಿರ� �ರಿರಿರಿರಿರಿರಿರಿರಿರಿರ� �ರಿರಿರಿರಿರಿರಿರಿರಿರಿರ� �ರಿರಿರಿರಿರಿರಿರಿರಿರಿರ� �ರಿರಿರಿರಿರ�",
+        "language": "kn-IN",
+        "provider": "local",
+        "needs_review": true,
+        "confirmation_confident": false,
+        "transcription_ms": 5743
+      }
+    ]
+  }
+]

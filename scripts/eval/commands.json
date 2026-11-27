@@ -1,0 +1,22 @@
+[
+ ["recommend","RECOMMEND_FOOD","Suggest a dish","Suggest a dish I might enjoy.","कोई व्यंजन सुझाइए।","ಏನಾದರೂ ತಿನಿಸನ್ನು ಸಲಹೆ ನೀಡಿ."],
+ ["vegetarian","FILTER_VEGETARIAN","Show vegetarian food","Show me vegetarian options.","शाकाहारी विकल्प दिखाइए।","ಸಸ್ಯಾಹಾರಿ ಆಯ್ಕೆಗಳನ್ನು ತೋರಿಸಿ."],
+ ["nonveg","FILTER_NON_VEGETARIAN","Suggest non vegetarian","Suggest a non vegetarian dish.","मांसाहारी व्यंजन बताइए।","ಮಾಂಸಾಹಾರಿ ತಿನಿಸು ತೋರಿಸಿ."],
+ ["budget","FILTER_BUDGET","Vegetarian under 150 rupees","Which vegetarian food costs less than one hundred and fifty rupees?","डेढ़ सौ रुपये से कम शाकाहारी खाना बताइए।","ನೂರೈವತ್ತು ರೂಪಾಯಿಗಿಂತ ಕಡಿಮೆ ಸಸ್ಯಾಹಾರಿ ತಿನಿಸು ತೋರಿಸಿ."],
+ ["category","FILTER_CATEGORY","Show desserts","What desserts do you serve?","मिठाई में क्या है?","ಸಿಹಿ ತಿಂಡಿ ತೋರಿಸಿ."],
+ ["price","ASK_PRICE","Price of paneer tikka","What does the paneer tikka cost?","पनीर टिक्का की कीमत क्या है?","ಪನೀರ್ ಟಿಕ್ಕಾ ಬೆಲೆ ಎಷ್ಟು?"],
+ ["availability","ASK_AVAILABILITY","Is dal tadka available","Is the dal tadka available today?","दाल तड़का उपलब्ध है?","ದಾಲ್ ತಡ್ಕಾ ಲಭ್ಯ ಇದೆಯಾ?"],
+ ["ingredients","ASK_INGREDIENTS","Ingredients of kesari bath","What ingredients are in kesari bath?","केसरी बाथ में क्या सामग्री है?","ಕೇಸರಿ ಬಾತ್‌ನಲ್ಲಿ ಯಾವ ಪದಾರ್ಥಗಳಿವೆ?"],
+ ["add","ADD_ITEM","Add two masala dosas and two filter coffees","I'd like two masala dosas and two filter coffees.","दो मसाला डोसा और दो फ़िल्टर कॉफ़ी दीजिए।","ಎರಡು ಮಸಾಲೆ ದೋಸೆ ಮತ್ತು ಎರಡು ಫಿಲ್ಟರ್ ಕಾಫಿ ಕೊಡಿ."],
+ ["quantity","CHANGE_QUANTITY","Change coffee quantity to 3","Change the coffee quantity to three.","कॉफ़ी की मात्रा तीन कर दीजिए।","ಕಾಫಿಯ ಪ್ರಮಾಣ ಮೂರು ಮಾಡಿ."],
+ ["spice","MODIFY_ITEM","Make one dosa less spicy","Please make one of the dosas less spicy.","एक डोसे में मिर्च कम रखें।","ಒಂದು ದೋಸೆಯಲ್ಲಿ ಖಾರ ಕಡಿಮೆ ಮಾಡಿ."],
+ ["remove","REMOVE_ITEM","Remove one coffee","Remove one filter coffee from my cart.","एक फ़िल्टर कॉफ़ी हटा दीजिए।","ಒಂದು ಫಿಲ್ಟರ್ ಕಾಫಿ ತೆಗೆದು ಹಾಕಿ."],
+ ["total","GET_TOTAL","What is my total","How much is my order in total?","मेरा कुल कितना हुआ?","ನನ್ನ ಆರ್ಡರ್‌ನ ಒಟ್ಟು ಎಷ್ಟು?"],
+ ["review","REQUEST_CONFIRMATION","Confirm my order","Please confirm my order.","मेरा ऑर्डर कन्फर्म करो।","ದಯವಿಟ್ಟು ಆರ್ಡರ್ ದೃಢೀಕರಿಸಿ."],
+ ["confirm","CONFIRM_ORDER","Yes confirm","Yes, confirm my order.","हाँ, ऑर्डर की पुष्टि करें।","ಹೌದು, ಆರ್ಡರ್ ದೃಢೀಕರಿಸಿ."],
+ ["status","CHECK_ORDER_STATUS","Is my order ready","Is my order ready yet?","क्या मेरा ऑर्डर तैयार है?","ನನ್ನ ಆರ್ಡರ್ ಸಿದ್ಧವಾಗಿದೆಯಾ?"],
+ ["code_add","ADD_ITEM","Add one butter naan and one paneer butter masala","Give me one butter naan and one paneer butter masala.","एक बटर नान और एक Paneer Butter Masala दीजिए।","ಒಂದು Butter Naan ಮತ್ತು ಒಂದು Paneer Butter Masala ಕೊಡಿ."],
+ ["ambiguous","ADD_ITEM","Add one dosa","Could I get one dosa?","एक डोसा दीजिए।","ಒಂದು ದೋಸೆ ಕೊಡಿ."],
+ ["clarify","ADD_ITEM","Plain dosa","I meant plain dosa.","सादा डोसा।","ಖಾಲಿ ದೋಸೆ."],
+ ["clear","CLEAR_CART","Clear my cart","Clear my cart, please.","कार्ट खाली करो।","ಕಾರ್ಟ್ ಖಾಲಿ ಮಾಡಿ."]
+]

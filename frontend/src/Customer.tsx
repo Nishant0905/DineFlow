@@ -35,6 +35,7 @@ import {
 import { hasCopy, t } from './i18n'
 import { ItemCard, MenuTitle, StatusPill } from './components'
 import { browserSpeechAvailable, useVoice } from './useVoice'
+import { VoiceDiagnostics, type VoiceAttempt } from './VoiceDiagnostics'
 
 const empty: Cart = { items: [], version: 0, total_paise: 0, requires_confirmation: false }
 const formatError = (error: unknown, lang: Lang) =>
@@ -51,7 +52,7 @@ export default function Customer({ lang }: { lang: Lang }) {
   const code = params.get('table') ?? '4'
   const valid = /^(?:[1-9]|1[0-2])$/.test(code)
   return valid ? (
-    <TableOrder key={code} table={Number(code)} lang={lang} />
+    <TableOrder key={code} table={Number(code)} lang={lang} diagnostics={params.get('voice-test') === '1'} />
   ) : (
     <main className="shell standalone">
       <p role="alert">{t(lang, 'invalidTable')}</p>
@@ -62,7 +63,9 @@ export default function Customer({ lang }: { lang: Lang }) {
   )
 }
 
-function TableOrder({ table, lang }: { table: number; lang: Lang }) {
+function TableOrder({ table, lang, diagnostics }: { table: number; lang: Lang; diagnostics: boolean }) {
+  const [handsFree, setHandsFree] = useState(false)
+  const [attempt, setAttempt] = useState<VoiceAttempt | null>(null)
   const [menu, setMenu] = useState<Menu | null>(null)
   const [cap, setCap] = useState<Capability | null>(null)
   const [session, setSession] = useState('')
@@ -182,14 +185,29 @@ function TableOrder({ table, lang }: { table: number; lang: Lang }) {
         }),
       )
       setCart(result.cart)
+      if (diagnostics && source !== 'text')
+        setAttempt(
+          (previous) =>
+            previous && {
+              ...previous,
+              actualIntent: result.intent,
+              clarification: result.requires_clarification,
+              cart: auditCart(result.cart),
+            },
+        )
       if (result.order) setOrder(result.order)
       setReplies((old) => [...old.slice(-19), result])
       setReview('')
       setDraft('')
       voice.speak(result.assistant_message)
     } catch (e) {
-      if (e instanceof ApiError && e.code === 'uncertain_confirmation') showDraft(text)
-      else setError(e)
+      if (e instanceof ApiError && e.code === 'uncertain_confirmation') {
+        showDraft(text)
+        if (diagnostics) setAttempt((previous) => previous && { ...previous, reviewRequired: true })
+      } else {
+        setHandsFree(false)
+        setError(e)
+      }
     } finally {
       action.current = false
       setBusy(false)
@@ -197,13 +215,32 @@ function TableOrder({ table, lang }: { table: number; lang: Lang }) {
     }
   }
 
+  function auditCart(value: Cart) {
+    return value.items.map((line) => ({
+      item: line.item_id,
+      quantity: line.quantity,
+      instruction: line.instruction,
+    }))
+  }
+
   function showDraft(text: string) {
+    setHandsFree(false)
     setReview(text)
     setDraft(text)
     setTextOpen(true)
+    requestAnimationFrame(() => input.current?.focus())
   }
 
   const voice = useVoice(lang, cap, async (value: Transcript, source) => {
+    if (diagnostics)
+      setAttempt({
+        transcript: value.transcript,
+        latencyMs: value.transcription_ms ?? null,
+        actualIntent: null,
+        clarification: false,
+        cart: auditCart(cart),
+        reviewRequired: value.needs_review,
+      })
     if (value.needs_review) {
       showDraft(value.transcript)
       voice.complete()
@@ -214,8 +251,57 @@ function TableOrder({ table, lang }: { table: number; lang: Lang }) {
 
   useEffect(() => {
     voice.cancel()
+    setHandsFree(false)
     setReview('')
   }, [lang, voice.cancel])
+  useEffect(() => {
+    if (voice.error) {
+      setHandsFree(false)
+      if (diagnostics)
+        setAttempt({
+          transcript: '',
+          latencyMs: null,
+          actualIntent: null,
+          clarification: false,
+          cart: auditCart(cart),
+          reviewRequired: false,
+          error: voice.error,
+        })
+    }
+  }, [voice.error]) // Snapshot the cart when this audio attempt fails.
+
+  useEffect(() => {
+    if (!diagnostics && handsFree) {
+      setHandsFree(false)
+      voice.cancel()
+    }
+  }, [diagnostics, handsFree, voice.cancel])
+
+  useEffect(() => {
+    const stop = () => {
+      if (document.hidden) setHandsFree(false)
+    }
+    document.addEventListener('visibilitychange', stop)
+    return () => document.removeEventListener('visibilitychange', stop)
+  }, [])
+
+  useEffect(() => {
+    if (
+      !diagnostics ||
+      !handsFree ||
+      !session ||
+      busy ||
+      review ||
+      external ||
+      !cap?.speech.available ||
+      voice.phase !== 'ready' ||
+      document.hidden
+    )
+      return
+    const timer = window.setTimeout(() => void voice.start(false, true), 500)
+    return () => clearTimeout(timer)
+  }, [diagnostics, handsFree, session, busy, review, external, cap, voice.phase])
+
   const working = ['requesting', 'listening', 'processing'].includes(voice.phase)
   const blocked = !session || busy || working
   const visible = menu?.items.filter((item) => !category || item.category === category) ?? []
@@ -306,7 +392,7 @@ function TableOrder({ table, lang }: { table: number; lang: Lang }) {
               disabled={!session || busy || ['requesting', 'processing'].includes(voice.phase)}
               onClick={() => {
                 setError(null)
-                void voice.start(external)
+                void voice.start(external, handsFree)
               }}
               aria-label={words(voice.phase === 'listening' ? 'submitAudio' : voiceLabel)}
             >
@@ -322,11 +408,44 @@ function TableOrder({ table, lang }: { table: number; lang: Lang }) {
               {voice.progress !== null && voice.phase === 'processing'
                 ? `${words('uploading')} ${voice.progress}%`
                 : words(voiceLabel)}
-              {voice.phase === 'listening' && ` · 0:${String(voice.elapsed).padStart(2, '0')}`}
+              {voice.phase === 'listening' && (
+                <span aria-hidden="true">{` · 0:${String(voice.elapsed).padStart(2, '0')}`}</span>
+              )}
             </strong>
-            <p>{words('tap')}</p>
+            {voice.phase === 'listening' && !external && (
+              <span className="signal-meter" aria-hidden="true">
+                <i style={{ transform: `scaleX(${voice.level})` }} />
+              </span>
+            )}
+            {voice.phase === 'processing' ? (
+              <p>
+                {voice.processingSeconds > 0 ? `${voice.processingSeconds}s · ` : ''}
+                {words('localProcessingHint')}
+              </p>
+            ) : (
+              <p>{words(handsFree ? 'handsFreeHint' : 'tap')}</p>
+            )}
+            {handsFree && (
+              <button
+                type="button"
+                className="secondary"
+                onClick={() => {
+                  setHandsFree(false)
+                  voice.cancel()
+                }}
+              >
+                {words('endConversation')}
+              </button>
+            )}
             {working && !busy && (
-              <button type="button" className="plain control-small" onClick={voice.cancel}>
+              <button
+                type="button"
+                className="plain control-small"
+                onClick={() => {
+                  setHandsFree(false)
+                  voice.cancel()
+                }}
+              >
                 <X size={15} />
                 {words('cancel')}
               </button>
@@ -337,6 +456,7 @@ function TableOrder({ table, lang }: { table: number; lang: Lang }) {
               </button>
             )}
           </div>
+          {lang === 'kn-IN' && <p className="regional-note">{words('experimentalKannada')}</p>}
           {(voice.error || error || (cap && !cap.speech.available && !external)) && (
             <div className="notice" role="alert">
               <CircleAlert size={17} />
@@ -479,7 +599,7 @@ function TableOrder({ table, lang }: { table: number; lang: Lang }) {
           )}
         </section>
 
-        <aside aria-labelledby="cart-title" className="panel cart-panel">
+        <aside id="current-order" tabIndex={-1} aria-labelledby="cart-title" className="panel cart-panel">
           <div className="panel-head">
             <div className="section-title">
               <span className="tile">
@@ -552,6 +672,7 @@ function TableOrder({ table, lang }: { table: number; lang: Lang }) {
           {cart.requires_confirmation ? (
             <div className="confirmation">
               <strong>{words('pending')}</strong>
+              <p>{words('confirmationHint')}</p>
               <div>
                 <button
                   className="primary"
@@ -595,6 +716,24 @@ function TableOrder({ table, lang }: { table: number; lang: Lang }) {
           )}
         </aside>
       </div>
+      {(count > 0 || order) && (
+        <a className="mobile-order-shortcut" href="#current-order">
+          <ShoppingBag size={17} /> {words('cart')}{' '}
+          <span>{count > 0 ? money(cart.total_paise, lang) : order?.number}</span>
+        </a>
+      )}
+      {diagnostics && (
+        <VoiceDiagnostics
+          locale={lang}
+          attempt={attempt}
+          handsFree={handsFree}
+          disabled={working || busy || external || !session || !cap?.speech.available}
+          toggleHandsFree={() => {
+            if (handsFree) voice.cancel()
+            setHandsFree(!handsFree)
+          }}
+        />
+      )}
       {recommendations.length > 0 && (
         <section className="menu-section">
           <MenuTitle>

@@ -1,4 +1,6 @@
-# DineFlow implementation report
+# DineFlow baseline implementation report
+
+The [multilingual sprint evaluation](MULTILINGUAL_EVALUATION.md) reports the current implementation and tests.
 
 **DineFlow · Team Tempest · Round 2**
 

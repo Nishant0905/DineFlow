@@ -41,6 +41,7 @@ export type Order = {
   items: Line[]
 }
 export type Reply = {
+  intent: string
   transcript: string
   assistant_message: string
   cart: Cart
@@ -54,7 +55,12 @@ export type Capability = {
   max_audio_bytes: number
   max_audio_seconds: number
 }
-export type Transcript = { transcript: string; needs_review: boolean; confirmation_confident: boolean }
+export type Transcript = {
+  transcript: string
+  needs_review: boolean
+  confirmation_confident: boolean
+  transcription_ms?: number
+}
 export const statuses: Status[] = ['NEW', 'ACCEPTED', 'PREPARING', 'READY', 'COMPLETED', 'CANCELLED']
 export const transitions: Record<Status, Status[]> = {
   NEW: ['ACCEPTED', 'CANCELLED'],

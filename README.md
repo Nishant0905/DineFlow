@@ -94,3 +94,18 @@ Recognition varies with background noise, speech rate, accents, regional languag
 Evaluate speech with consenting bilingual speakers in noisy environments, expand the menu vocabulary and add access controls for staff. A production pilot would also need a security and accessibility review and a tested data-retention policy.
 
 [Three-minute demo guide](docs/DEMO_GUIDE.md) · [Dependencies and risks](docs/DEPENDENCIES_AND_RISKS.md) · [Round 2 compliance](docs/HACKATHON_COMPLIANCE.md)
+
+## Multilingual reliability sprint
+
+Use the default English voice route for the live demo. Kannada voice is marked experimental in the language experience. Hindi and Kannada text workflows remain available. The optional local IndicConformer profile transcribes regional cart turns with fewer errors on the synthetic evaluation. Its confidence-free output requires an explicit on-screen or typed final confirmation.
+
+```sh
+./scripts/fetch-indic-models.sh
+docker compose -f docker-compose.yml -f docker-compose.indic.yml up --build
+```
+
+This adds local Hindi and Kannada weights, about 198 MB per locale, and a pinned CPU runtime. The default image packages one Whisper model. You can select the slower evaluated alternative with `WHISPER_MODEL_VARIANT=small-q5_1 docker compose up --build`.
+
+For your own microphone evaluation, open [table 12 with diagnostics](http://localhost:3000/?table=12&voice-test=1). Select the expected intent, speak a command, check the actual transcript, reported time, cart and clarification, then mark correctness and log the result. Export the transcript-only JSON if needed. This page also offers explicitly activated experimental hands-free mode. Use a separate demo table and reset its cart between tests.
+
+[Multilingual evaluation and screenshots](docs/MULTILINGUAL_EVALUATION.md) · [Current verification](docs/TESTING.md)

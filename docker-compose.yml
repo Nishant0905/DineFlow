@@ -2,15 +2,19 @@ name: dineflow
 
 services:
   dineflow:
-    build: .
+    build:
+      context: .
+      args:
+        WHISPER_MODEL_VARIANT: ${WHISPER_MODEL_VARIANT:-base}
     init: true
     ports:
-      - "127.0.0.1:3000:3000"
+      - "127.0.0.1:${DINEFLOW_PORT:-3000}:3000"
     environment:
       STT_PROVIDER: ${STT_PROVIDER:-local}
       WHISPER_THREADS: ${WHISPER_THREADS:-4}
       MAX_AUDIO_SECONDS: ${MAX_AUDIO_SECONDS:-30}
       MAX_AUDIO_MB: ${MAX_AUDIO_MB:-10}
+      WHISPER_LANGUAGE_DIAGNOSTICS: ${WHISPER_LANGUAGE_DIAGNOSTICS:-0}
       STT_TIMEOUT: ${STT_TIMEOUT:-60}
     volumes:
       - dineflow_data:/data

@@ -1,0 +1,13 @@
+services:
+  dineflow:
+    build:
+      target: runtime-indic
+    environment:
+      INDIC_MODEL_DIR: /indic-models
+    volumes:
+      - type: bind
+        source: ${DINEFLOW_INDIC_WEIGHTS:-./models/indic}
+        target: /indic-models
+        read_only: true
+        bind:
+          create_host_path: false

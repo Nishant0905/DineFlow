@@ -31,3 +31,51 @@ test('MediaRecorder uploads a synthetic spoken fixture to real local Whisper', a
   await expect(page.getByRole('heading', { name: 'Recommended for you' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Start speaking' })).toBeEnabled()
 })
+
+test('microphone diagnostics and hands-free are hidden until opted in', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByText('Microphone evaluation', { exact: true })).toHaveCount(0)
+  await page.goto('/?voice-test=1&table=9')
+  await expect(page.getByText('Microphone evaluation', { exact: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Start hands-free mode (experimental)' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'End conversation', exact: true })).toHaveCount(0)
+})
+
+test('experimental capture resumes after playback and stops on explicit cancel', async ({ page }) => {
+  test.skip(!audio, 'Set DINEFLOW_TEST_AUDIO to a spoken WAV with a quiet tail.')
+  await page.addInitScript(() => {
+    localStorage.removeItem('dineflow-mute')
+    speechSynthesis.getVoices = () => [{ lang: 'en-IN', localService: true }] as SpeechSynthesisVoice[]
+    Object.defineProperty(SpeechSynthesisUtterance.prototype, 'voice', { set: () => {}, configurable: true })
+    // Mock only playback so the echo interlock can be tested deterministically.
+    speechSynthesis.speak = (utterance) => {
+      setTimeout(() => utterance.onend?.(new SpeechSynthesisEvent('end', { utterance })), 900)
+    }
+    const capture = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices)
+    navigator.mediaDevices.getUserMedia = async (options) => {
+      const stream = await capture(options)
+      const root = document.documentElement
+      root.dataset.captureCount = String(Number(root.dataset.captureCount ?? 0) + 1)
+      const track = stream.getAudioTracks()[0]
+      const stop = track.stop.bind(track)
+      track.stop = () => {
+        stop()
+        root.dataset.captureState = track.readyState
+      }
+      return stream
+    }
+  })
+  await page.goto('/?voice-test=1&table=10')
+  const controls = page.getByRole('button', { name: 'Start hands-free mode (experimental)' })
+  await expect(controls).toBeEnabled()
+  await controls.click()
+  await expect(page.getByRole('button', { name: 'Stop recording and send' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Stop playback' })).toBeVisible({ timeout: 20000 })
+  await expect(page.locator('html')).toHaveAttribute('data-capture-count', '1')
+  await expect(page.locator('html')).toHaveAttribute('data-capture-state', 'ended')
+  await expect(page.locator('html')).toHaveAttribute('data-capture-count', '2', { timeout: 8000 })
+  await page.getByRole('button', { name: 'End conversation', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Start speaking' })).toBeEnabled()
+  await expect(page.locator('html')).toHaveAttribute('data-capture-state', 'ended')
+  await expect(page.getByText('Transcription time', { exact: true })).toBeVisible()
+})

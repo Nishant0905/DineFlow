@@ -1,0 +1,110 @@
+[
+  {
+    "locale": "hi",
+    "fixture": 0,
+    "menu_prompt": false,
+    "forced": "hindi",
+    "detected": "hindi",
+    "p": 0.9288094639778137,
+    "transcript": "200 Rupesi Kamsha Kahaari Vyonjan Bha Tao"
+  },
+  {
+    "locale": "hi",
+    "fixture": 0,
+    "menu_prompt": true,
+    "forced": "hindi",
+    "detected": "hindi",
+    "p": 0.9288094639778137,
+    "transcript": "दूसो डुपे सी कम शा काहा\nरी विन्दन बताव?"
+  },
+  {
+    "locale": "hi",
+    "fixture": 1,
+    "menu_prompt": false,
+    "forced": "hindi",
+    "detected": "hindi",
+    "p": 0.9714734554290771,
+    "transcript": "2 masala dosa & 1 filter coffee"
+  },
+  {
+    "locale": "hi",
+    "fixture": 1,
+    "menu_prompt": true,
+    "forced": "hindi",
+    "detected": "hindi",
+    "p": 0.9714734554290771,
+    "transcript": "दुमसाला डोसा, आपक दुर क\nुगी नगगा ही जाम।"
+  },
+  {
+    "locale": "hi",
+    "fixture": 2,
+    "menu_prompt": false,
+    "forced": "hindi",
+    "detected": "hindi",
+    "p": 0.8783740997314453,
+    "transcript": "1-2-0."
+  },
+  {
+    "locale": "hi",
+    "fixture": 2,
+    "menu_prompt": true,
+    "forced": "hindi",
+    "detected": "hindi",
+    "p": 0.8783740997314453,
+    "transcript": "अग दोसा कम तीक्वा"
+  },
+  {
+    "locale": "kn",
+    "fixture": 0,
+    "menu_prompt": false,
+    "forced": "kannada",
+    "detected": "spanish",
+    "p": 0.30780795216560364,
+    "transcript": "کیνு رுப்பாய்வள் அگுசா\nச் சாரி தோரிசி"
+  },
+  {
+    "locale": "kn",
+    "fixture": 0,
+    "menu_prompt": true,
+    "forced": "kannada",
+    "detected": "spanish",
+    "p": 0.30780795216560364,
+    "transcript": "ಕಾಲೆನೆನೆನೆನೆನೆನೆನೆನ�\n�ನೆನೆನೆನೆನೆನೆನೆನೆನೆನ�\n�ನೆನೆನೆನೆನೆನೆನೆನೆನೆನ�\n�ನೆನೆನೆನೆನೆನೆನೆನೆನೆನ�\n�ನೆನೆನೆನೆನೆನೆನೆನೆನೆನ�\n�ನೆನೆನೆನೆನ�"
+  },
+  {
+    "locale": "kn",
+    "fixture": 1,
+    "menu_prompt": false,
+    "forced": "kannada",
+    "detected": "telugu",
+    "p": 0.7227898240089417,
+    "transcript": "گیرے رو مسالے 12 مطوگن دو فیلٹر کف\nی کوری"
+  },
+  {
+    "locale": "kn",
+    "fixture": 1,
+    "menu_prompt": true,
+    "forced": "kannada",
+    "detected": "telugu",
+    "p": 0.7227898240089417,
+    "transcript": "ಕಾಲೆ ಕಾಲೆ ಕಾಲೆ ಕಾಲೆ ಕಾ\nಲೆ ಕಾಲೆ ಕಾಲೆ ಕಾಲೆ ಕಾಲೆ\n ಕಾಲೆ ಕಾಲೆ ಕಾಲೆ ಕಾಲೆ ಕಾ\nಲೆ ಕಾಲೆ ಕಾಲೆ ಕಾಲೆ ಕಾಲೆ\n ಕಾಲೆ ಕಾಲೆ ಕಾಲೆ ಕಾಲೆ ಕಾ\nಲೆ ಕಾಲೆ ಕಾಲೆ ಕಾಲೆ ಕಾಲೆ\n ಕ�"
+  },
+  {
+    "locale": "kn",
+    "fixture": 2,
+    "menu_prompt": false,
+    "forced": "kannada",
+    "detected": "hindi",
+    "p": 0.9100158214569092,
+    "transcript": "کندو دو سے کڑی میں کھرا"
+  },
+  {
+    "locale": "kn",
+    "fixture": 2,
+    "menu_prompt": true,
+    "forced": "kannada",
+    "detected": "hindi",
+    "p": 0.9100158214569092,
+    "transcript": "ಕಾಲೆನೆನೆನೆನೆನೆನೆನೆನ�\n�ನೆನೆನೆನೆನೆನೆನೆನೆನೆನ�\n�ನೆನೆನೆನೆನೆನೆನೆನೆನೆನ�\n�ನೆನೆನೆನೆನೆನೆನೆನೆನೆನ�\n�ನೆನೆನೆನೆನೆನೆನೆನೆನೆನ�\n�ನೆನೆನೆನೆನ�"
+  }
+]

@@ -11,3 +11,14 @@ The Compose container starts on CPU with four threads by default. Allow 4 GB mem
 5. Browser speech is an optional, explicitly enabled alternative. Browser support, regional coverage, confidence values and internet requirements vary. Audio may reach the browser vendor. Selecting browser speech affects recognition only.
 
 Use [the test report](TESTING.md) to see which output formats, languages and microphone paths were exercised. Speech is a single-speaker, tap-to-talk interaction. Short, discrete requests work best.
+
+## Sprint configuration and evaluation
+
+- `WHISPER_MODEL_VARIANT=base` is the default Compose build choice. `small-q5_1` selects one larger quantized model at build time. Both use pinned checksums. Each image ships one Whisper model. On a host install, point `WHISPER_MODEL_PATH` at an existing compatible local model. [Whisper quantized model card](https://huggingface.co/ggerganov/whisper.cpp/blob/87cd18b47b941d2f65d09981dad23bb7d0481c77/ggml-small-q5_1.bin)
+- FFmpeg still uses 16 kHz mono PCM. Whisper decodes explicitly in the selected language. `WHISPER_LANGUAGE_DIAGNOSTICS=1` adds a separate predicted-language pass and response metadata for troubleshooting. Default requests skip that pass. It never chooses the decoder language or authorizes an order.
+- Contextual prompting is supported upstream. Tested menu-only prompts distorted one correct Hindi multi-item order and caused repetitive Kannada output. Production transcripts remain audio-driven. [Pinned whisper.cpp server implementation](https://github.com/ggml-org/whisper.cpp/blob/v1.8.3/examples/server/server.cpp)
+- The optional Compose override adds a pinned CPU sherpa-onnx runtime and mounts local IndicConformer weights. `DINEFLOW_INDIC_WEIGHTS` points to a directory with `tokens.txt`, `hi/model.int8.onnx` and `kn/model.int8.onnx`. For host Python, set `INDIC_MODEL_DIR` and install `sherpa-onnx==2.0.3` and `sherpa-onnx-core==2.0.3`. Regional models load on first request. A missing model or decoder error falls back to Whisper. Upload limits, silence checks and temp-file cleanup apply to both.
+- The CTC result lacks token confidence in the tested export. The server returns `confirmation_confident: false` even for exact affirmative transcripts. Cart review remains possible and the customer can send a separate explicit screen or text confirmation.
+- `?voice-test=1` reveals a temporary diagnostic log and experimental hands-free mode. Push-to-talk remains the standard experience. Hands-free mode waits for user activation, uses a browser microphone level threshold to detect a pause, stops recording before playback and resumes after playback. It stops on uncertainty, error, silence timeout, tab hiding or explicit cancellation. Background noise and real device behavior need manual validation.
+
+See the [multilingual evaluation](MULTILINGUAL_EVALUATION.md) for measured trade-offs and per-turn transcripts.

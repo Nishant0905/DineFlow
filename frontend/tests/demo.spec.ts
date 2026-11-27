@@ -125,3 +125,15 @@ test('voice surface handles microphone denial', async ({ page }) => {
   await page.getByRole('button', { name: 'Type instead' }).click()
   await expect(page.getByRole('textbox', { name: 'Type what you’d say…' })).toBeVisible()
 })
+
+test('an absent synthesis voice leaves a readable answer and ordering controls', async ({ page }) => {
+  await page.addInitScript(() => {
+    speechSynthesis.getVoices = () => []
+  })
+  await page.goto('/?table=11')
+  await page.getByRole('button', { name: 'Unmute voice' }).click()
+  await send(page, 'What is my total?')
+  await expect(page.getByText(/No matching voice is available/)).toBeVisible()
+  await expect(page.locator('.answer')).toContainText('Your order is empty')
+  await expect(page.getByRole('button', { name: 'Start speaking' })).toBeEnabled()
+})

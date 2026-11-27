@@ -161,3 +161,42 @@ def test_ambiguous_edit_retires_pending_confirmation(send):
 def test_two_homophone_in_unambiguous_order_slot(send):
     result = send("Give me to masala doses and one filtr coffee.")
     assert result["cart"]["total_paise"] == 29000
+
+
+@pytest.mark.parametrize(("utterance", "locale"), [
+    ("I don't want two masala dosas", "en-IN"),
+    ("दो मसाला डोसा नहीं चाहिए", "hi-IN"),
+    ("Eradu masala dosa beda", "kn-IN"),
+    ("Yesterday I said two masala dosas on the phone", "en-IN"),
+])
+def test_non_order_mentions_do_not_mutate(send, utterance, locale):
+    assert not send(utterance, locale)["cart"]["items"]
+
+
+def test_ampersand_keeps_grounding_atomic(send):
+    assert not send("Add 1 idli & 1 pizza")["cart"]["items"]
+    assert send("2 masala dosa & 1 filter coffee", "hi-IN")["cart"]["total_paise"] == 29000
+
+
+def test_native_bounds_and_targeted_cart_edits(send):
+    result = send("2 ಜನರಿಗೆ ನೂರೈವತ್ತು ರೂಪಾಯಿಗಿಂತ ಕಡಿಮೆ ಸಸ್ಯಾಹಾರಿ ತೋರಿಸಿ", "kn-IN")
+    assert result["intent"] == "FILTER_BUDGET"
+    assert result["recommended_items"]
+    assert all(i["price_paise"] < 15000 for i in result["recommended_items"])
+    send("ಎರಡು ಮಸಾಲೆ ದೋಸೆ ಮತ್ತು ಒಂದು ಫಿಲ್ಟರ್ ಕೊಫಿ ಕೊಡಿ", "kn-IN")
+    assert send("ಕಾಫಿಯ ಪ್ರಮಾಣ ಮೂರು ಮಾಡಿ", "kn-IN")["cart"]["total_paise"] == 39000
+    assert send("एक डोसे में मिर्च कम रखें", "hi-IN")["cart"]["items"][-1]["instruction"] == "mild"
+    assert send("एक फ़िल्टर कॉफ़ी हटा दीजिए", "hi-IN")["cart"]["total_paise"] == 34000
+
+
+def test_regional_consent_is_exact_and_requires_current_review(send):
+    send("Ondu idli kodi", "kn-IN")
+    assert send("ಹೌದು, ಆರ್ಡರ್ ದೃಢೀಕರಿಸಿ", "kn-IN")["order"] is None
+    assert send("order drudhikarisi", "kn-IN")["cart"]["requires_confirmation"]
+    assert send("ಹೌದು ಆರ್ಡರ್ ದೃಢೀಕರಿಸಿ maybe", "kn-IN")["order"] is None
+    assert send("ಹೌದು, ಆರ್ಡರ್ ದೃಢೀಕರಿಸಿ", "kn-IN")["order"]
+
+
+def test_hindi_loanword_nukta_spelling_is_normalized(send):
+    send("एक फ़िल्टर कॉफ़ी दीजिए", "hi-IN")
+    assert send("मेरा ऑर्डर कन्फ़र्म करो", "hi-IN")["cart"]["requires_confirmation"]

@@ -1082,3 +1082,108 @@ summary {
     transition-duration: 0.01ms !important;
   }
 }
+
+.signal-meter {
+  display: block;
+  width: 72px;
+  height: 4px;
+  margin: 7px 0 2px;
+  border-radius: 4px;
+  background: #eed6d0;
+  overflow: hidden;
+}
+.signal-meter i {
+  display: block;
+  height: 100%;
+  background: #a34439;
+  transform-origin: left;
+  transition: transform 100ms linear;
+}
+.confirmation > p {
+  margin-top: 4px;
+  color: var(--muted);
+}
+.mobile-order-shortcut {
+  display: none;
+}
+.voice-diagnostics {
+  margin-top: 20px;
+  padding: 12px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+}
+.voice-diagnostics summary {
+  font-weight: 750;
+}
+.voice-diagnostics p,
+.voice-diagnostics dl {
+  margin: 8px 0;
+}
+.voice-diagnostics label,
+.diagnostics-actions,
+.attempt dl > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.voice-diagnostics dt {
+  font-weight: 700;
+}
+.diagnostics-actions {
+  margin-top: 12px;
+}
+@media (max-width: 680px) {
+  .customer:has(.mobile-order-shortcut) {
+    padding-bottom: 54px;
+  }
+  .mobile-order-shortcut {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    position: fixed;
+    z-index: 3;
+    right: max(12px, env(safe-area-inset-right));
+    bottom: max(9px, env(safe-area-inset-bottom));
+    min-height: 45px;
+    background: var(--green);
+    color: #fffefa;
+    border-radius: 10px;
+    padding: 8px 13px;
+    box-shadow: 0 4px 20px #13382940;
+    text-decoration: none;
+    font-weight: 700;
+  }
+  .mobile-order-shortcut span {
+    padding-left: 8px;
+    border-left: 1px solid #ffffff60;
+  }
+  #current-order {
+    scroll-margin-top: 8px;
+  }
+}
+.regional-note {
+  color: var(--muted);
+  margin-top: 10px;
+  font-size: 0.84rem;
+}
+.board-column:has(.ticket) {
+  background: #f0f1e8;
+  border-top: 3px solid #9ba58e;
+}
+.board-column[data-status='new']:has(.ticket) {
+  border-top-color: #6383ad;
+}
+.board-column[data-status='preparing']:has(.ticket) {
+  border-top-color: #b48242;
+}
+.board-column[data-status='ready']:has(.ticket) {
+  border-top-color: #4f865e;
+}
+.tracking-steps li[aria-current='step'] {
+  background: var(--green-soft);
+  border-radius: 5px;
+  padding: 1px 6px;
+}

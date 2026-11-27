@@ -106,3 +106,20 @@ def test_speech_error_and_missing_binary(settings):
     with TestClient(create_app(replace(settings, provider="local", binary="dineflow-missing-binary"))) as client:
         assert client.get("/health").json()["status"] == "ok"
         assert not client.get("/api/v1/capabilities").json()["speech"]["available"]
+
+
+def test_concurrent_customers_can_finalize_independent_orders(client):
+    from concurrent.futures import ThreadPoolExecutor
+
+    def order(item):
+        session = client.post("/api/v1/sessions", json={"table_number": 6}).json()["session_id"]
+        def turn(text):
+            return client.post("/api/v1/conversations/message", json={"session_id": session, "text": text}).json()
+        turn(f"Add {item}")
+        assert turn("Confirm my order")["requires_confirmation"]
+        return turn("Yes, confirm")["order"]
+
+    with ThreadPoolExecutor(max_workers=2) as workers:
+        first, second = workers.map(order, ["idli", "filter coffee"])
+    assert first["number"] != second["number"]
+    assert [first["items"][0]["item_id"], second["items"][0]["item_id"]] == ["idli", "filter-coffee"]

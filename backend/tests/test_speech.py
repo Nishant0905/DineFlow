@@ -33,3 +33,15 @@ def test_dropped_speech_segment_blocks_confirmation():
 def test_speech_requires_a_nonempty_real_segment():
     with pytest.raises(SpeechProblem, match="No clear speech"):
         analyze_transcript(recognition("[music]", .96), "en-IN")
+
+
+def test_local_indic_transcript_never_authorizes_final_consent():
+    from time import monotonic
+
+    from app.speech import analyze_indic
+
+    result = analyze_indic("ಹೌದು, ಆರ್ಡರ್ ದೃಢೀಕರಿಸಿ", "kn-IN", monotonic())
+    assert result["provider"] == "indic-conformer"
+    assert not result["needs_review"]
+    assert not result["confirmation_confident"]
+    assert analyze_indic("لغة غير متوقعة", "kn-IN", monotonic())["needs_review"]

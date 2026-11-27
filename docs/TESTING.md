@@ -69,3 +69,20 @@ On other systems, supply an English budget-request PCM WAV fixture to Playwright
 3. Speak the order, spice change, initial review and final consent. Confirm that the first confirmation request leaves the order pending. After explicit consent, check the table, total and preparation on the new kitchen order.
 4. Move the kitchen order through Accepted, Preparing and Ready. Watch customer tracking update. Repeat the same explicit confirmation and verify there is still one order.
 5. In new sessions, select Hindi and then Kannada. Use the localized README phrases and record which manual commands complete. When the transcript is unclear, repeat it or correct the visible draft. Check cancel, mic permission denial and keyboard-only ordering separately.
+
+## Multilingual sprint verification
+
+The baseline results above describe commit `cb8e460`. The [multilingual evaluation](MULTILINGUAL_EVALUATION.md) contains the sprint measurements, fixture splits, per-turn evidence and screenshots. The sprint adds deterministic safety tests for non-order mentions, multilingual normalization, independent customer sessions and unscored regional confirmation. Browser tests cover the hidden evaluation controls, simulated playback interlock, explicit capture cancellation and absent synthesis voices.
+
+```sh
+# Use a disposable instance because the smoke and evaluation scripts create orders.
+DINEFLOW_PORT=3012 docker compose -p dineflow-qa up --build -d --wait
+./scripts/smoke-test.sh --url http://localhost:3012 --restart --project dineflow-qa
+python3 scripts/voice-smoke.py --url http://localhost:3012 --language en-IN
+python3 scripts/voice-safety-smoke.py --url http://localhost:3012
+python3 scripts/voice-eval.py --url http://localhost:3012 --split heldout \
+  --fixtures /tmp/dineflow-fixtures --output /tmp/dineflow-heldout.json
+DINEFLOW_BASE_URL=http://localhost:3012 DINEFLOW_TEST_AUDIO=/absolute/path/to/fixture.wav npm --prefix frontend test
+```
+
+Open [manual microphone evaluation](http://localhost:3000/?table=12&voice-test=1) to collect fresh human evidence. Choose the expected intent before speaking, verify the cart, then log the attempt. Include at least one add, quantity change, modification, removal and confirmation per locale. Test both a quiet room and moderate background speech. Export only the transcript and context you intend to share. Keep recording permissions and model choice consistent between comparisons.

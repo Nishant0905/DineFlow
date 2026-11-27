@@ -15,3 +15,14 @@
 A quiet synthetic speech sample is easier than a busy dining room. Regional accents and code-mixing change recognition quality. CPU inference takes longer with long recordings or limited threads. Browser voices and audio formats depend on the OS and browser. No formal accessibility audit, scale test or measured restaurant speech benchmark has been conducted.
 
 The demo binds the host port to loopback. Real restaurant use needs staff authentication, transport encryption, authorization around order data, resource controls, retention policies and a process for reporting menu and allergy errors. No external provider key is used by the app. Swagger’s interactive assets use a CDN and the OpenAPI JSON remains local.
+
+## Regional recognition alternatives evaluated
+
+| Option | Availability, licensing and deployment | Decision |
+| --- | --- | --- |
+| Whisper base / small Q5_1 | Public MIT model artifacts and whisper.cpp. No API charges or credentials. CPU and memory measured locally. [Upstream weights](https://huggingface.co/ggerganov/whisper.cpp) | Base remained the default. Small is configurable for experiments. |
+| AI4Bharat official IndicConformer | Official 600M checkpoint lists Hindi and Kannada and uses MIT licensing. The Hugging Face repository is gated and its official model card uses a custom loader. Separate one-language checkpoints also exist. Direct official inference and code-mix accuracy remain unverified here. [Official checkpoint](https://huggingface.co/ai4bharat/indic-conformer-600m-multilingual) | Evaluated a pinned public ONNX export. |
+| IndicConformer regional ONNX exports | The public export repository metadata is Apache-2.0 and attributes the upstream Hindi/Kannada checkpoints to AI4Bharat under MIT. CTC exports select a native-script vocabulary. Embedded English may be rendered phonetically or lost. About 198 MB per model and one CPU runtime. The ARM64 optional stack used about 805 MiB after both models were loaded. [Export repository](https://huggingface.co/parismitaglobalsolutions/indicconformer-sherpa-onnx/tree/9721eb71eea141fae0982cfcdb9dd2e3d4953c4a) | Opt-in offline overlay. Missing assets or a load failure revert to Whisper. Final voice consent remains guarded. |
+| Sarvam Saaras v4 | Hosted keyed API with Hindi and Kannada support, code-mixed and transliterated output modes, and keyterm prompting. Published pay-as-you-go speech pricing was ₹0.49 per minute on the evaluation date. No local runtime was established for this API. It would send audio to the vendor. [API documentation](https://docs.sarvam.ai/api/api-guides-tutorials/speech-to-text/overview) · [Pricing](https://www.sarvam.ai/api-pricing) | Researched only. No vendor calls, credentials or commercial runtime added. |
+
+The staff dashboard remains on host loopback. Production distribution requires authentication, authorization and a data-handling review before exposing any staff endpoints.

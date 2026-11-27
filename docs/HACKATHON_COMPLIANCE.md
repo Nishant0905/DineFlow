@@ -42,3 +42,12 @@ Status labels describe work in this repository. See [test results](TESTING.md) f
 | AC19 | See the original source estimate in the implementation report. |
 | AC20–AC21 | README reviewed against the package scripts and observed tests. |
 | AC22 | Real local STT code, real database-backed analytics and a separate synthetic verification harness. |
+
+## Multilingual sprint evidence
+
+- The standard Compose project remains keyless and packages one Whisper model. The optional regional profile is local, disabled by default and requires explicitly fetched weights.
+- Default English passed the full five-step synthetic voice flow and kitchen persistence checks. This verifies the English voice pipeline for fixtures. Physical audio capture, playback and restaurant conditions require a human rehearsal.
+- Hindi and Kannada voice results are tracked separately from text. The optional IndicConformer profile improved both on synthetic tasks. It requires an explicit text or on-screen final confirmation because its output does not provide the required token confidence. Kannada remains experimental.
+- Browser capture, hidden diagnostics, pause-based experimental capture, playback interlock and cancellation are covered in the Chromium suite. The stage is role-labelled and reports actual recording and processing state.
+
+[Multilingual evaluation](MULTILINGUAL_EVALUATION.md) · [Verification details](TESTING.md)

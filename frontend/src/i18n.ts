@@ -2,6 +2,28 @@ import type { Lang } from './data'
 
 export const languages: Record<Lang, string> = { 'en-IN': 'English', 'hi-IN': 'हिन्दी', 'kn-IN': 'ಕನ್ನಡ' }
 const copy = {
+  experimentalKannada: [
+    'Kannada voice is experimental. Check the transcript or type your order.',
+    'कन्नड़ वॉइस प्रायोगिक है। लिखे शब्द जाँचें या ऑर्डर टाइप करें।',
+    'ಕನ್ನಡ ಧ್ವನಿ ಪ್ರಾಯೋಗಿಕವಾಗಿದೆ. ಲಿಪ್ಯಂತರ ಪರಿಶೀಲಿಸಿ ಅಥವಾ ಆರ್ಡರ್ ಟೈಪ್ ಮಾಡಿ.',
+  ],
+  localProcessingHint: [
+    'Your audio is being transcribed.',
+    'आपकी आवाज़ लिखी जा रही है।',
+    'ನಿಮ್ಮ ಮಾತನ್ನು ಬರಹಕ್ಕೆ ಪರಿವರ್ತಿಸಲಾಗುತ್ತಿದೆ.',
+  ],
+  confirmationHint: [
+    'Say the confirmation phrase aloud or select it below.',
+    'पुष्टि के शब्द बोलें या नीचे चुनें।',
+    'ದೃಢೀಕರಣದ ಪದಗಳನ್ನು ಹೇಳಿ ಅಥವಾ ಕೆಳಗೆ ಆಯ್ಕೆಮಾಡಿ.',
+  ],
+  handsFreeHint: [
+    'Speak one request and pause to send it.',
+    'एक अनुरोध बोलें और भेजने के लिए रुकें।',
+    'ಒಂದು ವಿನಂತಿ ಹೇಳಿ, ಕಳುಹಿಸಲು ಸ್ವಲ್ಪ ವಿರಾಮ ನೀಡಿ.',
+  ],
+  endConversation: ['End conversation', 'बातचीत समाप्त करें', 'ಸಂಭಾಷಣೆ ಮುಗಿಸಿ'],
+
   tagline: ['Speak. Order. Enjoy.', 'बोलें। ऑर्डर करें। आनंद लें।', 'ಮಾತನಾಡಿ. ಆರ್ಡರ್ ಮಾಡಿ. ಆನಂದಿಸಿ.'],
   welcome: ['Welcome to', 'आपका स्वागत है', 'ನಿಮಗೆ ಸ್ವಾಗತ'],
   restaurant: ['The Bengaluru Kitchen', 'द बेंगलुरु किचन', 'ದಿ ಬೆಂಗಳೂರು ಕಿಚನ್'],

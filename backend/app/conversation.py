@@ -15,7 +15,11 @@ MUTATIONS = {"ADD_ITEM", "REMOVE_ITEM", "CHANGE_QUANTITY", "MODIFY_ITEM"}
 def normalize(value):
     chars = []
     for char in unicodedata.normalize("NFKC", value).casefold():
-        if unicodedata.category(char) == "Nd":
+        if char == "\u093c":  # Devanagari loanwords are often written with or without nukta.
+            continue
+        if char == "&":
+            chars.append(" and ")
+        elif unicodedata.category(char) == "Nd":
             chars.append(str(unicodedata.decimal(char)))
         elif unicodedata.category(char)[0] in "LMN":
             chars.append(char)
@@ -58,11 +62,20 @@ def qty(text):
 def budget(text):
     if not has(text, "budget"):
         return None
-    token = re.search(r"(?:^| )(\d{1,6})(?= |$)", text)
-    value = int(token[1]) if token else next(
-        (v for phrase, v in sorted(BUDGETS.items(), key=lambda pair: -len(pair[0]))
-         if spans(text, normalize(phrase))), None)
-    return None if value is None else value * 100 + int(has(text, "inclusive"))
+    bounds = [(a, b, phrase in VOCABULARY["inclusive"])
+              for phrase in VOCABULARY["budget"] for a, b in spans(text, phrase)]
+    candidates = [(m.start(), m.end(), int(m.group()))
+                  for m in re.finditer(r"(?<!\S)\d{1,6}(?!\S)", text)]
+    candidates.extend((a, b, value) for phrase, value in BUDGETS.items()
+                      for a, b in spans(text, normalize(phrase)))
+    if not candidates:
+        return None
+    (_, _, value), (_, _, inclusive) = min(
+        ((candidate, bound) for candidate in candidates for bound in bounds),
+        key=lambda pair: (max(pair[1][0] - pair[0][1], pair[0][0] - pair[1][1], 0),
+                          -(pair[0][1] - pair[0][0]), -(pair[1][1] - pair[1][0])),
+    )
+    return value * 100 + int(inclusive)
 
 
 def matches(text, items, fuzzy):
@@ -119,10 +132,10 @@ def intent_for(text, instruction, price_limit, category, exact):
         ("clear", "CLEAR_CART"), ("allergy", "ASK_INGREDIENTS"), ("ingredients", "ASK_INGREDIENTS"),
         ("remove", "REMOVE_ITEM"),
     ):
-        if has(text, token):
+        if has(text, token) and not (token == "ingredients" and category and not exact):
             return intent
     if instruction:
-        return "MODIFY_ITEM"
+        return "ADD_ITEM" if exact and has(text, "add") else "MODIFY_ITEM"
     if has(text, "total") and price_limit is None:
         return "GET_TOTAL"
     if has(text, "quantity"):
@@ -243,10 +256,21 @@ def converse(db, session, raw, language):
     instruction = next((i for i in INSTRUCTIONS if has(text, i)), "")
     price_limit = budget(text)
     category = next((c for c in CATEGORIES if has(text, c)), None)
-    hits, ambiguous = matches(text, items, not (price_limit is not None))
-    exact = bool(hits) and (text in {normalize(a) for _, _, k in hits for a in items[k]["aliases"]}
-                            or hits[0][0] == 0 and hits[-1][1] == len(text) or qty(text) is not None)
-    intent = intent_for(text, instruction, price_limit, category, exact or bool(ambiguous) or bool(hits) and has(text, "add"))
+    allow_fuzzy = price_limit is None and (instruction or any(
+        has(text, key) for key in ("add", "remove", "quantity", "price", "availability", "ingredients")
+    ))
+    hits, ambiguous = matches(text, items, allow_fuzzy)
+    leftovers = list(text)
+    for a, b, _ in hits:
+        leftovers[a:b] = " " * (b - a)
+    bare_order = bool(hits) and all(
+        token.isdecimal() or token in QUANTITIES or token in {"a", "an", "and", "aur", "और", "ಮತ್ತು", "mattu", "please"}
+        for token in "".join(leftovers).split()
+    )
+    grounded = bare_order or bool(ambiguous) or bool(hits) and has(text, "add")
+    intent = intent_for(text, instruction, price_limit, category, grounded)
+    if intent == "ADD_ITEM" and has(text, "negated_add"):
+        intent = "UNKNOWN_INTENT"
     if text in VOCABULARY["confirm"]:
         intent = "CONFIRM_ORDER"
     elif text in VOCABULARY["cancel"]:

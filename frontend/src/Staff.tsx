@@ -113,7 +113,12 @@ export function Kitchen() {
         {statuses.map((status) => {
           const group = orders.filter((o) => o.status === status)
           return (
-            <section className="board-column" key={status} aria-label={t('en-IN', status)}>
+            <section
+              className="board-column"
+              data-status={status.toLowerCase()}
+              key={status}
+              aria-label={t('en-IN', status)}
+            >
               <header>
                 <StatusPill status={status} />
                 <span className="count">{group.length}</span>

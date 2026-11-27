@@ -9,9 +9,12 @@ import wave
 from array import array
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from time import monotonic
 from typing import Protocol
 
 import httpx
+
+from .indic import IndicConformer
 
 log = logging.getLogger("uvicorn.error")
 LANGUAGES = {"en-IN": "en", "hi-IN": "hi", "kn-IN": "kn"}
@@ -33,6 +36,7 @@ class SpeechProvider(Protocol):
 class LocalWhisper:
     def __init__(self, settings):
         self.settings = settings
+        self.indic = IndicConformer(settings.indic_models, settings.threads)
         self.process = None
         self.worker = asyncio.Lock()
         self.startup = None
@@ -44,6 +48,7 @@ class LocalWhisper:
     def capability(self):
         running = self.process is not None and self.process.returncode is None
         return {"provider": self.settings.provider, "available": self.ready and running,
+                "model": self.settings.model.stem, "indic_locales": self.indic.capability(),
                 "message": self.detail if running or not self.ready else "Local speech stopped."}
 
     async def start(self):
@@ -148,9 +153,20 @@ class LocalWhisper:
             raise SpeechProblem(503, "speech_unavailable", self.capability()["message"])
         if self.worker.locked():
             raise SpeechProblem(429, "speech_busy", "Local speech is busy. Please try again shortly.")
+        start = monotonic()
         async with self.worker:
             with TemporaryDirectory(prefix="dineflow-audio-") as folder:
                 normalized = await self._convert(audio, folder)
+                converted = monotonic()
+                model = self.indic.model(language)
+                if model:
+                    try:
+                        text = await asyncio.to_thread(self.indic.recognize, normalized, language, model)
+                    except Exception as exc:
+                        self.indic.disabled.add(language)
+                        log.warning("Indic decoding unavailable for %s (%s). Using Whisper.", language, type(exc).__name__)
+                    else:
+                        return analyze_indic(text, language, start)
                 try:
                     result = await self.client.post("/inference", files={
                         "file": ("audio.wav", normalized, "audio/wav"),
@@ -159,6 +175,9 @@ class LocalWhisper:
                         "temperature": (None, "0"),
                         "temperature_inc": (None, "0"),
                         "suppress_non_speech": (None, "true"),
+                        # The selected language stays fixed. A separate encoder pass for
+                        # language probabilities is useful only during diagnostics.
+                        "no_language_probabilities": (None, "false" if self.settings.language_diagnostics else "true"),
                     })
                     result.raise_for_status()
                     data = result.json()
@@ -168,7 +187,32 @@ class LocalWhisper:
                     raise SpeechProblem(504, "speech_timeout", "Transcription timed out. Try a shorter recording.") from exc
                 except (httpx.HTTPError, ValueError) as exc:
                     raise SpeechProblem(503, "speech_failed", "Local transcription failed. Please try again.") from exc
-        return analyze_transcript(data, language)
+        result = analyze_transcript(data, language)
+        result["transcription_ms"] = round((monotonic() - start) * 1000)
+        if self.settings.language_diagnostics:
+            result["diagnostics"] = {"model": self.settings.model.stem, "decode_language": data.get("language"),
+                                     "detected_language": data.get("detected_language"),
+                                     "detected_language_probability": data.get("detected_language_probability"),
+                                     "conversion_ms": round((converted - start) * 1000)}
+        return result
+
+
+def expected_script(transcript, language):
+    scripts = {"en-IN": ("LATIN",), "hi-IN": ("LATIN", "DEVANAGARI"), "kn-IN": ("LATIN", "KANNADA")}[language]
+    letters = [unicodedata.name(char, "") for char in transcript if char.isalpha()]
+    return bool(letters and "�" not in transcript and sum(name.startswith(scripts) for name in letters) / len(letters) >= .8)
+
+
+def analyze_indic(transcript, language, start):
+    if not any(char.isalpha() for char in transcript):
+        raise SpeechProblem(422, "no_speech", "No clear speech was detected. Please try again.")
+    if len(transcript) > 500:
+        raise SpeechProblem(422, "long_transcript", "Try a shorter request.")
+    # This CTC export has no token confidence. It can suggest cart changes but
+    # never satisfies the server's confidence requirement for voice consent.
+    return {"transcript": transcript, "language": language, "provider": "indic-conformer",
+            "needs_review": not expected_script(transcript, language), "confirmation_confident": False,
+            "transcription_ms": round((monotonic() - start) * 1000)}
 
 
 def analyze_transcript(data, language):
@@ -180,15 +224,11 @@ def analyze_transcript(data, language):
     if not re.search(r"[^\W\d_]", transcript, re.UNICODE) or re.fullmatch(r"[\[(].*[\])]", transcript):
         raise SpeechProblem(422, "no_speech", "No clear speech was detected. Please try again.")
 
-    # Accept the selected native script and Latin menu names or transliterations.
-    scripts = {"en-IN": ("LATIN",), "hi-IN": ("LATIN", "DEVANAGARI"), "kn-IN": ("LATIN", "KANNADA")}[language]
-    letters = [unicodedata.name(char, "") for char in transcript if char.isalpha()]
-    expected_script = letters and sum(name.startswith(scripts) for name in letters) / len(letters) >= .8
     probabilities = [w["probability"] for s in segments for w in s.get("words", [])
                      if w.get("word", "").strip() and isinstance(w.get("probability"), (int, float))]
     mean = sum(probabilities) / len(probabilities) if probabilities else 0
     # Review unexpected script or uncertain decoding. Final consent requires a higher threshold.
-    confident = bool(expected_script and "�" not in transcript and mean >= .58 and min(probabilities) >= .08)
+    confident = bool(expected_script(transcript, language) and mean >= .58 and min(probabilities) >= .08)
     safe_confirmation = confident and len(segments) == len(all_segments) and mean >= .80 and min(probabilities) >= .30
     return {"transcript": transcript, "language": language, "provider": "local",
             "needs_review": not confident, "confirmation_confident": safe_confirmation}
