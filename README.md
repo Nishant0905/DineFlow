@@ -53,7 +53,7 @@ Staff can manage prices, translations, descriptions and availability from the ma
 
 ## Architecture
 
-React, TypeScript, Vite, Tailwind CSS and Lucide make up the browser UI. FastAPI serves compiled assets and a same-origin API. The browser’s MediaRecorder uploads audio to FastAPI. FFmpeg converts it to 16 kHz mono PCM. A resident CPU-only whisper.cpp process transcribes it, and a deterministic multilingual engine updates the cart. The browser’s Speech Synthesis API can read responses with locally installed voices. SQLite persists sessions, carts, orders and status history in a named volume. See [architecture](docs/ARCHITECTURE.md) and [voice engine](docs/VOICE_ENGINE.md).
+React, TypeScript, Vite, Tailwind CSS and Lucide make up the browser UI. FastAPI serves compiled assets and a same-origin API. The browser’s MediaRecorder uploads audio to FastAPI. FFmpeg converts it to 16 kHz mono PCM. A resident CPU-only whisper.cpp process transcribes it. The deterministic conversation fast path and a local similarity model propose actions, and the server validates them against the current menu, cart and session. Replies use the selected language. The browser prefers an installed voice in that language, with eSpeak NG available inside Docker as a local fallback. SQLite persists sessions, carts, orders and status history in a named volume. See [architecture](docs/ARCHITECTURE.md) and [voice engine](docs/VOICE_ENGINE.md).
 
 ## Development and tests
 
@@ -73,7 +73,7 @@ The host development server can serve text and ordering when a local speech bina
 
 ## Privacy and prototype limits
 
-The default service processes audio locally and clears temporary files after each attempt. There is no registration, payment, analytics collection or audio retention. Optional browser speech can send audio to the browser vendor. The customer must choose to enable it and can switch back. Responses remain visible when a matching installed synthesis voice is unavailable.
+The default service processes audio locally and clears temporary files after each attempt. There is no registration, payment, analytics collection or audio retention. Optional browser speech can send audio to the browser vendor. The customer must choose to enable it and can switch back. If both local playback options are unavailable, the assistant reports it in the selected language and keeps the response visible.
 
 Recognition varies with background noise, speech rate, accents, regional language and code-mixing. The assistant may ask for a different dish name or show an editable transcript. The container is bound to host loopback for the demonstration. Public use needs authenticated staff routes, HTTPS, appropriate data access controls, monitoring and production load tests.
 
@@ -97,15 +97,17 @@ Evaluate speech with consenting bilingual speakers in noisy environments, expand
 
 ## Multilingual reliability sprint
 
-Use the default English voice route for the live demo. Kannada voice is marked experimental in the language experience. Hindi and Kannada text workflows remain available. The optional local IndicConformer profile transcribes regional cart turns with fewer errors on the synthetic evaluation. Its confidence-free output requires an explicit on-screen or typed final confirmation.
+Use the default English voice route for the live demo. Hindi and Kannada recognition remain experimental. Their conversation text and regional synthesis are available in the default image. The optional local IndicConformer profile transcribes regional cart turns with fewer errors on the synthetic evaluation. Its confidence-free output requires an explicit on-screen or typed final confirmation.
 
 ```sh
 ./scripts/fetch-indic-models.sh
 docker compose -f docker-compose.yml -f docker-compose.indic.yml up --build
 ```
 
-This adds local Hindi and Kannada weights, about 198 MB per locale, and a pinned CPU runtime. The default image packages one Whisper model. You can select the slower evaluated alternative with `WHISPER_MODEL_VARIANT=small-q5_1 docker compose up --build`.
+This mounts local Hindi and Kannada weights, about 198 MB per locale, and adds a pinned CPU runtime. Initial downloads are keyless. Later startup uses only local files. The default image packages one Whisper model. You can select the slower evaluated alternative with `WHISPER_MODEL_VARIANT=small-q5_1 docker compose up --build`.
 
 For your own microphone evaluation, open [table 12 with diagnostics](http://localhost:3000/?table=12&voice-test=1). Select the expected intent, speak a command, check the actual transcript, reported time, cart and clarification, then mark correctness and log the result. Export the transcript-only JSON if needed. This page also offers explicitly activated experimental hands-free mode. Use a separate demo table and reset its cart between tests.
 
 [Multilingual evaluation and screenshots](docs/MULTILINGUAL_EVALUATION.md) · [Current verification](docs/TESTING.md)
+
+[Conversational sprint results, benchmarks and manual test guide](docs/CONVERSATIONAL_EVALUATION.md)

@@ -49,7 +49,10 @@ test('experimental capture resumes after playback and stops on explicit cancel',
     Object.defineProperty(SpeechSynthesisUtterance.prototype, 'voice', { set: () => {}, configurable: true })
     // Mock only playback so the echo interlock can be tested deterministically.
     speechSynthesis.speak = (utterance) => {
-      setTimeout(() => utterance.onend?.(new SpeechSynthesisEvent('end', { utterance })), 900)
+      utterance.onstart?.(new SpeechSynthesisEvent('start', { utterance }))
+      window.addEventListener('dineflow-test-end-playback', () => {
+        utterance.onend?.(new SpeechSynthesisEvent('end', { utterance }))
+      }, { once: true })
     }
     const capture = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices)
     navigator.mediaDevices.getUserMedia = async (options) => {
@@ -73,6 +76,7 @@ test('experimental capture resumes after playback and stops on explicit cancel',
   await expect(page.getByRole('button', { name: 'Stop playback' })).toBeVisible({ timeout: 20000 })
   await expect(page.locator('html')).toHaveAttribute('data-capture-count', '1')
   await expect(page.locator('html')).toHaveAttribute('data-capture-state', 'ended')
+  await page.evaluate(() => window.dispatchEvent(new Event('dineflow-test-end-playback')))
   await expect(page.locator('html')).toHaveAttribute('data-capture-count', '2', { timeout: 8000 })
   await page.getByRole('button', { name: 'End conversation', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Start speaking' })).toBeEnabled()

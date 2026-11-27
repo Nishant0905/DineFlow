@@ -31,6 +31,7 @@ COPY backend/requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
 COPY --from=whisper /build/out/bin/whisper-server /usr/local/bin/whisper-server
 COPY --from=model /models /models
+RUN apt-get update && apt-get install -y --no-install-recommends espeak-ng && rm -rf /var/lib/apt/lists/*
 COPY --from=frontend /src/dist /app/frontend
 COPY backend/app /app/app
 ARG WHISPER_MODEL_VARIANT

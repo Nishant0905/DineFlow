@@ -1,0 +1,1230 @@
+{
+  "baseline_commit": "0c06073",
+  "host": "Apple M3 Pro, 18 GB RAM, Docker Desktop, approx. 7.75 GiB VM",
+  "text": {
+    "baseline": {
+      "en-IN": {
+        "requests": 46,
+        "correct_intents": 21,
+        "correct_locale": 46,
+        "tasks_completed": 20,
+        "clarifications": 0,
+        "correct_cart_signatures": 8,
+        "labeled_cart_signatures": 15,
+        "unexpected_orders": 0,
+        "http": {
+          "count": 46,
+          "median_ms": 2.43,
+          "p95_ms": 9.379,
+          "max_ms": 13.288
+        },
+        "uncompleted": [
+          {
+            "text": "If you were eating here, what would you pick?",
+            "intent": "RECOMMEND_FOOD",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "What's good here?",
+            "intent": "RECOMMEND_FOOD",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "Which dish is the crowd favourite?",
+            "intent": "ASK_POPULAR",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "Suggest me your bestseller",
+            "intent": "ASK_POPULAR",
+            "actual": "RECOMMEND_FOOD",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "What do people usually order?",
+            "intent": "ASK_POPULAR",
+            "actual": "ADD_ITEM",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "I’m hungry, surprise me.",
+            "intent": "RECOMMEND_FOOD",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "What's your specialty?",
+            "intent": "RECOMMEND_FOOD",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "I'll have a couple of masala dosas.",
+            "intent": "ADD_ITEM",
+            "actual": "ADD_ITEM",
+            "cart": [
+              [
+                "masala-dosa",
+                1,
+                ""
+              ]
+            ],
+            "clarified": false
+          },
+          {
+            "text": "Could you bring out three idlis for us?",
+            "intent": "ADD_ITEM",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "I’ll take two butter naan and a chai.",
+            "intent": "ADD_ITEM",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "On second thought, forget the coffee.",
+            "intent": "REMOVE_ITEM",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [
+              [
+                "filter-coffee",
+                2,
+                ""
+              ]
+            ],
+            "clarified": false
+          },
+          {
+            "text": "Drop one chai from that.",
+            "intent": "REMOVE_ITEM",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [
+              [
+                "masala-chai",
+                2,
+                ""
+              ]
+            ],
+            "clarified": false
+          },
+          {
+            "text": "Actually, make that three.",
+            "intent": "CHANGE_QUANTITY",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [
+              [
+                "masala-dosa",
+                1,
+                ""
+              ]
+            ],
+            "clarified": false
+          },
+          {
+            "text": "What goes into the dal tadka?",
+            "intent": "ASK_INGREDIENTS",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "How is masala dosa different from plain dosa?",
+            "intent": "COMPARE_DISHES",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "What's the damage?",
+            "intent": "GET_TOTAL",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "How much does everything come to?",
+            "intent": "GET_TOTAL",
+            "actual": "ASK_PRICE",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "Can you remind me what I picked?",
+            "intent": "VIEW_CART",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "That's all for now.",
+            "intent": "REQUEST_CONFIRMATION",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [
+              [
+                "masala-dosa",
+                1,
+                ""
+              ]
+            ],
+            "clarified": false
+          },
+          {
+            "text": "Have they started making my food?",
+            "intent": "CHECK_ORDER_STATUS",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "Is my breakfast ready?",
+            "intent": "CHECK_ORDER_STATUS",
+            "actual": "FILTER_CATEGORY",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "If I can only try one dish while I'm here, which should it be?",
+            "intent": "RECOMMEND_FOOD",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "What keeps your regulars coming back?",
+            "intent": "ASK_POPULAR",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "Put a plain dosa down for me, please.",
+            "intent": "ADD_ITEM",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "Any word from the kitchen on my meal?",
+            "intent": "CHECK_ORDER_STATUS",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "What's the bill looking like so far?",
+            "intent": "GET_TOTAL",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          }
+        ]
+      },
+      "hi-IN": {
+        "requests": 48,
+        "correct_intents": 28,
+        "correct_locale": 48,
+        "tasks_completed": 26,
+        "clarifications": 0,
+        "correct_cart_signatures": 11,
+        "labeled_cart_signatures": 16,
+        "unexpected_orders": 0,
+        "http": {
+          "count": 48,
+          "median_ms": 2.48,
+          "p95_ms": 9.662,
+          "max_ms": 10.962
+        },
+        "uncompleted": [
+          {
+            "text": "आपके यहाँ सबसे अच्छा खाना क्या है?",
+            "intent": "RECOMMEND_FOOD",
+            "actual": "SHOW_MENU",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "यहाँ लोग सबसे ज़्यादा क्या मँगाते हैं?",
+            "intent": "ASK_POPULAR",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "आपके यहाँ कौन सी डिश सबसे ज़्यादा बिकती है?",
+            "intent": "ASK_POPULAR",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "आपकी खास डिश कौन सी है?",
+            "intent": "RECOMMEND_FOOD",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "मीठे में क्या है?",
+            "intent": "FILTER_CATEGORY",
+            "actual": "ASK_INGREDIENTS",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "एक और कॉफी डाल दो।",
+            "intent": "ADD_ITEM",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [
+              [
+                "filter-coffee",
+                1,
+                ""
+              ]
+            ],
+            "clarified": false
+          },
+          {
+            "text": "कॉफी हटा दो।",
+            "intent": "REMOVE_ITEM",
+            "actual": "REMOVE_ITEM",
+            "cart": [
+              [
+                "filter-coffee",
+                1,
+                ""
+              ]
+            ],
+            "clarified": false
+          },
+          {
+            "text": "रहने दो, चाय निकाल दीजिए।",
+            "intent": "REMOVE_ITEM",
+            "actual": "ADD_ITEM",
+            "cart": [
+              [
+                "masala-chai",
+                4,
+                ""
+              ]
+            ],
+            "clarified": false
+          },
+          {
+            "text": "नहीं, उसकी जगह तीन कर दो।",
+            "intent": "CHANGE_QUANTITY",
+            "actual": "CHANGE_QUANTITY",
+            "cart": [
+              [
+                "filter-coffee",
+                1,
+                ""
+              ]
+            ],
+            "clarified": false
+          },
+          {
+            "text": "पनीर टिक्का में क्या डालते हैं?",
+            "intent": "ASK_INGREDIENTS",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "अभी चाय मिल जाएगी क्या?",
+            "intent": "ASK_AVAILABILITY",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "रवा डोसा और सादा डोसा में क्या फ़र्क है?",
+            "intent": "COMPARE_DISHES",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "सब मिलाकर कितना देना पड़ेगा?",
+            "intent": "GET_TOTAL",
+            "actual": "ADD_ITEM",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "मैंने अब तक क्या क्या मँगवाया है?",
+            "intent": "VIEW_CART",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "बस, अभी के लिए इतना ही।",
+            "intent": "REQUEST_CONFIRMATION",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [
+              [
+                "filter-coffee",
+                1,
+                ""
+              ]
+            ],
+            "clarified": false
+          },
+          {
+            "text": "रसोई में मेरा खाना बनना शुरू हुआ?",
+            "intent": "CHECK_ORDER_STATUS",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "मेरा टिकट बुक कर दीजिए।",
+            "intent": "UNKNOWN_INTENT",
+            "actual": "ADD_ITEM",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "पहली बार आया हूँ, यहाँ क्या चखना चाहिए?",
+            "intent": "RECOMMEND_FOOD",
+            "actual": "ADD_ITEM",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "आपके पुराने ग्राहक बार-बार क्या मँगवाते हैं?",
+            "intent": "ASK_POPULAR",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "दाल तड़का किस चीज़ से बनता है?",
+            "intent": "ASK_INGREDIENTS",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "मेरे लिए एक सादा डोसा ले आइए।",
+            "intent": "ADD_ITEM",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "अभी तक हमारा बिल कितना बना?",
+            "intent": "GET_TOTAL",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          }
+        ]
+      },
+      "kn-IN": {
+        "requests": 46,
+        "correct_intents": 24,
+        "correct_locale": 46,
+        "tasks_completed": 22,
+        "clarifications": 2,
+        "correct_cart_signatures": 9,
+        "labeled_cart_signatures": 16,
+        "unexpected_orders": 0,
+        "http": {
+          "count": 46,
+          "median_ms": 2.52,
+          "p95_ms": 3.65,
+          "max_ms": 9.862
+        },
+        "uncompleted": [
+          {
+            "text": "ನಿಮ್ಮಲ್ಲಿ ತಿನ್ನಲು ಯಾವುದು ಚೆನ್ನಾಗಿದೆ?",
+            "intent": "RECOMMEND_FOOD",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "ಏನಾದರೂ ಒಳ್ಳೆಯ ತಿನಿಸು ಹೇಳಿ.",
+            "intent": "RECOMMEND_FOOD",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "ಇಲ್ಲಿ ಜನ ಹೆಚ್ಚಾಗಿ ಏನನ್ನು ತರಿಸಿಕೊಳ್ಳುತ್ತಾರೆ?",
+            "intent": "ASK_POPULAR",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "ನಿಮ್ಮಲ್ಲಿ ಅತಿ ಹೆಚ್ಚು ಮಾರಾಟವಾಗುವ ತಿಂಡಿ ಯಾವುದು?",
+            "intent": "ASK_POPULAR",
+            "actual": "FILTER_CATEGORY",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "ಹಸಿವಾಗಿದೆ, ನೀವೇ ಒಂದು ತಿಂಡಿ ಆಯ್ಕೆ ಮಾಡಿ.",
+            "intent": "RECOMMEND_FOOD",
+            "actual": "FILTER_CATEGORY",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "ನಿಮ್ಮ ಅಡುಗೆಮನೆಯ ವಿಶೇಷ ಏನು?",
+            "intent": "RECOMMEND_FOOD",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "ಸಿಹಿ ತಿಂಡಿಗಳಲ್ಲಿ ಏನಿದೆ?",
+            "intent": "FILTER_CATEGORY",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "ದಯವಿಟ್ಟು ಒಂದು ಕಾಫಿ ತಂದುಕೊಡಿ.",
+            "intent": "ADD_ITEM",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "ಮೂರು ಇಡ್ಲಿ ಇರಲಿ.",
+            "intent": "ADD_ITEM",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "ಇನ್ನೊಂದು ಕಾಫಿ ಹಾಕಿ.",
+            "intent": "ADD_ITEM",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [
+              [
+                "filter-coffee",
+                1,
+                ""
+              ]
+            ],
+            "clarified": false
+          },
+          {
+            "text": "ಕಾಫಿಯನ್ನು ತೆಗೆದು ಹಾಕಿ.",
+            "intent": "REMOVE_ITEM",
+            "actual": "REMOVE_ITEM",
+            "cart": [
+              [
+                "filter-coffee",
+                1,
+                ""
+              ]
+            ],
+            "clarified": false
+          },
+          {
+            "text": "ನನ್ನ ಚಹಾವನ್ನು ತೆಗೆಯಿರಿ.",
+            "intent": "REMOVE_ITEM",
+            "actual": "REMOVE_ITEM",
+            "cart": [
+              [
+                "masala-chai",
+                1,
+                ""
+              ]
+            ],
+            "clarified": false
+          },
+          {
+            "text": "ಬದಲಿಗೆ ಮೂರನ್ನು ಮಾಡಿ.",
+            "intent": "CHANGE_QUANTITY",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [
+              [
+                "filter-coffee",
+                1,
+                ""
+              ]
+            ],
+            "clarified": false
+          },
+          {
+            "text": "ದಾಲ್ ತಡ್ಕಾ ಮಾಡಲು ಏನೇನು ಹಾಕುತ್ತೀರಿ?",
+            "intent": "ASK_INGREDIENTS",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "ಈಗ ಫಿಲ್ಟರ್ ಕಾಫಿ ಸಿಗುತ್ತಾ?",
+            "intent": "ASK_AVAILABILITY",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "ಮಸಾಲೆ ದೋಸೆ ಮತ್ತು ಖಾಲಿ ದೋಸೆಯ ನಡುವಿನ ವ್ಯತ್ಯಾಸವೇನು?",
+            "intent": "COMPARE_DISHES",
+            "actual": "ADD_ITEM",
+            "cart": [],
+            "clarified": true
+          },
+          {
+            "text": "ಎಲ್ಲ ಸೇರಿ ಎಷ್ಟು ದುಡ್ಡಾಯಿತು?",
+            "intent": "GET_TOTAL",
+            "actual": "ASK_PRICE",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "ನಾನು ಏನೇನು ಆರ್ಡರ್ ಮಾಡಿದ್ದೇನೆ?",
+            "intent": "VIEW_CART",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "ಸಾಕು, ಇಷ್ಟೇ ಸದ್ಯಕ್ಕೆ.",
+            "intent": "REQUEST_CONFIRMATION",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [
+              [
+                "filter-coffee",
+                1,
+                ""
+              ]
+            ],
+            "clarified": false
+          },
+          {
+            "text": "ಅಡುಗೆ ಮನೆಯಲ್ಲಿ ನನ್ನ ಊಟ ಮಾಡಲು ಶುರು ಮಾಡಿದ್ದಾರಾ?",
+            "intent": "CHECK_ORDER_STATUS",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "ಇಲ್ಲಿಗೆ ಮೊದಲ ಬಾರಿಗೆ ಬಂದಿದ್ದೇನೆ, ಏನು ತಿನ್ನಲಿ?",
+            "intent": "RECOMMEND_FOOD",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "ನಿತ್ಯ ಬರುವವರು ಮತ್ತೆ ಮತ್ತೆ ಏನು ಕೇಳುತ್ತಾರೆ?",
+            "intent": "ASK_POPULAR",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "ನಮಗೆ ಎರಡು ಬಟರ್ ನಾನ್ ತರ್ತೀರಾ?",
+            "intent": "ADD_ITEM",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "ನಮ್ಮ ಬಿಲ್ ಇಲ್ಲಿಯವರೆಗೆ ಎಷ್ಟಾಗಿದೆ?",
+            "intent": "GET_TOTAL",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          }
+        ]
+      }
+    },
+    "current": {
+      "en-IN": {
+        "requests": 46,
+        "correct_intents": 45,
+        "correct_locale": 46,
+        "tasks_completed": 45,
+        "clarifications": 0,
+        "correct_cart_signatures": 14,
+        "labeled_cart_signatures": 15,
+        "unexpected_orders": 0,
+        "http": {
+          "count": 46,
+          "median_ms": 2.02,
+          "p95_ms": 3.256,
+          "max_ms": 4.729
+        },
+        "uncompleted": [
+          {
+            "text": "Put a plain dosa down for me, please.",
+            "intent": "ADD_ITEM",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          }
+        ]
+      },
+      "hi-IN": {
+        "requests": 48,
+        "correct_intents": 47,
+        "correct_locale": 48,
+        "tasks_completed": 47,
+        "clarifications": 1,
+        "correct_cart_signatures": 16,
+        "labeled_cart_signatures": 16,
+        "unexpected_orders": 0,
+        "http": {
+          "count": 48,
+          "median_ms": 1.91,
+          "p95_ms": 2.627,
+          "max_ms": 2.793
+        },
+        "uncompleted": [
+          {
+            "text": "पहली बार आया हूँ, यहाँ क्या चखना चाहिए?",
+            "intent": "RECOMMEND_FOOD",
+            "actual": "ADD_ITEM",
+            "cart": [],
+            "clarified": true
+          }
+        ]
+      },
+      "kn-IN": {
+        "requests": 46,
+        "correct_intents": 42,
+        "correct_locale": 46,
+        "tasks_completed": 42,
+        "clarifications": 0,
+        "correct_cart_signatures": 15,
+        "labeled_cart_signatures": 16,
+        "unexpected_orders": 0,
+        "http": {
+          "count": 46,
+          "median_ms": 1.8,
+          "p95_ms": 2.272,
+          "max_ms": 2.788
+        },
+        "uncompleted": [
+          {
+            "text": "ಇಲ್ಲಿಗೆ ಮೊದಲ ಬಾರಿಗೆ ಬಂದಿದ್ದೇನೆ, ಏನು ತಿನ್ನಲಿ?",
+            "intent": "RECOMMEND_FOOD",
+            "actual": "VIEW_CART",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "ನಿತ್ಯ ಬರುವವರು ಮತ್ತೆ ಮತ್ತೆ ಏನು ಕೇಳುತ್ತಾರೆ?",
+            "intent": "ASK_POPULAR",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "ನಮಗೆ ಎರಡು ಬಟರ್ ನಾನ್ ತರ್ತೀರಾ?",
+            "intent": "ADD_ITEM",
+            "actual": "UNKNOWN_INTENT",
+            "cart": [],
+            "clarified": false
+          },
+          {
+            "text": "ಮನೆಗೆ ಕೊನೆಯ ಬಸ್ ಯಾವಾಗ ಬರುತ್ತದೆ?",
+            "intent": "UNKNOWN_INTENT",
+            "actual": "CHECK_ORDER_STATUS",
+            "cart": [],
+            "clarified": false
+          }
+        ]
+      }
+    }
+  },
+  "intent_providers": {
+    "sparse": {
+      "model_bytes": 9834,
+      "startup_ms": 7.8,
+      "locales": {
+        "en-IN": {
+          "correct": 32,
+          "count": 38,
+          "abstained": 10,
+          "mixed_correct": 0,
+          "mixed_count": 0,
+          "median_ms": 0.703,
+          "max_ms": 1.496
+        },
+        "hi-IN": {
+          "correct": 28,
+          "count": 37,
+          "abstained": 12,
+          "mixed_correct": 0,
+          "mixed_count": 2,
+          "median_ms": 0.701,
+          "max_ms": 1.662
+        },
+        "kn-IN": {
+          "correct": 28,
+          "count": 36,
+          "abstained": 6,
+          "mixed_correct": 0,
+          "mixed_count": 1,
+          "median_ms": 0.762,
+          "max_ms": 1.697
+        }
+      },
+      "peak_rss_native_units": 43302912
+    },
+    "minilm_int8_arm64": {
+      "model_bytes": 127493916,
+      "startup_ms": 1025.1,
+      "locales": {
+        "en-IN": {
+          "correct": 30,
+          "count": 38,
+          "abstained": 7,
+          "mixed_correct": 0,
+          "mixed_count": 0,
+          "median_ms": 1.726,
+          "max_ms": 3.178
+        },
+        "hi-IN": {
+          "correct": 28,
+          "count": 37,
+          "abstained": 2,
+          "mixed_correct": 0,
+          "mixed_count": 2,
+          "median_ms": 1.767,
+          "max_ms": 2.437
+        },
+        "kn-IN": {
+          "correct": 19,
+          "count": 36,
+          "abstained": 18,
+          "mixed_correct": 0,
+          "mixed_count": 1,
+          "median_ms": 1.706,
+          "max_ms": 2.282
+        }
+      },
+      "peak_rss_native_units": 651706368
+    }
+  },
+  "minilm_sha256": {
+    "onnx": "783fea82d71a58179b830a4dbd2d58447e640609e98eedf9ffa12622d375a672",
+    "tokenizer": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8"
+  },
+  "synthetic_voice": {
+    "whisper_arm64_baseline_heldout": {
+      "en-IN": {
+        "requests": 20,
+        "tasks_completed": 8,
+        "accepted_reply_count": 19,
+        "token_edits": 20,
+        "reference_tokens": 123,
+        "asr_http": {
+          "count": 20,
+          "median_ms": 1180.5,
+          "p95_ms": 1225,
+          "max_ms": 1228
+        },
+        "audio_to_reply_http": null
+      },
+      "hi-IN": {
+        "requests": 20,
+        "tasks_completed": 0,
+        "accepted_reply_count": 1,
+        "token_edits": 115,
+        "reference_tokens": 97,
+        "asr_http": {
+          "count": 20,
+          "median_ms": 1183.5,
+          "p95_ms": 1233,
+          "max_ms": 1639
+        },
+        "audio_to_reply_http": null
+      },
+      "kn-IN": {
+        "requests": 20,
+        "tasks_completed": 0,
+        "accepted_reply_count": 0,
+        "token_edits": 111,
+        "reference_tokens": 85,
+        "asr_http": {
+          "count": 20,
+          "median_ms": 1197.5,
+          "p95_ms": 1242,
+          "max_ms": 1638
+        },
+        "audio_to_reply_http": null
+      }
+    },
+    "whisper_arm64_current_heldout": {
+      "en-IN": {
+        "requests": 20,
+        "tasks_completed": 8,
+        "accepted_reply_count": 19,
+        "token_edits": 20,
+        "reference_tokens": 123,
+        "asr_http": {
+          "count": 20,
+          "median_ms": 1164.5,
+          "p95_ms": 1187,
+          "max_ms": 1202
+        },
+        "audio_to_reply_http": {
+          "count": 19,
+          "median_ms": 1171.61,
+          "p95_ms": 1205.13,
+          "max_ms": 1205.13
+        }
+      },
+      "hi-IN": {
+        "requests": 20,
+        "tasks_completed": 0,
+        "accepted_reply_count": 1,
+        "token_edits": 115,
+        "reference_tokens": 97,
+        "asr_http": {
+          "count": 20,
+          "median_ms": 1174.0,
+          "p95_ms": 1320,
+          "max_ms": 1626
+        },
+        "audio_to_reply_http": {
+          "count": 1,
+          "median_ms": 1231.03,
+          "p95_ms": 1231.03,
+          "max_ms": 1231.03
+        }
+      },
+      "kn-IN": {
+        "requests": 20,
+        "tasks_completed": 0,
+        "accepted_reply_count": 0,
+        "token_edits": 111,
+        "reference_tokens": 85,
+        "asr_http": {
+          "count": 20,
+          "median_ms": 1202.5,
+          "p95_ms": 1258,
+          "max_ms": 1678
+        },
+        "audio_to_reply_http": null
+      }
+    },
+    "whisper_arm64_current_dev": {
+      "en-IN": {
+        "requests": 5,
+        "tasks_completed": 5,
+        "accepted_reply_count": 5,
+        "token_edits": 5,
+        "reference_tokens": 27,
+        "asr_http": {
+          "count": 5,
+          "median_ms": 1173,
+          "p95_ms": 1222,
+          "max_ms": 1222
+        },
+        "audio_to_reply_http": {
+          "count": 5,
+          "median_ms": 1178.06,
+          "p95_ms": 1226.25,
+          "max_ms": 1226.25
+        }
+      }
+    },
+    "whisper_amd64_emulated_current_dev": {
+      "en-IN": {
+        "requests": 5,
+        "tasks_completed": 5,
+        "accepted_reply_count": 5,
+        "token_edits": 5,
+        "reference_tokens": 27,
+        "asr_http": {
+          "count": 5,
+          "median_ms": 4243,
+          "p95_ms": 4918,
+          "max_ms": 4918
+        },
+        "audio_to_reply_http": {
+          "count": 5,
+          "median_ms": 4250.43,
+          "p95_ms": 4934.58,
+          "max_ms": 4934.58
+        }
+      },
+      "hi-IN": {
+        "requests": 5,
+        "tasks_completed": 1,
+        "accepted_reply_count": 1,
+        "token_edits": 25,
+        "reference_tokens": 25,
+        "asr_http": {
+          "count": 5,
+          "median_ms": 5033,
+          "p95_ms": 5484,
+          "max_ms": 5484
+        },
+        "audio_to_reply_http": {
+          "count": 1,
+          "median_ms": 4959.22,
+          "p95_ms": 4959.22,
+          "max_ms": 4959.22
+        }
+      },
+      "kn-IN": {
+        "requests": 5,
+        "tasks_completed": 0,
+        "accepted_reply_count": 0,
+        "token_edits": 28,
+        "reference_tokens": 21,
+        "asr_http": {
+          "count": 5,
+          "median_ms": 5895,
+          "p95_ms": 6815,
+          "max_ms": 6815
+        },
+        "audio_to_reply_http": null
+      }
+    },
+    "indic_arm64_heldout": {
+      "hi-IN": {
+        "requests": 20,
+        "tasks_completed": 13,
+        "accepted_reply_count": 20,
+        "token_edits": 26,
+        "reference_tokens": 97,
+        "asr_http": {
+          "count": 20,
+          "median_ms": 101.0,
+          "p95_ms": 147,
+          "max_ms": 587
+        },
+        "audio_to_reply_http": {
+          "count": 20,
+          "median_ms": 106.11,
+          "p95_ms": 155.71,
+          "max_ms": 593.86
+        }
+      },
+      "kn-IN": {
+        "requests": 20,
+        "tasks_completed": 7,
+        "accepted_reply_count": 20,
+        "token_edits": 23,
+        "reference_tokens": 85,
+        "asr_http": {
+          "count": 20,
+          "median_ms": 97.0,
+          "p95_ms": 134,
+          "max_ms": 413
+        },
+        "audio_to_reply_http": {
+          "count": 20,
+          "median_ms": 101.84,
+          "p95_ms": 139.27,
+          "max_ms": 418.78
+        }
+      }
+    },
+    "indic_denoised_arm64_heldout": {
+      "hi-IN": {
+        "requests": 20,
+        "tasks_completed": 11,
+        "accepted_reply_count": 20,
+        "token_edits": 24,
+        "reference_tokens": 97,
+        "asr_http": {
+          "count": 20,
+          "median_ms": 94.0,
+          "p95_ms": 115,
+          "max_ms": 117
+        },
+        "audio_to_reply_http": {
+          "count": 20,
+          "median_ms": 99.73,
+          "p95_ms": 120.93,
+          "max_ms": 123.24
+        }
+      },
+      "kn-IN": {
+        "requests": 20,
+        "tasks_completed": 11,
+        "accepted_reply_count": 20,
+        "token_edits": 18,
+        "reference_tokens": 85,
+        "asr_http": {
+          "count": 20,
+          "median_ms": 96.0,
+          "p95_ms": 131,
+          "max_ms": 131
+        },
+        "audio_to_reply_http": {
+          "count": 20,
+          "median_ms": 101.53,
+          "p95_ms": 135.57,
+          "max_ms": 135.81
+        }
+      }
+    },
+    "indic_trimmed_arm64_heldout": {
+      "hi-IN": {
+        "requests": 20,
+        "tasks_completed": 7,
+        "accepted_reply_count": 19,
+        "token_edits": 29,
+        "reference_tokens": 97,
+        "asr_http": {
+          "count": 20,
+          "median_ms": 169.0,
+          "p95_ms": 264,
+          "max_ms": 1122
+        },
+        "audio_to_reply_http": {
+          "count": 19,
+          "median_ms": 180.99,
+          "p95_ms": 1134.55,
+          "max_ms": 1134.55
+        }
+      },
+      "kn-IN": {
+        "requests": 20,
+        "tasks_completed": 7,
+        "accepted_reply_count": 20,
+        "token_edits": 25,
+        "reference_tokens": 85,
+        "asr_http": {
+          "count": 20,
+          "median_ms": 210.5,
+          "p95_ms": 384,
+          "max_ms": 1020
+        },
+        "audio_to_reply_http": {
+          "count": 20,
+          "median_ms": 226.35,
+          "p95_ms": 392.27,
+          "max_ms": 1036.63
+        }
+      }
+    }
+  },
+  "synthesis_http": {
+    "arm64": {
+      "en-IN": {
+        "median_ms": 18.235,
+        "max_ms": 26.11,
+        "bytes": 173634,
+        "frames": 86795,
+        "hz": 22050,
+        "peak": 27670
+      },
+      "hi-IN": {
+        "median_ms": 17.595,
+        "max_ms": 36.85,
+        "bytes": 190718,
+        "frames": 95337,
+        "hz": 22050,
+        "peak": 32516
+      },
+      "kn-IN": {
+        "median_ms": 21.115000000000002,
+        "max_ms": 36.56,
+        "bytes": 214294,
+        "frames": 107125,
+        "hz": 22050,
+        "peak": 28047
+      }
+    },
+    "amd64-emulated": {
+      "en-IN": {
+        "median_ms": 100.58,
+        "max_ms": 114.05,
+        "bytes": 173634,
+        "frames": 86795,
+        "hz": 22050,
+        "peak": 27670
+      },
+      "hi-IN": {
+        "median_ms": 85.86,
+        "max_ms": 103.37,
+        "bytes": 190718,
+        "frames": 95337,
+        "hz": 22050,
+        "peak": 32516
+      },
+      "kn-IN": {
+        "median_ms": 79.0,
+        "max_ms": 99.36,
+        "bytes": 214294,
+        "frames": 107125,
+        "hz": 22050,
+        "peak": 28047
+      }
+    }
+  },
+  "cold_readiness_ms": {
+    "arm64": [
+      907,
+      886,
+      1061
+    ],
+    "amd64": [
+      1493,
+      1404,
+      1427
+    ]
+  },
+  "regional_spoken_order_probe": {
+    "hi-IN": {
+      "recognition": {
+        "transcript": "मेरे लिए एक फ़िल्टर कॉफ़ी दीजिए",
+        "language": "hi-IN",
+        "provider": "indic-conformer",
+        "needs_review": false,
+        "confirmation_confident": false,
+        "transcription_ms": 126
+      },
+      "spoken_cart_intent": "ADD_ITEM",
+      "spoken_cart_total": 5000,
+      "pending": true,
+      "voice_consent_rejected": "uncertain_confirmation",
+      "placed_order": "DF-0051",
+      "duplicate_returns_same_id": true,
+      "localized_status": "ऑर्डर DF-0051: तैयार।"
+    },
+    "kn-IN": {
+      "recognition": {
+        "transcript": "ಒಂದು ಕಿಲ್ಟರ್ ಕೊಫಿ ಕೊಡಿ",
+        "language": "kn-IN",
+        "provider": "indic-conformer",
+        "needs_review": false,
+        "confirmation_confident": false,
+        "transcription_ms": 115
+      },
+      "spoken_cart_intent": "UNKNOWN_INTENT",
+      "spoken_cart_total": 0,
+      "pending": false,
+      "voice_consent_rejected": "uncertain_confirmation",
+      "placed_order": null,
+      "duplicate_returns_same_id": false,
+      "localized_status": "ಈ ಸೆಷನ್‌ನಲ್ಲಿ ಇನ್ನೂ ಆರ್ಡರ್ ಕಳುಹಿಸಿಲ್ಲ."
+    }
+  },
+  "kannada_text_correction": {
+    "initial_intent": "UNKNOWN_INTENT",
+    "order": "DF-0052",
+    "localized_status": "ಆರ್ಡರ್ DF-0052: ಸಿದ್ಧ."
+  }
+}

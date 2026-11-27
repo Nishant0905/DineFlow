@@ -93,9 +93,13 @@ def evaluate(url, locale, split, folder):
         audio = fixture(path, smoke.UTTERANCES[locale][0], prompt)
         start = time.monotonic()
         stt = smoke.request(url, "/speech/transcribe", (locale, path.read_bytes()), multipart=True)
-        ms = round((time.monotonic() - start) * 1000)
-        expected = message(reference, canonical)
+        transcribed = time.monotonic()
+        ms = round((transcribed - start) * 1000)
         transcript = stt.get("transcript")
+        result = message(candidate, transcript, source="local",
+                         confident=stt.get("confirmation_confident", False)) if transcript and not stt["needs_review"] else {}
+        responded = time.monotonic()
+        expected = message(reference, canonical)
         if transcript:
             # Replay the intended prefix in an isolated session to measure interpretation
             # independently of mistakes earlier in the continuous candidate flow.
@@ -105,8 +109,6 @@ def evaluate(url, locale, split, folder):
             parsed = message(probe, transcript)
         else:
             parsed = {}
-        result = message(candidate, transcript, source="local",
-                         confident=stt.get("confirmation_confident", False)) if transcript and not stt["needs_review"] else {}
         want = signature(expected)
         got = signature(result) if "cart" in result else before
         before = got
@@ -122,6 +124,8 @@ def evaluate(url, locale, split, folder):
                "actual_transcript": transcript, "expected_intent": target, "interpreted_intent": parsed.get("intent"),
                "actual_intent": result.get("intent"), "expected_cart": want, "cart_if_transcript_accepted": signature(parsed),
                "actual_cart": got, "audio": audio, "latency_ms": ms, "passed": bool(passed),
+               "reply_ms": round((responded - transcribed) * 1000, 2) if result else None,
+               "voice_response_ms": round((responded - start) * 1000, 2) if result else None,
                "speech": {k: v for k, v in stt.items() if k != "transcript"},
                "reference_words": len(tokens(prompt)), "word_edits": edit_distance(tokens(prompt), tokens(transcript or ""))}
         if expected.get("intent") != target:

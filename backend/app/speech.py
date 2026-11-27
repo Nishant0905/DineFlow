@@ -47,8 +47,16 @@ class LocalWhisper:
 
     def capability(self):
         running = self.process is not None and self.process.returncode is None
-        return {"provider": self.settings.provider, "available": self.ready and running,
-                "model": self.settings.model.stem, "indic_locales": self.indic.capability(),
+        available = self.ready and running
+        regional = self.indic.capability() if available else []
+        locales = {
+            locale: {"provider": "indic-conformer" if locale in regional else "whisper",
+                     "experimental": locale != "en-IN",
+                     "voice_confirmation": locale not in regional}
+            for locale in LANGUAGES if available
+        }
+        return {"provider": self.settings.provider, "available": available,
+                "model": self.settings.model.stem, "indic_locales": regional, "locales": locales,
                 "message": self.detail if running or not self.ready else "Local speech stopped."}
 
     async def start(self):

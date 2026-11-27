@@ -24,7 +24,7 @@ class SessionIn(Payload):
 class ConversationIn(Payload):
     session_id: UUID
     text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
-    language: Language = "en-IN"
+    language: Language | None = None
     source: Literal["text", "local", "browser"] = "text"
     # Confidence is returned by local transcription to let the browser display an editable draft.
     confirmation_confident: bool = False
@@ -49,3 +49,51 @@ class MenuChange(Payload):
     description: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=300)] | None = None
     price_paise: Annotated[int, Field(strict=True, ge=1, le=1_000_000)] | None = None
     available: Annotated[bool, Field(strict=True)] | None = None
+
+
+class SessionLanguage(Payload):
+    language: Language
+
+
+Intent = Literal[
+    "ADD_ITEM", "REMOVE_ITEM", "CHANGE_QUANTITY", "MODIFY_ITEM", "ASK_PRICE",
+    "ASK_INGREDIENTS", "ASK_AVAILABILITY", "ASK_POPULAR", "RECOMMEND_FOOD",
+    "COMPARE_DISHES", "GET_TOTAL", "VIEW_CART", "REQUEST_CONFIRMATION",
+    "CONFIRM_ORDER", "CANCEL_CONFIRMATION", "CHECK_ORDER_STATUS", "UNKNOWN_INTENT",
+    "CLEAR_CART", "SHOW_MENU", "FILTER_BUDGET", "FILTER_CATEGORY", "FILTER_VEGETARIAN",
+    "FILTER_NON_VEGETARIAN", "REQUEST_HELP", "GREETING",
+]
+
+
+class ProposalFields(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True, frozen=True)
+
+
+class RecommendationFilters(ProposalFields):
+    vegetarian: bool | None = None
+    maximum_price_paise: int | None = Field(default=None, ge=0, le=100_000_000)
+    spice_preference: Literal["mild", "extra_spicy"] | None = None
+    category: Literal["breakfast", "starters", "mains", "beverages", "desserts"] | None = None
+
+
+class DishReference(ProposalFields):
+    item_id: ItemId
+    quantity: Quantity | None = None
+
+
+class ActionProposal(ProposalFields):
+    intent: Intent
+    language: Language
+    filters: RecommendationFilters = Field(default_factory=RecommendationFilters)
+    references: tuple[DishReference, ...] = ()
+    instruction: Instruction = ""
+    requires_clarification: bool = False
+    options: tuple[ItemId, ...] = ()
+    unresolved_quantity: Quantity | None = None
+    needs_quantity: bool = False
+    cheaper: bool = False
+
+
+class SynthesisIn(Payload):
+    language: Language
+    text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1600)]

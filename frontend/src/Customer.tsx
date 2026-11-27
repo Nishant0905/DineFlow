@@ -83,7 +83,11 @@ function TableOrder({ table, lang, diagnostics }: { table: number; lang: Lang; d
   const action = useRef(false)
   const input = useRef<HTMLInputElement>(null)
   const key = `dineflow-table-${table}`
-  const latest = replies.at(-1)
+  const syncedLocale = useRef<{ session: string; lang: Lang } | null>(null)
+  const selectedLanguage = useRef(lang)
+  selectedLanguage.current = lang
+  const localizedReplies = replies.filter((reply) => reply.language === lang)
+  const latest = localizedReplies.at(-1)
   const words = (key: Parameters<typeof t>[1]) => t(lang, key)
 
   useEffect(() => {
@@ -151,6 +155,14 @@ function TableOrder({ table, lang, diagnostics }: { table: number; lang: Lang; d
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, table, init])
 
+  useEffect(() => {
+    if (!session || busy || (syncedLocale.current?.session === session && syncedLocale.current.lang === lang)) return
+    // Persist an explicit language selection even before the next conversation turn.
+    void api(`/sessions/${session}/language`, json('PATCH', { language: lang }))
+      .then(() => { syncedLocale.current = { session, lang } })
+      .catch(() => {})
+  }, [session, lang, busy])
+
   const orderId = order?.id
   useEffect(() => {
     if (!orderId) return
@@ -185,6 +197,7 @@ function TableOrder({ table, lang, diagnostics }: { table: number; lang: Lang; d
         }),
       )
       setCart(result.cart)
+      syncedLocale.current = { session, lang: result.language }
       if (diagnostics && source !== 'text')
         setAttempt(
           (previous) =>
@@ -199,7 +212,9 @@ function TableOrder({ table, lang, diagnostics }: { table: number; lang: Lang; d
       setReplies((old) => [...old.slice(-19), result])
       setReview('')
       setDraft('')
-      voice.speak(result.assistant_message)
+      if (selectedLanguage.current === result.language) {
+        voice.speak(result.speech_text ?? result.assistant_message, result.language)
+      }
     } catch (e) {
       if (e instanceof ApiError && e.code === 'uncertain_confirmation') {
         showDraft(text)
@@ -253,6 +268,7 @@ function TableOrder({ table, lang, diagnostics }: { table: number; lang: Lang; d
     voice.cancel()
     setHandsFree(false)
     setReview('')
+    setDraft('')
   }, [lang, voice.cancel])
   useEffect(() => {
     if (voice.error) {
@@ -456,7 +472,9 @@ function TableOrder({ table, lang, diagnostics }: { table: number; lang: Lang; d
               </button>
             )}
           </div>
-          {lang === 'kn-IN' && <p className="regional-note">{words('experimentalKannada')}</p>}
+          {(lang === 'kn-IN' || cap?.speech.locales?.[lang]?.experimental) && (
+            <p className="regional-note">{words(lang === 'kn-IN' ? 'experimentalKannada' : 'experimentalHindi')}</p>
+          )}
           {(voice.error || error || (cap && !cap.speech.available && !external)) && (
             <div className="notice" role="alert">
               <CircleAlert size={17} />
@@ -488,32 +506,32 @@ function TableOrder({ table, lang, diagnostics }: { table: number; lang: Lang; d
               <div className="transcript">
                 <span>{words('transcript')}</span>
                 <p>{latest.transcript}</p>
-                <button className="plain" type="button" disabled={blocked} onClick={() => openText()}>
+                <button className="plain" type="button" disabled={blocked} onClick={() => openText(latest.intent === 'UNKNOWN_INTENT' ? latest.transcript : '')}>
                   {words('typeCorrection')}
                 </button>
               </div>
               <div className="answer">
                 <AudioLines size={19} />
-                <p>{latest.assistant_message}</p>
+                <p lang={latest.language}>{latest.assistant_message}</p>
                 <button
                   type="button"
                   className="icon-button"
                   disabled={working}
                   aria-label={words('replay')}
-                  onClick={() => voice.speak(latest.assistant_message, true)}
+                  onClick={() => voice.speak(latest.speech_text ?? latest.assistant_message, latest.language, true)}
                 >
                   <Volume2 size={18} />
                 </button>
               </div>
             </div>
           )}
-          {replies.length > 1 && (
+          {localizedReplies.length > 1 && (
             <details className="history">
               <summary>{words('conversation')}</summary>
-              {replies.slice(0, -1).map((reply, i) => (
+              {localizedReplies.slice(0, -1).map((reply, i) => (
                 <div key={i}>
                   <strong>{reply.transcript}</strong>
-                  <p>{reply.assistant_message}</p>
+                  <p lang={reply.language}>{reply.assistant_message}</p>
                 </div>
               ))}
             </details>

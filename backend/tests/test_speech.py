@@ -45,3 +45,30 @@ def test_local_indic_transcript_never_authorizes_final_consent():
     assert not result["needs_review"]
     assert not result["confirmation_confident"]
     assert analyze_indic("لغة غير متوقعة", "kn-IN", monotonic())["needs_review"]
+
+
+@pytest.mark.parametrize(("locale", "expected"), [("hi-IN", "फ़ॉर्मैट"), ("kn-IN", "ಸ್ವರೂಪ")])
+def test_bad_audio_uses_the_sessions_locale(client, locale, expected):
+    sid = client.post("/api/v1/sessions", json={"language": locale}).json()["session_id"]
+    response = client.post("/api/v1/speech/transcribe", data={"session_id": sid},
+                           files={"audio": ("fixture.wav", b"not audio", "audio/wav")})
+    assert response.status_code == 415
+    assert expected in response.json()["detail"]
+
+
+def test_browser_confidence_is_not_final_consent(client, send, sid):
+    send("One coffee", "hi-IN")
+    send("ऑर्डर कन्फर्म करो", "hi-IN")
+    response = client.post("/api/v1/conversations/message", json={
+        "session_id": sid, "text": "हाँ, कन्फर्म", "source": "browser",
+        "language": "hi-IN", "confirmation_confident": True,
+    })
+    assert response.status_code == 422 and "पुष्टि" in response.json()["detail"]
+    assert not client.get("/api/v1/orders").json()
+
+
+def test_spoken_rupee_amounts_are_localized():
+    from app.language import speech_text
+
+    assert speech_text("कुल ₹1,290.50 है।", "hi-IN") == "कुल 1290 रुपये 50 पैसे है।"
+    assert speech_text("ಒಟ್ಟು ₹290.", "kn-IN") == "ಒಟ್ಟು 290 ರೂಪಾಯಿ."

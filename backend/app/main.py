@@ -5,16 +5,19 @@ from uuid import UUID, uuid4
 
 from fastapi import APIRouter, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .config import Settings
-from .conversation import VOCABULARY, converse, normalize
+from .conversation import converse
+from .language import message
+from .understanding import DEFAULT_PROVIDER, VOCABULARY, normalize
 from .database import connection, initialize, menu, now
 from .ordering import OrderProblem, add, cart, invalidate, order_view, set_line, update_status
-from .schemas import CartAdd, CartChange, ConversationIn, ItemId, Language, MenuChange, SessionIn, StatusChange
+from .schemas import CartAdd, CartChange, ConversationIn, ItemId, Language, MenuChange, SessionIn, SessionLanguage, StatusChange, SynthesisIn
 from .speech import LocalWhisper, SpeechProblem
+from .synthesis import LocalSynthesis
 
 
 def error(status, code, detail):
@@ -52,7 +55,7 @@ def require_session(db, sid):
     return session
 
 
-def create_app(settings=None, provider_factory=LocalWhisper):
+def create_app(settings=None, provider_factory=LocalWhisper, intent_provider=DEFAULT_PROVIDER):
     settings = settings or Settings()
     audio_limit = settings.max_mb * 1024 * 1024
 
@@ -60,6 +63,7 @@ def create_app(settings=None, provider_factory=LocalWhisper):
     async def lifespan(app):
         initialize(settings.database)
         app.state.speech = provider_factory(settings)
+        app.state.synthesis = LocalSynthesis()
         await app.state.speech.start()
         try:
             yield
@@ -93,6 +97,7 @@ def create_app(settings=None, provider_factory=LocalWhisper):
     @api.get("/capabilities")
     def capabilities(request: Request):
         return {"speech": request.app.state.speech.capability(), "languages": ["en-IN", "hi-IN", "kn-IN"],
+                "synthesis": request.app.state.synthesis.capability(),
                 "max_audio_seconds": settings.max_seconds, "max_audio_bytes": audio_limit}
 
     @api.get("/restaurants")
@@ -121,34 +126,61 @@ def create_app(settings=None, provider_factory=LocalWhisper):
             db.execute("INSERT INTO carts(session_id) VALUES (?)", (sid,))
             return {"session_id": sid, "table_number": body.table_number, "language": body.language, "cart": cart(db, sid)}
 
+    @api.patch("/sessions/{session_id}/language")
+    def change_language(session_id: UUID, body: SessionLanguage):
+        sid = str(session_id)
+        with connection(settings.database, write=True) as db:
+            require_session(db, sid)
+            db.execute("UPDATE customer_sessions SET language=? WHERE id=?", (body.language, sid))
+        return {"language": body.language}
+
     @api.post("/speech/transcribe")
     async def transcribe(request: Request, audio: Annotated[UploadFile, File()],
-                         language: Annotated[Language, Form()] = "en-IN"):
+                         language: Annotated[Language | None, Form()] = None,
+                         session_id: Annotated[UUID | None, Form()] = None):
         try:
+            if language is None and session_id is not None:
+                with connection(settings.database) as db:
+                    language = require_session(db, str(session_id))["language"]
+            language = language or "en-IN"
             contents = await audio.read(audio_limit + 1)
         finally:
             await audio.close()
-        if len(contents) > audio_limit:
-            raise SpeechProblem(413, "too_large", "This recording exceeds the upload limit.")
-        if not contents:
-            raise SpeechProblem(422, "no_speech", "The recording was empty.")
-        return await request.app.state.speech.transcribe(contents, language)
+        try:
+            if len(contents) > audio_limit:
+                raise SpeechProblem(413, "too_large", "This recording exceeds the upload limit.")
+            if not contents:
+                raise SpeechProblem(422, "no_speech", "The recording was empty.")
+            return await request.app.state.speech.transcribe(contents, language)
+        except SpeechProblem as exc:
+            if language != "en-IN":
+                raise SpeechProblem(exc.status, exc.code, message(language, exc.code)) from exc
+            raise
+
+    @api.post("/speech/synthesize")
+    async def synthesize(request: Request, body: SynthesisIn):
+        audio = await request.app.state.synthesis.render(body.text, body.language)
+        if audio is None:
+            raise SpeechProblem(503, "tts_unavailable", message(body.language, "tts_unavailable"))
+        return Response(audio, media_type="audio/wav", headers={"Cache-Control": "no-store"})
 
     @api.post("/conversations/message")
     def conversation(body: ConversationIn):
         sid = str(body.session_id)
-        if (body.source != "text" and not body.confirmation_confident
-                and normalize(body.text) in VOCABULARY["confirm"]):
-            raise SpeechProblem(422, "uncertain_confirmation", "Please repeat or type your confirmation.")
         with connection(settings.database, write=True) as db:
-            return converse(db, require_session(db, sid), body.text, body.language)
+            session = require_session(db, sid)
+            language = body.language or session["language"]
+            if (body.source != "text" and (body.source == "browser" or not body.confirmation_confident)
+                    and normalize(body.text) in VOCABULARY["confirm"]):
+                raise SpeechProblem(422, "uncertain_confirmation", message(language, "uncertain_confirmation"))
+            return converse(db, session, body.text, language, intent_provider)
 
     @api.get("/sessions/{session_id}/cart")
     def get_cart(session_id: UUID):
         sid = str(session_id)
         with connection(settings.database) as db:
             session = require_session(db, sid)
-            return {**cart(db, sid), "state": session["state"], "table_number": session["table_number"],
+            return {**cart(db, sid), "state": session["state"], "table_number": session["table_number"], "language": session["language"],
                     "order": order_view(db, session["last_order_id"]) if session["last_order_id"] else None}
 
     @api.post("/sessions/{session_id}/cart/items", status_code=201)

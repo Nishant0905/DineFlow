@@ -13,6 +13,8 @@ export type VoiceAttempt = {
 
 const intents = [
   'RECOMMEND_FOOD',
+  'ASK_POPULAR',
+  'SHOW_MENU',
   'FILTER_VEGETARIAN',
   'FILTER_NON_VEGETARIAN',
   'FILTER_BUDGET',
@@ -20,15 +22,19 @@ const intents = [
   'ASK_PRICE',
   'ASK_AVAILABILITY',
   'ASK_INGREDIENTS',
+  'COMPARE_DISHES',
   'ADD_ITEM',
   'CHANGE_QUANTITY',
   'MODIFY_ITEM',
   'REMOVE_ITEM',
   'GET_TOTAL',
+  'VIEW_CART',
   'REQUEST_CONFIRMATION',
   'CONFIRM_ORDER',
+  'CANCEL_CONFIRMATION',
   'CHECK_ORDER_STATUS',
   'CLEAR_CART',
+  'UNKNOWN_INTENT',
 ]
 
 export function VoiceDiagnostics({

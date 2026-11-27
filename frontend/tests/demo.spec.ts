@@ -126,7 +126,8 @@ test('voice surface handles microphone denial', async ({ page }) => {
   await expect(page.getByRole('textbox', { name: 'Type what you’d say…' })).toBeVisible()
 })
 
-test('an absent synthesis voice leaves a readable answer and ordering controls', async ({ page }) => {
+test('an absent synthesis voice and unavailable fallback leave a readable answer and controls', async ({ page }) => {
+  await page.route('**/speech/synthesize', (route) => route.fulfill({ status: 503 }))
   await page.addInitScript(() => {
     speechSynthesis.getVoices = () => []
   })
@@ -137,3 +138,44 @@ test('an absent synthesis voice leaves a readable answer and ordering controls',
   await expect(page.locator('.answer')).toContainText('Your order is empty')
   await expect(page.getByRole('button', { name: 'Start speaking' })).toBeEnabled()
 })
+
+
+for (const regional of [
+  { locale: 'hi-IN', type: 'टाइप करें', send: 'संदेश भेजें', text: 'दो मसाला डोसा देना', reply: /कुल ₹240/ },
+  { locale: 'kn-IN', type: 'ಟೈಪ್ ಮಾಡಿ', send: 'ಸಂದೇಶ ಕಳುಹಿಸಿ', text: 'ನನಗೆ ಎರಡು masala dosa ಬೇಕು', reply: /ಒಟ್ಟು ₹240/ },
+] as const) {
+  test(`a ${regional.locale} reply uses the regional WAV fallback when only English is installed`, async ({ page, request }) => {
+    const caps = await (await request.get('/api/v1/capabilities')).json()
+    test.skip(!caps.synthesis?.locales.includes(regional.locale), 'The real eSpeak fallback is installed by Docker.')
+    await page.addInitScript(() => {
+      localStorage.setItem('dineflow-mute', 'false')
+      const voices = [{ lang: 'en-IN', localService: true }] as SpeechSynthesisVoice[]
+      speechSynthesis.getVoices = () => voices
+      speechSynthesis.speak = (utterance) => {
+        document.documentElement.dataset.browserVoice = utterance.lang
+      }
+      const play = HTMLMediaElement.prototype.play
+      HTMLMediaElement.prototype.play = function () {
+        this.addEventListener('playing', () => {
+          document.documentElement.dataset.localPlayback = 'playing'
+        }, { once: true })
+        return play.call(this)
+      }
+    })
+    await page.goto('/?table=9')
+    await page.getByLabel('Language').selectOption(regional.locale)
+    await page.getByRole('button', { name: regional.type, exact: true }).click()
+    await page.getByRole('textbox').fill(regional.text)
+    const audio = page.waitForResponse((response) => response.url().endsWith('/speech/synthesize'))
+    await page.getByRole('button', { name: regional.send }).click()
+    const wav = await audio
+    expect(wav.status()).toBe(200)
+    expect(wav.request().postDataJSON().language).toBe(regional.locale)
+    expect(wav.headers()['content-type']).toBe('audio/wav')
+    expect(Number(wav.headers()['content-length'])).toBeGreaterThan(44)
+    await expect(page.locator('.answer p')).toHaveAttribute('lang', regional.locale)
+    await expect(page.locator('.answer p')).toHaveText(regional.reply)
+    await expect(page.locator('html')).toHaveAttribute('data-local-playback', 'playing')
+    expect(await page.locator('html').getAttribute('data-browser-voice')).toBeNull()
+  })
+}

@@ -1,0 +1,72 @@
+{
+  "RECOMMEND_FOOD": [
+    "what should i try here", "which dish would you pick to eat", "just surprise us with a food suggestion", "what is worth trying", "what do you think i should eat", "what is especially good here", "give me an idea for lunch", "pick a dish for me i am starving", "what is the house special", "suggest a hearty meal", "something substantial that won't break the bank",
+    "आपके यहाँ खाने में क्या अच्छा है", "खाने के लिए बढ़िया क्या रहेगा", "मेरे लिए कोई बढ़िया पकवान चुनिए", "भूख लगी है कुछ सुझाइए", "आपकी रसोई का खास व्यंजन क्या है", "आज आप क्या खाने को कहेंगे", "kuch accha khana suggest karo",
+    "ನಿಮ್ಮಲ್ಲಿ ಯಾವ ತಿನಿಸು ಚೆನ್ನಾಗಿರುತ್ತದೆ", "ರುಚಿಯಾದ ಯಾವುದಾದರೂ ತಿನಿಸನ್ನು ಸೂಚಿಸಿ", "ಊಟಕ್ಕೆ ಏನಾದರೂ ಒಳ್ಳೆಯದು ಹೇಳಿ", "ಹಸಿವಾಗಿದೆ ನೀವೇ ಏನಾದರೂ ಆರಿಸಿ", "ನಿಮ್ಮ ಹೋಟೆಲಿನ ವಿಶೇಷ ತಿನಿಸು ಯಾವುದು", "ಯಾವ ಊಟ ಚೆನ್ನಾಗಿರುತ್ತೆ"
+  ],
+  "ASK_POPULAR": [
+    "what sells the most", "which meals do people order most", "what's most popular with diners", "what is your best selling dish", "which food do customers order most often", "what is the favourite among regulars",
+    "यहाँ सबसे ज्यादा कौन सा खाना बिकता है", "ग्राहकों का सबसे पसंदीदा खाना क्या है", "यहाँ आम तौर पर लोग क्या मँगवाते हैं", "आपके मेनू में सबसे लोकप्रिय क्या है",
+    "ಗ್ರಾಹಕರು ಹೆಚ್ಚಾಗಿ ಯಾವ ತಿನಿಸನ್ನು ಕೇಳುತ್ತಾರೆ", "ಯಾವ ತಿನಿಸು ಅತಿ ಹೆಚ್ಚು ಮಾರಾಟ ಆಗುತ್ತದೆ", "ಇಲ್ಲಿ ಜನರಿಗೆ ಪ್ರಿಯವಾದ ತಿನಿಸು ಯಾವುದು", "ಎಲ್ಲರಿಗೂ ಇಷ್ಟವಾಗುವ ಊಟ ಯಾವುದು"
+  ],
+  "ADD_ITEM": [
+    "i'll take dish", "bring us amount dish please", "we'll go with that one", "let's have dish for the table", "could i get dish too", "another dish please", "can you bring amount dish", "i'll go with the first one",
+    "मेरे लिए amount dish ले आइए", "एक और dish जोड़ दीजिए", "मुझे amount dish खाने हैं", "वही ले आना", "मेरे लिए dish रखना", "dish डाल दीजिए", "ek dish bhi de do",
+    "ನನಗೆ amount dish ತಂದುಕೊಡಿ", "ನಮಗೆ dish ಕೊಟ್ಟುಬಿಡಿ", "ಇನ್ನೊಂದು dish ಸೇರಿಸಿ", "ನನಗೆ dish ಇರಲಿ", "dish ಹಾಕಿಬಿಡಿ", "ಎರಡನೆಯದನ್ನು ಕೊಡಿ"
+  ],
+  "REMOVE_ITEM": [
+    "leave out the dish", "strike dish off my order", "skip the dish after all", "forget about the dish", "drop dish from the order", "take amount dish off",
+    "dish निकाल दीजिए", "dish रहने दीजिए उसे हटा दें", "dish मत रखिए", "ऑर्डर से dish कम कर दो",
+    "dish ಅನ್ನು ತೆಗೆದುಬಿಡಿ", "ನನ್ನ ಆರ್ಡರ್‌ನಿಂದ dish ತೆಗೆದು ಹಾಕಿ", "dish ತೆಗೆಯಿರಿ"
+  ],
+  "CHANGE_QUANTITY": [
+    "can you make that amount instead", "make it amount", "leave the dish at amount", "actually change it to amount",
+    "उसकी जगह amount रखो", "नहीं उसे amount कर दें", "dish की संख्या amount कर दो",
+    "ಬದಲಾಗಿ amount ಮಾಡಿ", "ಅದರ ಬದಲು amount ಮಾಡಿ", "dish ಪ್ರಮಾಣ amount ಇರಲಿ"
+  ],
+  "ASK_PRICE": [
+    "what would you charge for dish", "what is the dish priced at", "how much for dish", "what does dish run to",
+    "dish कितने रुपये की है", "dish का रेट क्या है", "dish के लिए कितने पैसे",
+    "dish ಎಷ್ಟು ರೂಪಾಯಿ", "dish ಗೆ ಎಷ್ಟು ದುಡ್ಡು", "dish ಬೆಲೆ ಎಷ್ಟಿದೆ"
+  ],
+  "ASK_INGREDIENTS": [
+    "what do you put in dish", "what goes in dish", "what do you make dish from", "does dish contain milk",
+    "dish में कौन सी चीजें डालते हैं", "dish किस चीज़ से बनता है", "dish में दूध तो नहीं",
+    "dish ಮಾಡಲು ಏನು ಹಾಕ್ತೀರಾ", "dish ಹೇಗೆ ಮಾಡುತ್ತಾರೆ", "dish ನಲ್ಲಿ ಹಾಲು ಇದೆಯೇ", "dish ನಲ್ಲಿ ಏನೇನು ಇದೆ"
+  ],
+  "ASK_AVAILABILITY": [
+    "can i still get dish today", "have you run out of dish", "are you serving dish right now", "is there any dish left",
+    "आज dish मिलेगा", "क्या dish अब भी मिल सकता है", "dish बची हुई है क्या",
+    "ಇವತ್ತು dish ಸಿಗುತ್ತದೆಯಾ", "dish ಇನ್ನೂ ಸಿಗುತ್ತಾ", "dish ಮುಗಿದು ಹೋಯಿತಾ"
+  ],
+  "COMPARE_DISHES": [
+    "whats the difference between dish and dish", "how do dish and dish differ", "compare dish with dish", "dish versus dish",
+    "dish और dish में क्या अंतर है", "dish और dish में कितना फर्क है", "dish की dish से तुलना",
+    "dish ಮತ್ತು dish ಮಧ್ಯೆ ಏನು ವ್ಯತ್ಯಾಸ", "dish ಗೂ dish ಗೂ ಏನು ವ್ಯತ್ಯಾಸ", "dish ಮತ್ತು dish ಹೋಲಿಸಿ"
+  ],
+  "GET_TOTAL": [
+    "how much do i owe you", "what's my bill so far", "how much have i spent", "what will all of that cost me", "how much does it add up to", "what is the damage today",
+    "सब मिलाकर कितने रुपये देने हैं", "अभी तक का बिल कितना है", "मुझे कितने पैसे देने हैं", "सबका जोड़ कितना हुआ",
+    "ಎಲ್ಲ ಸೇರಿ ಎಷ್ಟು ಹಣ ಕೊಡಬೇಕು", "ಬಿಲ್ ಎಷ್ಟಾಯಿತು", "ಇಲ್ಲಿಯವರೆಗೆ ಎಷ್ಟು ಹಣ ಆಯಿತು", "ನಾನು ಎಷ್ಟು ಕೊಡಬೇಕು"
+  ],
+  "VIEW_CART": [
+    "tell me what i've chosen so far", "what have i ordered so far", "remind me of my choices", "read my items back to me",
+    "मैंने अब तक क्या चुना है", "मैंने क्या क्या ऑर्डर किया", "मेरी सूची में क्या है",
+    "ನಾನು ಇಲ್ಲಿಯವರೆಗೆ ಏನೇನು ಕೇಳಿದ್ದೇನೆ", "ನಾನು ಏನು ತರಲು ಹೇಳಿದ್ದೆ", "ನನ್ನ ಪಟ್ಟಿಯಲ್ಲಿ ಏನೇನಿದೆ"
+  ],
+  "REQUEST_CONFIRMATION": [
+    "that will be everything", "that's it for now", "we're done ordering", "i'm finished choosing", "could you send my choices to the kitchen",
+    "बस इतना ही मँगवाना है", "मेरा हो गया बस", "अभी के लिए बस", "ऑर्डर रसोई में भेजिए",
+    "ಇಷ್ಟೇ ಸಾಕು ಈಗ", "ಸದ್ಯಕ್ಕೆ ಅಷ್ಟೇ ಸಾಕು", "ಇನ್ನು ಏನೂ ಬೇಡ ಸಾಕು", "ಅಡುಗೆ ಮನೆಗೆ ಆರ್ಡರ್ ಕಳುಹಿಸಿ"
+  ],
+  "CHECK_ORDER_STATUS": [
+    "is my food ready yet", "has the kitchen begun cooking my meal", "are they making my food yet", "when will my breakfast be ready", "is my meal on its way",
+    "मेरा खाना कब तैयार होगा", "क्या रसोई ने मेरा खाना बनाना शुरू किया", "मेरा नाश्ता बन गया क्या", "क्या मेरा खाना आ रहा है",
+    "ನನ್ನ ಊಟ ಸಿದ್ಧವಾಗಿದೆಯೇ", "ಅಡುಗೆಮನೆಯಲ್ಲಿ ನನ್ನ ತಿನಿಸು ಮಾಡಲು ಶುರು ಆಯ್ತಾ", "ನನ್ನ ತಿಂಡಿ ಆಯ್ತಾ", "ನನ್ನ ಊಟ ಯಾವಾಗ ಬರುತ್ತದೆ"
+  ],
+  "UNKNOWN_INTENT": [
+    "i love dish", "dish sounds lovely", "i might want dish later", "my sister cooks dish well", "the weather is pleasant", "buy a cinema ticket", "yes maybe later", "can you call a taxi", "tell me a joke", "don't add dish",
+    "dish का नाम अच्छा है", "मुझे dish पसंद है", "मेरी माँ अच्छी dish बनाती हैं", "बाद में शायद हाँ", "आज बारिश होगी क्या", "मेरे लिए बस का टिकट ले आओ",
+    "dish ಚೆನ್ನಾಗಿ ಕಾಣುತ್ತದೆ", "ನನಗೆ dish ಇಷ್ಟ", "ನಮ್ಮ ಮನೆಯಲ್ಲಿ dish ಮಾಡುತ್ತಾರೆ", "ಹೌದು ಬಹುಶಃ ಆಮೇಲೆ", "ಇವತ್ತು ಹವಾಮಾನ ಹೇಗಿದೆ", "ರೈಲಿನ ಟಿಕೆಟ್ ಬೇಕು"
+  ]
+}

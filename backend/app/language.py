@@ -1,3 +1,5 @@
+import re
+
 from .seed import LANGS
 
 MESSAGES = {
@@ -56,7 +58,7 @@ WORDS = {
     "cart": "cart|view order|show my order|मेरा ऑर्डर|कार्ट|ನನ್ನ ಆರ್ಡರ್|ಕಾರ್ಟ್",
     "remove": "remove|delete|take off|हटाओ|हटा दो|nikalo|hatao|ತೆಗೆದುಹಾಕಿ|ತೆಗೆದು ಹಾಕಿ|tegeduhaki|हटा दीजिए|हटा दें|हटाइए|हटाना|hata dijiye|hata do|ತೆಗೆದುಹಾಕು|ತೆಗೆದು ಹಾಕು|ತೆಗೆಯಿರಿ|tegedu haaki|tegedu haki",
     "quantity": "change quantity|set quantity|change to|increase to|decrease to|make it|कर दो|मात्रा|ಪ್ರಮಾಣ|quantity|मात्रा बदलो|quantity karo|sankhya|ಪ್ರಮಾಣವನ್ನು|ಸಂಖ್ಯೆ|quantity maadi|pramana",
-    "add": "add|give|want|order|get me|i ll have|i d like|चाहिए|चाहता|दे दो|दोनों दो|दीजिए|देना|जोड़ो|chahiye|de do|dijiye|ಕೊಡಿ|ಬೇಕು|ಸೇರಿಸಿ|kodi|beku|hakki|दीजिये|दें|दे दें|देना|jodo|chahie|kodu|serisi",
+    "add": "add|give|want|order|get me|i ll have|i will have|i d like|चाहिए|चाहता|दे दो|दोनों दो|दीजिए|देना|जोड़ो|chahiye|de do|dijiye|ಕೊಡಿ|ಬೇಕು|ಸೇರಿಸಿ|kodi|beku|hakki|दीजिये|दें|दे दें|देना|jodo|chahie|kodu|serisi",
     "allergy": "allergy|allergic|allergen|allergens|cross contamination|एलर्जी|ಅಲರ್ಜಿ",
     "ingredients": "ingredients|contains|made of|made with|is there|सामग्री|में क्या है|पड़ा है|पड़ता है|ಪದಾರ್ಥ|ಪದಾರ್ಥಗಳು|ಇದರಲ್ಲಿ|मसाले कौन|ಇರುವ ಪದಾರ್ಥ|ಪದಾರ್ಥಗಳಿವೆ|ಪದಾರ್ಥಗಳೇನು|padarthagalu",
     "price": "price|cost|how much|दाम|कीमत|कितने का|kitne ka|ಬೆಲೆ|ಎಷ್ಟು|bele",
@@ -78,7 +80,7 @@ WORDS = {
     "extra_spicy": "extra spicy|more spicy|ज़्यादा तीखा|ज्यादा तीखा|ಹೆಚ್ಚು ಖಾರ|hecchu khara",
     "no_onion": "no onion|without onion|बिना प्याज|बिना प्याज़|ಈರುಳ್ಳಿ ಬೇಡ",
     "no_sugar": "no sugar|without sugar|बिना चीनी|सಕ್ಕರೆ ಬೇಡ",
-    "negated_add": "do not add|don t add|do not want|don t want|do not order|don t order|no order|मत देना|मत दीजिए|नहीं चाहिए|nahi chahiye|mat dijiye|ಕೊಡಬೇಡಿ|ಸೇರಿಸಬೇಡಿ|beda|ಬೇಡ",
+    "negated_add": "do not add|don t add|do not want|don t want|do not order|don t order|no order|मत देना|मत दीजिए|नहीं चाहिए|nahi chahiye|mat dijiye|ಕೊಡಬೇಡಿ|ಸೇರಿಸಬೇಡಿ|beda|ಬೇಡ|not ordering|didn t order|no need to add",
     "reference": "it|them|that one|same|इसे|उसको|वही|isko|adannu|ಅದನ್ನು|ಅದೇ",
     "first": "first|पहला|पहली|pehla|ಮೊದಲ|ಮೊದಲನೆಯದು|modala",
     "second": "second|दूसरा|दूसरी|doosra|ಎರಡನೆಯದು|eradane",
@@ -106,3 +108,142 @@ BUDGETS = {"fifty": 50, "hundred": 100, "one hundred": 100, "one fifty": 150, "o
 
 def message(language, key, **values):
     return MESSAGES[key][LANGS.index(language)].format(**values)
+
+
+# Additional slots and guards shared by all conversation providers.
+WORDS.update({
+    "popular": "bestseller|best seller|best selling|most popular|crowd favourite|crowd favorite|सबसे लोकप्रिय|ಅತಿ ಹೆಚ್ಚು ಮಾರಾಟ|ಮಾರಾಟವಾಗುವ",
+    "vague_quantity": "a few|several|a bunch|a handful|how many|कुछेक|कई|ಕೆಲವು|ಹಲವು",
+    "aggregate": "everything|altogether|all this|all of it|सब मिलाकर|सबका|ಎಲ್ಲ ಸೇರಿ|ಎಲ್ಲಕ್ಕೂ",
+    "mention": "want to know|would like to know|interest in|thinking of|sounds nice|heard about|i ordered|we ordered|order had|had ordered|जानना|के बारे में|पिछले ऑर्डर|ಬಗ್ಗೆ ಕೇಳಬೇಕು|ಹಿಂದಿನ ಆರ್ಡರ್",
+    "empty_negated": "don t clear|do not clear|don t remove|do not remove|not remove|मत हटाओ|मत हटाना|ತೆಗೆದುಹಾಕಬೇಡಿ",
+    "compare": "difference|different from|compare|versus|vs|अंतर|फर्क|तुलना|ವ್ಯತ್ಯಾಸವೇನು|ವ್ಯತ್ಯಾಸ|ಹೋಲಿಸಿ",
+    "cheaper": "cheaper|less expensive|सस्ता|सस्ती|कम दाम|किफायती|ಅಗ್ಗ|ಅಗ್ಗದ|ಕಡಿಮೆ ಬೆಲೆ",
+    "hedge": "maybe|perhaps|might|thinking about|not sure|i don t think|शायद|सोच रहा|ಬಹುಶಃ|ಆಮೇಲೆ",
+    "another": "another|one more|एक और|ek aur|ಇನ್ನೊಂದು|ಮತ್ತೊಂದು",
+    "status_query": "ready|started making|started cooking|तैयार|बनना शुरू|ಸಿದ್ಧವಾಗಿದೆಯಾ|ಶುರು ಮಾಡಿದ್ದಾರಾ",
+    "meal_reference": "my food|my meal|my breakfast|our food|our meal|our breakfast|मेरा खाना|मेरा नाश्ता|ನನ್ನ ಊಟ|ನನ್ನ ತಿಂಡಿ",
+    "open_choice": "pick for me|choose for me|surprise me|आप ही|ನೀವೇ",
+    "finish": "that s all for now|that is all for now|बस इतना ही|ಸಾಕು ಇಷ್ಟೇ",
+})
+WORDS["reference"] += "|mine|that|one more|another|उसे|उसकी जगह|ಇನ್ನೊಂದು|ಅದಕ್ಕೆ|ಅದರ ಬದಲು"
+WORDS["quantity"] += "|make that|बदलकर|बदलें|ಬದಲಿಗೆ"
+WORDS["desserts"] += "|मीठे में|ಸಿಹಿ ತಿಂಡಿಗಳಲ್ಲಿ|ಸಿಹಿತಿಂಡಿಗಳು"
+WORDS["add"] += "|bring out|take one|रख देना|डाल दो|तಂದುಕೊಡಿ|ಇರಲಿ|ಹಾಕಿ"
+WORDS["remove"] += "|forget the|forget about|drop|निकाल दीजिए|निकाल दो"
+WORDS["ingredients"] += "|goes into|क्या डालते हैं|ಏನೇನು ಹಾಕುತ್ತೀರಿ"
+WORDS["availability"] += "|मिल जाएगी|ಸಿಗುತ್ತಾ"
+WORDS["budget"] += "|within|no more than|up to|अंदर|भीतर|ಒಳಗೆ"
+WORDS["inclusive"] += "|within|no more than|के अंदर|के भीतर|ಅದರೊಳಗೆ"
+WORDS["second"] += "|दूसरे वाला|ಎರಡನೆಯದನ್ನು|ಎರಡನೇ"
+WORDS["first"] += "|पहले वाला|ಮೊದಲನೆಯದನ್ನು|ಮೊದಲನೇ"
+WORDS["third"] += "|तीसरे वाला|ಮೂರನೆಯದನ್ನು|ಮೂರನೇ"
+NUMBERS = tuple(
+    numbers + {1: "|another|ಇನ್ನೊಂದು|ಮತ್ತೊಂದು", 2: "|couple|ಎರಡನ್ನು", 3: "|ಮೂರನ್ನು"}.get(i, "")
+    for i, numbers in enumerate(NUMBERS)
+)
+
+
+MESSAGES.update({
+    "clarify_quantity": ("How many would you like?", "कितने चाहिए?", "ಎಷ್ಟು ಬೇಕು?"),
+    "compare_which": ("Which two dishes would you like to compare?", "किन दो व्यंजनों की तुलना करूँ?", "ಯಾವ ಎರಡು ತಿನಿಸುಗಳನ್ನು ಹೋಲಿಸಲಿ?"),
+    "cheaper_which": ("What dish or price should I look below?", "किस व्यंजन या दाम से सस्ता चाहिए?", "ಯಾವ ತಿನಿಸಿಗಿಂತ ಅಥವಾ ಯಾವ ಬೆಲೆಗಿಂತ ಕಡಿಮೆ ಬೇಕು?"),
+    "specialties": ("Try these house specialties. {items}.", "हमारे यहाँ की ये खास चीज़ें आज़माएँ। {items}।", "ನಮ್ಮ ಮನೆಯ ಈ ವಿಶೇಷ ತಿನಿಸುಗಳನ್ನು ಪ್ರಯತ್ನಿಸಿ. {items}."),
+    "popular": ("These are popular in our completed orders. {items}.", "पूरे हो चुके ऑर्डरों में ये व्यंजन लोकप्रिय रहे हैं। {items}।", "ಪೂರ್ಣಗೊಂಡ ಆರ್ಡರ್‌ಗಳಲ್ಲಿ ಈ ತಿನಿಸುಗಳು ಜನಪ್ರಿಯವಾಗಿವೆ. {items}."),
+    "compare_dish": ("{item}, {diet}. {description}.", "{item}, {diet}। {description}।", "{item}, {diet}. {description}."),
+    "veg_label": ("vegetarian", "शाकाहारी", "ಸಸ್ಯಾಹಾರಿ"),
+    "nonveg_label": ("non-vegetarian", "मांसाहारी", "ಮಾಂಸಾಹಾರಿ"),
+    "uncertain_confirmation": ("Please repeat or type your confirmation.", "कृपया फिर से बोलें या अपनी पुष्टि लिखें।", "ದಯವಿಟ್ಟು ಮತ್ತೆ ಹೇಳಿ ಅಥವಾ ದೃಢೀಕರಣವನ್ನು ಟೈಪ್ ಮಾಡಿ."),
+    "tts_unavailable": ("Speech playback is unavailable.", "आवाज़ में जवाब अभी उपलब्ध नहीं है।", "ಧ್ವನಿ ಉತ್ತರ ಈಗ ಲಭ್ಯವಿಲ್ಲ."),
+})
+
+# Regional menu descriptions and the vocabulary for known ingredients and allergens.
+DESCRIPTIONS = {
+    "idli": ("सांभर और नारियल की चटनी के साथ दो नरम इडलियाँ", "ಸಾಂಬಾರ್ ಮತ್ತು ತೆಂಗಿನ ಚಟ್ನಿ ಜೊತೆ ಎರಡು ಮೃದುವಾದ ಇಡ್ಲಿಗಳು"),
+    "medu-vada": ("नारियल की चटनी के साथ कुरकुरा उड़द का वडा", "ತೆಂಗಿನ ಚಟ್ನಿ ಜೊತೆ ಗರಿಗರಿಯಾದ ಉದ್ದಿನ ವಡೆ"),
+    "masala-dosa": ("आलू का मसाला भरा कुरकुरा डोसा, साथ में सांभर और चटनी", "ಆಲೂಗಡ್ಡೆ ಪಲ್ಯ ತುಂಬಿದ ಗರಿಗರಿ ದೋಸೆ, ಜೊತೆ ಸಾಂಬಾರ್ ಮತ್ತು ಚಟ್ನಿ"),
+    "plain-dosa": ("सांभर और चटनी के साथ सुनहरा डोसा", "ಸಾಂಬಾರ್ ಮತ್ತು ಚಟ್ನಿ ಜೊತೆ ಬಂಗಾರದ ಬಣ್ಣದ ದೋಸೆ"),
+    "rava-dosa": ("जीरे और हरी मिर्च वाला पतला, कुरकुरा सूजी का डोसा", "ಜೀರಿಗೆ ಮತ್ತು ಹಸಿಮೆಣಸಿನಕಾಯಿ ಹಾಕಿದ ತೆಳುವಾದ ರವೆ ದೋಸೆ"),
+    "paneer-tikka": ("तंदूरी मसाले में भुने पनीर और शिमला मिर्च", "ತಂದೂರಿ ಮಸಾಲೆಯಲ್ಲಿ ಹುರಿದ ಪನೀರ್ ಮತ್ತು ದೊಣ್ಣೆ ಮೆಣಸಿನಕಾಯಿ"),
+    "gobi-manchurian": ("लहसुन वाली चटनी में कुरकुरी फूलगोभी", "ಬೆಳ್ಳುಳ್ಳಿ ಸಾಸ್‌ನಲ್ಲಿ ಗರಿಗರಿಯಾದ ಹೂಕೋಸು"),
+    "chicken-tikka": ("दही और मसालों में मेरिनेट किया हुआ भुना चिकन", "ಮೊಸರು ಮತ್ತು ಮಸಾಲೆಯಲ್ಲಿ ನೆನೆಸಿದ ಸುಟ್ಟ ಕೋಳಿ ಮಾಂಸ"),
+    "veg-biryani": ("सब्ज़ियों और मसालों के साथ खुशबूदार बासमती चावल", "ತರಕಾರಿ ಮತ್ತು ಮಸಾಲೆ ಹಾಕಿದ ಪರಿಮಳದ ಬಾಸ್ಮತಿ ಅಕ್ಕಿ"),
+    "chicken-biryani": ("मसालेदार चिकन के साथ पकाए गए बासमती चावल", "ಮಸಾಲೆ ಹಾಕಿದ ಕೋಳಿಮಾಂಸದೊಂದಿಗೆ ಬೇಯಿಸಿದ ಬಾಸ್ಮತಿ ಅಕ್ಕಿ"),
+    "paneer-butter-masala": ("टमाटर, मक्खन और काजू की ग्रेवी में पनीर", "ಟೊಮೇಟೊ, ಬೆಣ್ಣೆ ಮತ್ತು ಗೋಡಂಬಿ ಗ್ರೇವಿಯಲ್ಲಿ ಪನೀರ್"),
+    "dal-tadka": ("जीरे और लहसुन के तड़के वाली पीली दाल", "ಜೀರಿಗೆ ಮತ್ತು ಬೆಳ್ಳುಳ್ಳಿ ಒಗ್ಗರಣೆ ಹಾಕಿದ ತೊಗರಿಬೇಳೆ"),
+    "butter-naan": ("तंदूर में पका मुलायम नान, ऊपर से मक्खन", "ತಂದೂರಿನಲ್ಲಿ ಬೇಯಿಸಿದ ಮೃದುವಾದ ನಾನ್ ಮೇಲೆ ಬೆಣ್ಣೆ"),
+    "filter-coffee": ("गरम दूध वाली दक्षिण भारतीय फ़िल्टर कॉफ़ी", "ಬಿಸಿ ಹಾಲು ಹಾಕಿದ ದಕ್ಷಿಣ ಭಾರತೀಯ ಫಿಲ್ಟರ್ ಕಾಫಿ"),
+    "masala-chai": ("दूध, अदरक और मसालों के साथ उबली चाय", "ಹಾಲು, ಶುಂಠಿ ಮತ್ತು ಮಸಾಲೆ ಹಾಕಿ ಕುದಿಸಿದ ಚಹಾ"),
+    "lime-soda": ("ताज़े नींबू के रस वाला सोडा", "ತಾಜಾ ನಿಂಬೆ ರಸ ಹಾಕಿದ ಸೋಡಾ"),
+    "gulab-jamun": ("इलायची की चाशनी में नरम गुलाब जामुन", "ಏಲಕ್ಕಿ ಪಾಕದಲ್ಲಿ ನೆನೆಸಿದ ಮೃದುವಾದ ಗುಲಾಬ್ ಜಾಮೂನ್"),
+    "kesari-bath": ("घी और काजू के साथ बेंगलुरु शैली की मीठी सूजी", "ತುಪ್ಪ ಮತ್ತು ಗೋಡಂಬಿ ಹಾಕಿದ ಬೆಂಗಳೂರಿನ ಶೈಲಿಯ ಕೇಸರಿ ಬಾತ್"),
+}
+
+TERMS = {
+    "rice": ("चावल", "ಅಕ್ಕಿ"), "urad dal": ("उड़द दाल", "ಉದ್ದಿನ ಬೇಳೆ"),
+    "coconut": ("नारियल", "ತೆಂಗಿನಕಾಯಿ"), "pepper": ("काली मिर्च", "ಕರಿಮೆಣಸು"),
+    "potato": ("आलू", "ಆಲೂಗಡ್ಡೆ"), "onion": ("प्याज़", "ಈರುಳ್ಳಿ"),
+    "mustard": ("सरसों", "ಸಾಸಿವೆ"), "semolina": ("सूजी", "ರವೆ"),
+    "rice flour": ("चावल का आटा", "ಅಕ್ಕಿ ಹಿಟ್ಟು"), "cumin": ("जीरा", "ಜೀರಿಗೆ"),
+    "chilli": ("मिर्च", "ಮೆಣಸಿನಕಾಯಿ"), "wheat": ("गेहूँ", "ಗೋಧಿ"),
+    "wheat flour": ("गेहूँ का आटा", "ಗೋಧಿ ಹಿಟ್ಟು"), "paneer": ("पनीर", "ಪನೀರ್"),
+    "yogurt": ("दही", "ಮೊಸರು"), "bell pepper": ("शिमला मिर्च", "ದೊಣ್ಣೆ ಮೆಣಸಿನಕಾಯಿ"),
+    "spices": ("मसाले", "ಮಸಾಲೆಗಳು"), "milk": ("दूध", "ಹಾಲು"),
+    "cauliflower": ("फूलगोभी", "ಹೂಕೋಸು"), "soy sauce": ("सोया सॉस", "ಸೋಯಾ ಸಾಸ್"),
+    "garlic": ("लहसुन", "ಬೆಳ್ಳುಳ್ಳಿ"), "soy": ("सोया", "ಸೋಯಾ"),
+    "chicken": ("चिकन", "ಕೋಳಿ ಮಾಂಸ"), "ginger": ("अदरक", "ಶುಂಠಿ"),
+    "vegetables": ("सब्ज़ियाँ", "ತರಕಾರಿಗಳು"), "ghee": ("घी", "ತುಪ್ಪ"),
+    "tomato": ("टमाटर", "ಟೊಮೇಟೊ"), "butter": ("मक्खन", "ಬೆಣ್ಣೆ"),
+    "cashews": ("काजू", "ಗೋಡಂಬಿ"), "toor dal": ("अरहर दाल", "ತೊಗರಿಬೇಳೆ"),
+    "coffee": ("कॉफ़ी", "ಕಾಫಿ"), "sugar": ("चीनी", "ಸಕ್ಕರೆ"),
+    "tea": ("चाय", "ಚಹಾ"), "cardamom": ("इलायची", "ಏಲಕ್ಕಿ"),
+    "lime": ("नींबू", "ನಿಂಬೆಹಣ್ಣು"), "soda water": ("सोडा पानी", "ಸೋಡಾ ನೀರು"),
+    "salt": ("नमक", "ಉಪ್ಪು"), "milk solids": ("दूध के ठोस अंश", "ಹಾಲಿನ ಘನಾಂಶ"),
+}
+
+
+def descriptions(item_id, english):
+    regional = DESCRIPTIONS.get(item_id, ("विवरण उपलब्ध नहीं है", "ವಿವರಣೆ ಲಭ್ಯವಿಲ್ಲ"))
+    return dict(zip(LANGS, (english.rstrip("."), *regional)))
+
+
+def detail_terms(language, terms):
+    if not terms:
+        return message(language, "unrecorded")
+    if language == "en-IN":
+        return ", ".join(terms)
+    if any(term not in TERMS for term in terms):
+        fallback = {"hi-IN": "पूरी जानकारी के लिए स्टाफ से पूछें", "kn-IN": "ಪೂರ್ಣ ಮಾಹಿತಿಗಾಗಿ ಸಿಬ್ಬಂದಿಯನ್ನು ಕೇಳಿ"}
+        return fallback[language]
+    return ", ".join(TERMS[term][LANGS.index(language) - 1] for term in terms)
+
+
+MESSAGES.update({
+    "too_large": ("This recording is too large.", "रिकॉर्डिंग बहुत बड़ी है।", "ರೆಕಾರ್ಡಿಂಗ್ ತುಂಬಾ ದೊಡ್ಡದಾಗಿದೆ."),
+    "no_speech": ("I couldn't hear that clearly. Please try again.", "आवाज़ साफ़ सुनाई नहीं दी। कृपया फिर से बोलें।", "ಮಾತು ಸ್ಪಷ್ಟವಾಗಿ ಕೇಳಿಸಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಹೇಳಿ."),
+    "speech_unavailable": ("Speech recognition is unavailable. You can type your request.", "अभी आवाज़ पहचान उपलब्ध नहीं है। अपना अनुरोध लिख सकते हैं।", "ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಲಭ್ಯವಿಲ್ಲ. ನಿಮ್ಮ ಕೋರಿಕೆಯನ್ನು ಟೈಪ್ ಮಾಡಬಹುದು."),
+    "speech_busy": ("Speech recognition is busy. Try again in a moment.", "आवाज़ पहचान अभी व्यस्त है। थोड़ी देर में फिर कोशिश करें।", "ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಈಗ ಕಾರ್ಯನಿರತವಾಗಿದೆ. ಸ್ವಲ್ಪ ಹೊತ್ತಿನ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."),
+    "audio_timeout": ("Audio conversion timed out.", "रिकॉर्डिंग तैयार करने में बहुत समय लगा।", "ಧ್ವನಿ ಪರಿವರ್ತನೆಗೆ ಹೆಚ್ಚು ಸಮಯ ಬೇಕಾಯಿತು."),
+    "invalid_audio": ("The recording could not be read.", "रिकॉर्डिंग पढ़ी नहीं जा सकी।", "ರೆಕಾರ್ಡಿಂಗ್ ಓದಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ."),
+    "audio_duration": ("Try a shorter recording.", "कृपया कम समय की रिकॉर्डिंग करें।", "ದಯವಿಟ್ಟು ಚಿಕ್ಕ ರೆಕಾರ್ಡಿಂಗ್ ಮಾಡಿ."),
+    "audio_format": ("That recording format is unsupported.", "यह रिकॉर्डिंग फ़ॉर्मैट उपलब्ध नहीं है।", "ಈ ರೆಕಾರ್ಡಿಂಗ್ ಸ್ವರೂಪ ಬೆಂಬಲಿತವಾಗಿಲ್ಲ."),
+    "speech_timeout": ("Transcription timed out. Try a shorter recording.", "आवाज़ समझने में बहुत समय लगा। थोड़ा कम बोलकर कोशिश करें।", "ಲಿಪ್ಯಂತರಕ್ಕೆ ಹೆಚ್ಚು ಸಮಯ ಬೇಕಾಯಿತು. ಚಿಕ್ಕ ವಾಕ್ಯ ಹೇಳಿ."),
+    "speech_failed": ("Speech recognition failed. Please try again.", "आवाज़ पहचानी नहीं जा सकी। कृपया फिर कोशिश करें।", "ಧ್ವನಿಯನ್ನು ಗುರುತಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."),
+    "long_transcript": ("Try a shorter request.", "कृपया छोटा अनुरोध बोलें।", "ದಯವಿಟ್ಟು ಚಿಕ್ಕ ಕೋರಿಕೆ ಹೇಳಿ."),
+})
+
+
+
+def speech_text(text, language):
+    units = {
+        "en-IN": ("rupee", "rupees", "paise"), "hi-IN": ("रुपया", "रुपये", "पैसे"),
+        "kn-IN": ("ರೂಪಾಯಿ", "ರೂಪಾಯಿ", "ಪೈಸೆ"),
+    }
+
+    def amount(match):
+        whole, part = match.groups()
+        whole = int(whole.replace(",", ""))
+        single, plural, paise = units[language]
+        return f"{whole} {single if whole == 1 else plural}" + (f" {int(part)} {paise}" if part else "")
+
+    return re.sub(r"₹([0-9](?:[0-9,]*[0-9])?)(?:\.([0-9]{2}))?", amount, text)

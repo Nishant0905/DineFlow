@@ -71,14 +71,27 @@ export function useVoice(
     xhr: null as XMLHttpRequest | null,
     meter: null as AudioContext | null,
     utterance: null as SpeechSynthesisUtterance | null,
+    playback: null as HTMLAudioElement | null,
+    playbackUrl: '',
+    playbackRequest: null as AbortController | null,
+    speechId: 0,
+    playbackTimer: 0,
   })
   const callback = useRef(onTranscript)
   callback.current = onTranscript
   const audio = active.current
 
   const stopSpeech = useCallback(() => {
-    if (audio.utterance || window.speechSynthesis?.speaking) audio.quietSince = performance.now()
+    audio.speechId++
+    clearTimeout(audio.playbackTimer)
+    if (audio.utterance || audio.playback || window.speechSynthesis?.speaking) audio.quietSince = performance.now()
     audio.utterance = null
+    audio.playbackRequest?.abort()
+    audio.playbackRequest = null
+    audio.playback?.pause()
+    audio.playback = null
+    if (audio.playbackUrl) URL.revokeObjectURL(audio.playbackUrl)
+    audio.playbackUrl = ''
     window.speechSynthesis?.cancel()
     setPhase((p) => (p === 'responding' ? 'ready' : p))
   }, [audio])
@@ -121,19 +134,6 @@ export function useVoice(
   }, [audio, cancel])
 
   useEffect(() => {
-    const synth = window.speechSynthesis
-    const available = () =>
-      setNoVoice(
-        !synth?.getVoices().some((v) => v.lang.toLowerCase().startsWith(lang.slice(0, 2)) && v.localService),
-      )
-    available()
-    synth?.addEventListener('voiceschanged', available)
-    return () => {
-      synth?.removeEventListener('voiceschanged', available)
-    }
-  }, [lang])
-
-  useEffect(() => {
     setProcessingSeconds(0)
     if (phase !== 'processing') return
     const start = performance.now()
@@ -149,30 +149,83 @@ export function useVoice(
     setPhase('error')
   }
 
-  function speak(text: string, force = false) {
+  function speak(text: string, replyLanguage: Lang, force = false) {
     if (!force && muted) return
+    stopSpeech()
+    setNoVoice(false)
+    const speechId = audio.speechId
+    const current = () => audio.speechId === speechId
+    const finished = (failed = false) => {
+      if (!current()) return
+      stopSpeech()
+      setNoVoice(failed)
+    }
+
+    async function playLocal() {
+      if (!current()) return
+      if (!cap?.synthesis?.locales.includes(replyLanguage)) {
+        finished(true)
+        return
+      }
+      setPhase('responding')
+      const request = new AbortController()
+      audio.playbackRequest = request
+      try {
+        const response = await fetch('/api/v1/speech/synthesize', {
+          method: 'POST',
+          signal: AbortSignal.any([request.signal, AbortSignal.timeout(5000)]),
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text, language: replyLanguage }),
+        })
+        if (!response.ok) throw new Error('Synthesis unavailable')
+        const blob = await response.blob()
+        if (!current()) return
+        audio.playbackUrl = URL.createObjectURL(blob)
+        const player = new Audio(audio.playbackUrl)
+        audio.playback = player
+        player.onplaying = () => {
+          if (current()) setPhase('responding')
+        }
+        player.onended = () => finished()
+        player.onerror = () => finished(true)
+        await player.play()
+      } catch {
+        finished(true)
+      }
+    }
+
     const synth = window.speechSynthesis
-    const voices = synth?.getVoices().filter((v) => v.localService) ?? []
-    const selected =
-      voices.find((v) => v.lang.toLowerCase() === lang.toLowerCase()) ??
-      voices.find((v) => v.lang.toLowerCase().startsWith(lang.slice(0, 2)))
+    const voices = synth?.getVoices().filter((voice) => voice.localService) ?? []
+    const target = replyLanguage.toLowerCase()
+    const localeOf = (voice: SpeechSynthesisVoice) => voice.lang.toLowerCase().replaceAll('_', '-')
+    const selected = voices.find((voice) => localeOf(voice) === target)
+      ?? voices.find((voice) => localeOf(voice).split('-')[0] === target.split('-')[0])
     if (!synth || !selected) {
-      setNoVoice(true)
+      void playLocal()
       return
     }
-    stopSpeech()
     const utterance = new SpeechSynthesisUtterance(text)
     audio.utterance = utterance
-    utterance.lang = lang
+    utterance.lang = replyLanguage
     utterance.voice = selected
-    utterance.onend = utterance.onerror = () => {
-      if (audio.utterance !== utterance) return
+    const browserFailed = () => {
+      if (!current() || audio.utterance !== utterance) return
+      clearTimeout(audio.playbackTimer)
+      utterance.onend = utterance.onerror = null
       audio.utterance = null
-      audio.quietSince = performance.now()
-      setPhase('ready')
+      synth.cancel()
+      void playLocal()
     }
+    utterance.onend = () => finished()
+    utterance.onstart = () => clearTimeout(audio.playbackTimer)
+    utterance.onerror = browserFailed
     setPhase('responding')
-    synth.speak(utterance)
+    audio.playbackTimer = window.setTimeout(browserFailed, 1800)
+    try {
+      synth.speak(utterance)
+    } catch {
+      browserFailed()
+    }
   }
 
   function stopRecording() {

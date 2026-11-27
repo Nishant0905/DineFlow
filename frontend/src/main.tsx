@@ -31,7 +31,7 @@ function App() {
           path="*"
           element={
             <main className="shell standalone">
-              <h1>Page not found</h1>
+              <h1>{t(lang, 'pageNotFound')}</h1>
               <Link to="/">{t(lang, 'order')}</Link>
             </main>
           }

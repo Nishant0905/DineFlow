@@ -200,3 +200,126 @@ def test_regional_consent_is_exact_and_requires_current_review(send):
 def test_hindi_loanword_nukta_spelling_is_normalized(send):
     send("एक फ़िल्टर कॉफ़ी दीजिए", "hi-IN")
     assert send("मेरा ऑर्डर कन्फ़र्म करो", "hi-IN")["cart"]["requires_confirmation"]
+
+
+def test_conversation_locale_is_persistent_and_switch_explicit(client):
+    base = "/api/v1"
+    sid = client.post(base + "/sessions", json={"language": "hi-IN"}).json()["session_id"]
+
+    def send(text):
+        return client.post(base + "/conversations/message", json={"session_id": sid, "text": text}).json()
+
+    assert send("Mujhe two masala dosa chahiye.")["cart"]["total_paise"] == 24000
+    hindi = send("કુદરતી ભૂલ coffee")
+    assert hindi["language"] == "hi-IN" and "समझ नहीं आया" in hindi["assistant_message"]
+    assert client.patch(f"{base}/sessions/{sid}/language", json={"language": "kn-IN"}).status_code == 200
+    kannada = send("ಒಟ್ಟು ಎಷ್ಟು?")
+    assert kannada["language"] == "kn-IN" and "ಒಟ್ಟು" in kannada["assistant_message"]
+    assert kannada["cart"]["total_paise"] == 24000
+
+
+def test_followups_are_grounded_and_keep_diet_budget_and_spice(send):
+    initial = send("Recommend a mild vegetarian meal under ₹200")
+    assert initial["recommended_items"]
+    assert all(i["vegetarian"] and i["price_paise"] < 20000 and "mild" in i["customizations"]
+               for i in initial["recommended_items"])
+    cheaper = send("Anything cheaper?")
+    assert len(cheaper["recommended_items"]) >= 2
+    assert all(i["price_paise"] < initial["recommended_items"][0]["price_paise"]
+               for i in cheaper["recommended_items"])
+    expected = cheaper["recommended_items"][1]["id"]
+    selected = send("I'll take the second one")
+    assert selected["cart"]["items"][0]["item_id"] == expected
+    assert send("Actually, make that three.")["cart"]["items"][0]["quantity"] == 3
+    assert send("Add another one.")["cart"]["items"][0]["quantity"] == 4
+    assert send("Make mine less spicy.")["cart"]["items"][0]["instruction"] == "mild"
+
+
+def test_clarification_retains_quantity_and_other_line_but_not_consent(send):
+    result = send("I will have a couple of dosas and a coffee")
+    assert result["requires_clarification"] and not result["cart"]["items"]
+    assert send("How much is rava dosa?")["requires_clarification"]
+    assert not send("Yes, confirm")["order"]
+    assert send("I like the sound of masala dosa.")["requires_clarification"]
+    resolved = send("Plain dosa")
+    assert not resolved["requires_clarification"]
+    assert {(line["item_id"], line["quantity"]) for line in resolved["cart"]["items"]} == {
+        ("plain-dosa", 2), ("filter-coffee", 1),
+    }
+
+
+@pytest.mark.parametrize("phrase", [
+    "My last order had coffee", "I want to know about coffee", "I might order coffee later",
+    "I don't think I'd like coffee", "Don't remove coffee", "Don't clear my cart",
+])
+def test_passive_and_negative_mentions_never_mutate(send, phrase):
+    added = send("One masala dosa")
+    result = send(phrase)
+    assert result["cart"] == added["cart"]
+    assert result["order"] is None
+
+
+def test_there_is_no_sales_claim_until_completed_orders_exist(client, send):
+    result = send("Suggest me your bestseller")
+    assert result["intent"] == "ASK_POPULAR"
+    assert "house specialties" in result["assistant_message"]
+    for _ in range(5):
+        send("Three chai")
+        send("Confirm my order")
+        order = send("Yes, confirm")["order"]
+        for status in ("ACCEPTED", "PREPARING", "READY", "COMPLETED"):
+            assert client.patch(f'/api/v1/orders/{order["id"]}/status', json={"status": status}).status_code == 200
+    result = send("Which dish is the bestseller?")
+    assert [i["id"] for i in result["recommended_items"]] == ["masala-chai"]
+    assert "completed orders" in result["assistant_message"]
+
+
+def test_an_intent_provider_cannot_propose_consent_or_unlisted_actions(client, settings):
+    from fastapi.testclient import TestClient
+
+    from app.main import create_app
+
+    class Provider:
+        def predict(self, text):
+            return "CONFIRM_ORDER"
+
+    with TestClient(create_app(settings, intent_provider=Provider())) as guarded:
+        sid = guarded.post("/api/v1/sessions", json={}).json()["session_id"]
+
+        def send(text):
+            return guarded.post("/api/v1/conversations/message", json={"session_id": sid, "text": text}).json()
+
+        send("Add coffee")
+        assert send("Confirm my order")["requires_confirmation"]
+        assert not send("I agree to something")["order"]
+        assert not guarded.get("/api/v1/orders").json()
+
+
+def test_alternative_quantities_require_a_new_answer_before_mutation(send):
+    send("One chai")
+    send("Confirm my order")
+    unclear = send("Add two or three filter coffees")
+    assert unclear["requires_clarification"] and not unclear["requires_confirmation"]
+    assert [line["item_id"] for line in unclear["cart"]["items"]] == ["masala-chai"]
+    assert not send("Yes, confirm")["order"]
+    fixed = send("three")
+    assert [(line["item_id"], line["quantity"]) for line in fixed["cart"]["items"]] == [
+        ("masala-chai", 1), ("filter-coffee", 3),
+    ]
+    assert not fixed["requires_clarification"]
+
+
+def test_recommendation_references_do_not_cross_sessions(client, send):
+    assert len(send("What's your specialty?")["recommended_items"]) == 3
+    other = client.post("/api/v1/sessions", json={}).json()["session_id"]
+    result = client.post("/api/v1/conversations/message", json={
+        "session_id": other, "text": "I'll take the second one",
+    }).json()
+    assert not result["cart"]["items"]
+    assert result["order"] is None
+
+
+def test_fractional_quantity_does_not_turn_into_the_last_digit(send):
+    result = send("Add 1.5 masala dosas")
+    assert not result["cart"]["items"]
+    assert "quantity" in result["assistant_message"]

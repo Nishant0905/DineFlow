@@ -2,6 +2,10 @@ import type { Lang } from './data'
 
 export const languages: Record<Lang, string> = { 'en-IN': 'English', 'hi-IN': 'हिन्दी', 'kn-IN': 'ಕನ್ನಡ' }
 const copy = {
+  nav: ['Demo views', 'डेमो के पन्ने', 'ಡೆಮೊ ಪುಟಗಳು'],
+  menuDescriptionUnavailable: ['Description unavailable.', 'विवरण उपलब्ध नहीं है।', 'ವಿವರಣೆ ಲಭ್ಯವಿಲ್ಲ.'],
+  experimentalHindi: ['Hindi voice recognition is experimental. Check the transcript if needed.', 'हिन्दी आवाज़ की पहचान अभी प्रायोगिक है। ज़रूरत पड़े तो लिखे हुए शब्द जाँचें।', 'ಹಿಂದಿ ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಪ್ರಾಯೋಗಿಕವಾಗಿದೆ. ಅಗತ್ಯವಿದ್ದರೆ ಲಿಪ್ಯಂತರ ಪರಿಶೀಲಿಸಿ.'],
+  pageNotFound: ['Page not found', 'पन्ना नहीं मिला', 'ಪುಟ ಸಿಗಲಿಲ್ಲ'],
   experimentalKannada: [
     'Kannada voice is experimental. Check the transcript or type your order.',
     'कन्नड़ वॉइस प्रायोगिक है। लिखे शब्द जाँचें या ऑर्डर टाइप करें।',
@@ -65,9 +69,9 @@ const copy = {
   unmute: ['Unmute voice', 'आवाज़ चालू करें', 'ಧ್ವನಿ ಸಕ್ರಿಯಗೊಳಿಸಿ'],
   replay: ['Read aloud again', 'फिर सुनें', 'ಮತ್ತೆ ಓದಿ'],
   noVoice: [
-    'No matching voice is available on this device. You can read the response below.',
-    'इस डिवाइस पर इस भाषा की आवाज़ उपलब्ध नहीं है। जवाब नीचे पढ़ें।',
-    'ಈ ಸಾಧನದಲ್ಲಿ ಹೊಂದುವ ಧ್ವನಿ ಲಭ್ಯವಿಲ್ಲ. ಉತ್ತರವನ್ನು ಕೆಳಗೆ ಓದಿ.',
+    'No matching voice is available right now. You can read the response on screen.',
+    'इस भाषा में आवाज़ अभी उपलब्ध नहीं है। जवाब स्क्रीन पर पढ़ें।',
+    'ಈ ಭಾಷೆಯ ಧ್ವನಿ ಈಗ ಲಭ್ಯವಿಲ್ಲ. ಉತ್ತರವನ್ನು ಪರದೆಯ ಮೇಲೆ ಓದಿ.',
   ],
   prompts: ['Try saying', 'ऐसा कहें', 'ಹೀಗೆ ಹೇಳಿ'],
   vegetarianPrompt: ['Vegetarian under ₹200', '₹200 से कम शाकाहारी', '₹200 ಕ್ಕಿಂತ ಕಡಿಮೆ ಸಸ್ಯಾಹಾರಿ'],

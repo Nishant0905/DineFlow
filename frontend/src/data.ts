@@ -7,6 +7,7 @@ export type Item = {
   names: Localized
   category: string
   description: string
+  descriptions: Localized
   price_paise: number
   available: boolean
   vegetarian: boolean
@@ -42,8 +43,10 @@ export type Order = {
 }
 export type Reply = {
   intent: string
+  language: Lang
   transcript: string
   assistant_message: string
+  speech_text?: string
   cart: Cart
   recommended_items: Item[]
   order: Order | null
@@ -51,7 +54,8 @@ export type Reply = {
   requires_clarification: boolean
 }
 export type Capability = {
-  speech: { available: boolean; message: string }
+  speech: { available: boolean; message: string; locales?: Partial<Record<Lang, { experimental: boolean }>> }
+  synthesis?: { provider: string | null; locales: Lang[] }
   max_audio_bytes: number
   max_audio_seconds: number
 }

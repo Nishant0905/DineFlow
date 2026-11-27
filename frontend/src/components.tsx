@@ -15,7 +15,7 @@ export function Header({ lang, changeLanguage }: { lang: Lang; changeLanguage: (
             DineFlow<small>{t(lang, 'tagline')}</small>
           </span>
         </Link>
-        <nav aria-label="Demo views" className="navigation">
+        <nav aria-label={t(lang, 'nav')} className="navigation">
           <NavLink to="/" end>
             <UtensilsCrossed size={16} />
             {t(lang, 'order')}
@@ -65,7 +65,7 @@ export function ItemCard({
         <strong>{money(item.price_paise, lang)}</strong>
       </div>
       <h3>{item.names[lang]}</h3>
-      <p lang="en-IN">{item.description}</p>
+      <p>{item.descriptions?.[lang] ?? t(lang, 'menuDescriptionUnavailable')}</p>
       <div className="item-action">
         <button
           className="secondary"

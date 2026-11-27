@@ -3,6 +3,7 @@ import sqlite3
 from contextlib import contextmanager
 from datetime import datetime, timezone
 
+from .language import descriptions
 from .seed import seed
 
 SCHEMA = """
@@ -99,6 +100,7 @@ def menu(db, restaurant=1):
     for row in db.execute("SELECT * FROM menu_items WHERE restaurant_id=? ORDER BY rowid", (restaurant,)):
         item = dict(row)
         item["names"] = json.loads(item["names"])
+        item["descriptions"] = descriptions(item["id"], item["description"])
         for key in ("ingredients", "allergens", "customizations"):
             item[key] = item[key].split("|") if item[key] else []
         item["available"] = bool(item["available"])
@@ -106,3 +108,18 @@ def menu(db, restaurant=1):
         item["aliases"] = aliases.get(item["id"], [])
         items.append(item)
     return items
+
+
+def popular_items(db, restaurant):
+    # Count only completed tickets and require repeat purchases before calling a dish popular.
+    completed = db.execute(
+        "SELECT COUNT(*) FROM orders WHERE restaurant_id=? AND status='COMPLETED'", (restaurant,),
+    ).fetchone()[0]
+    if completed < 5:
+        return []
+    return [r["item_id"] for r in db.execute("""
+        SELECT i.item_id FROM order_items i JOIN orders o ON i.order_id=o.id
+        WHERE o.restaurant_id=? AND o.status='COMPLETED'
+        GROUP BY i.item_id HAVING COUNT(DISTINCT o.id)>=3
+        ORDER BY SUM(i.quantity) DESC, i.item_id
+    """, (restaurant,))]
