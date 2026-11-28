@@ -92,7 +92,8 @@ function TableOrder({ table, lang, mode, onResolved, onFreshSession, diagnostics
   const [order, setOrder] = useState<Order | null>(null)
   const [replies, setReplies] = useState<Reply[]>([])
   const [category, setCategory] = useState('')
-  const [external, setExternal] = useState(false)
+  const [externalOptIn, setExternal] = useState(false)
+  const external = diagnostics && externalOptIn
   const [draft, setDraft] = useState('')
   const [textOpen, setTextOpen] = useState(false)
   const [review, setReview] = useState('')
@@ -308,11 +309,12 @@ function TableOrder({ table, lang, mode, onResolved, onFreshSession, diagnostics
   }, [voice.error]) // Snapshot the cart when this audio attempt fails.
 
   useEffect(() => {
-    if (!diagnostics && handsFree) {
+    if (!diagnostics && (handsFree || externalOptIn)) {
       setHandsFree(false)
+      setExternal(false)
       voice.cancel()
     }
-  }, [diagnostics, handsFree, voice.cancel])
+  }, [diagnostics, handsFree, externalOptIn, voice.cancel])
 
   useEffect(() => {
     const stop = () => {
@@ -619,7 +621,7 @@ function TableOrder({ table, lang, mode, onResolved, onFreshSession, diagnostics
               </button>
             </form>
           )}
-          {browserSpeechAvailable && (
+          {diagnostics && browserSpeechAvailable && (
             <details className="external">
               <summary>{words('external')}</summary>
               <label>

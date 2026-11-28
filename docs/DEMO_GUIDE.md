@@ -1,21 +1,20 @@
-# Demonstrate DineFlow in under three minutes
+# Three-minute demo
+
+Record only after the [physical rehearsal](MANUAL_VOICE_TESTING.md). Use the canonical [customer page](http://localhost:3000/) with local voice, Automatic mode and a fresh table session. The clean session can be prepared in diagnostics first.
 
 | Time | Show |
 | --- | --- |
-| 0:00–0:15 | Introduce Team Tempest and the challenge of ordering from a busy restaurant in a preferred language. Open [table 4](http://localhost:3000/?table=4) and [Kitchen](http://localhost:3000/kitchen) in separate tabs. |
-| 0:15–0:40 | Grant microphone permission. Tap, say “I want something vegetarian under 200 rupees,” then tap to send. Show the transcript and real menu prices. |
-| 0:40–1:10 | Say “Give me two masala dosas and one filter coffee.” Show ₹290. Say “Make one dosa less spicy.” Show the separate preparation line. |
-| 1:10–1:35 | Say “Confirm my order,” let the app present the readback, then say “Yes, confirm.” Show the new order number. |
-| 1:35–2:05 | Switch to Kitchen. The new order should appear automatically. Show the table and instruction. Accept, start preparing, then mark ready. |
-| 2:05–2:25 | Show the customer status change, or ask “Is my order ready?” |
-| 2:25–2:45 | Show the Compose command and loopback architecture. Explain that FFmpeg and the multilingual Whisper model ship in the local image and that SQLite retains the order. |
+| 0:00–0:20 | Introduce DineFlow, Team Tempest and the friction of taking orders across languages in busy small restaurants. |
+| 0:20–0:40 | Tap the microphone and say “What do you recommend?” Show real menu items. |
+| 0:40–1:05 | In the same session say “दो मसाला डोसा और एक फिल्टर कॉफी देना।” Show the Hindi reply and ₹290 cart if the live rehearsal reproduces it. |
+| 1:05–1:25 | Say “Actually, make that three coffees.” Show ₹390. Optionally ask for a less-spicy dosa if time permits. |
+| 1:25–1:50 | Say “Please review my order,” listen, then say “Yes, confirm” in a separate recording. Show the actual order number. |
+| 1:50–2:15 | Open Kitchen from the header in the same tab. Show the actual ticket; accept, prepare and mark ready. |
+| 2:15–2:35 | Return via Order. Ask “Is my order ready?” Show the persisted status. |
+| 2:35–2:55 | Summarize the local, keyless speech path and persisted kitchen integration. Describe Hindi and Kannada as experimental acoustic coverage. |
 
-Record with a quiet mic, recent browser and clear individual utterances. Ensure local speech is ready before recording. If no locale-matched synthesis voice is available, keep the actual microphone capture and show the visible replies as you narrate the interaction. If a transcript is wrong, show the actual correction or repeat the command. End with the real kitchen card and status.
+## Backup English flow
 
-## Sprint rehearsal
+Use “I want something vegetarian under two hundred rupees,” “Give me two masala dosas and one filter coffee,” “Make one dosa less spicy,” “Confirm my order,” and “Yes, confirm.” Show the ₹290 ticket and staff update. This is the smaller verified synthetic voice flow. Rehearse it on the physical device before using it as the recording backup.
 
-Use the default English push-to-talk route for the recorded demo. The optional Hindi/Kannada path is a separate evaluation configuration. Its CTC decoder supports cart turns but routes final consent to the screen or keyboard. Kannada voice remains experimental.
-
-Open [table 12 with microphone diagnostics](http://localhost:3000/?table=12&voice-test=1) before recording. Log a human-speaker run and inspect price, quantities, the customization and the final affirmative turn. Return to the ordinary URL for the demo so the diagnostic and experimental controls are hidden. Use a dedicated test table or disposable database when rehearsing.
-
-For the current rehearsal, keep the header on Automatic. The tested voice-only sequence is the English workflow above. A Hindi or Kannada switch belongs in the demo only after the operator has rehearsed that live device and exact workflow. See the [manual rehearsal checklist](MANUAL_VOICE_TESTING.md).
+If a turn fails on camera, show the repeat or explicit on-screen recovery. Describe the input method actually used. Skip Kannada unless the exact utterance works on the recording setup. Keep the original transcript visible where practical.

@@ -105,6 +105,8 @@ def phonetic_key(text, minimum_consonants=6):
     key = text.replace(" ", "")
     if key.isascii():
         key = re.sub(r"(.)\1+", r"\1", key)
+        if minimum_consonants == 5:
+            key = key.replace("z", "s")
         consonants = re.sub(r"[aeiou]", "", key)
         if len(consonants) >= minimum_consonants:
             key = consonants
@@ -160,7 +162,8 @@ def matches(text, items, fuzzy):
             if any(a > left or b < right or (a, b) == (left, right) for left, right in overlapping):
                 continue
             candidates = {phonetic_key(text[a:b], minimum) for minimum in (5, 6)}
-            if max(map(len, candidates)) < 5:
+            candidates = {key for key in candidates if len(key) >= 5}
+            if not candidates:
                 continue
             ranked = {}
             for item in items.values():

@@ -1,5 +1,7 @@
 from uuid import uuid4
 
+import pytest
+
 
 def quantities(reply):
     return {line["item_id"]: line["quantity"] for line in reply["cart"]["items"]}
@@ -11,8 +13,13 @@ def turn(client, sid, text, **fields):
     return response.json()
 
 
-def test_original_complex_request_is_staged_and_committed_once(client, sid):
-    result = turn(client, sid, "Add 1 dosa, 1 masandosa, 1 panitika and 2 filter coffee. So, actually make it 3 filter coffee.",
+@pytest.mark.parametrize("transcript", [
+    "Add 1 dosa, 1 masandosa, 1 panitika and 2 filter coffee. So, actually make it 3 filter coffee.",
+    "Add 1 Dosa, 1 Mesandosa, 1 Panitika and 2 Filtrecofis. Actually, make it 3 Filtrecofis.",
+    "Add 1 Dosa, 1 Messendoza, 1 Panitikar and 2 Fil Tracoffes. Actually, make it 3 Fil Tracoffes.",
+])
+def test_original_complex_request_is_staged_and_committed_once(client, sid, transcript):
+    result = turn(client, sid, transcript,
                   diagnostics=True)
     assert not quantities(result) and result["requires_clarification"]
     assert set(result["diagnostics"]["plan"]["options"]) == {"masala-dosa", "plain-dosa", "rava-dosa"}

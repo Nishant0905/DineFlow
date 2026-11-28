@@ -1,17 +1,30 @@
-# Physical voice rehearsal
+# Physical microphone and listening rehearsal
 
-Start with `docker compose up --build` and open [table 12](http://localhost:3000/?table=12), [microphone diagnostics](http://localhost:3000/?table=12&voice-test=1), and [kitchen](http://localhost:3000/kitchen). Use a disposable session and leave Automatic selected. Grant microphone access, unmute, then tap to speak and tap again when done. Compare the text with the words you spoke. Listen for the chosen language, preparation terms, amount and item names. Log transcript and outcome through diagnostics. Keep consented human recordings outside the repository.
+Start Docker Desktop and run `docker compose up --build`. Use current desktop Chrome or Chromium. Open [DineFlow](http://localhost:3000/), [diagnostics](http://localhost:3000/?voice-test=1) or [Kitchen](http://localhost:3000/kitchen). Use the navigation links to check the kitchen and return in the same tab. Grant localhost microphone access in the browser and at the macOS level if prompted. Leave external browser recognition off. Unmute and wait for local speech to become ready.
 
-| Step | Speak | Expected |
-|---|---|---|
-| English recommendation | What’s your bestseller? | A menu suggestion. With insufficient sales evidence the reply says so. |
-| English order | Give me two masala dosas and one filter coffee. | ₹290, with exactly two dosas and one coffee. |
-| Preparation | Make one dosa less spicy. | Separate regular and mild dosa lines. |
-| Review | Confirm my order. | Readback of ₹290 and a fresh confirmation prompt. Empty kitchen delta. |
-| Cancel | Yes, wait, don’t confirm yet. | No new order. A new review is needed. |
-| Consent | Review again, then say “Yes, confirm” in a separate recording. | One kitchen ticket, correct table and preparation. |
-| Status | Is my order ready? | Staff advances to Accepted, Preparing and Ready. Customer tracks the actual state. |
+Start at the diagnostics URL and select **Start a fresh demo session**. The initial state is Automatic, an empty cart, and no pending review. For each row, tap the microphone, say the utterance into the physical microphone, then tap again. Compare the transcript, reply, audible language and cart to the expected behavior. All spoken rows below require a physical check.
 
-In a fresh session, try “एक मसाल दोसा ऐड करो”, “Actually make that three”, “एक कॉफी भी जोड़ दो”, and “ಒಟ್ಟು ಎಷ್ಟು ಆಯಿತು?”. Expected cart is three Masala Dosas and one Filter Coffee, ₹410; reply locales are Hindi, English, Hindi and Kannada. Try “Ek masala dosa add karo aur two filter coffee” in a fresh session. Expected is Hindi readback and ₹220. In a separate session, speak the long reported English request and check the three-coffee readback and dosa choice before the staged additions commit. Regional voice may require a repeat, manual override, visible correction or explicit screen confirmation. Record the actual result.
+| Step | Say | Expected detection and reply | Expected cart or kitchen |
+| --- | --- | --- | --- |
+| 1 | What do you recommend? | English recommendation | Empty cart |
+| 2 | दो मसाला डोसा और एक फिल्टर कॉफी देना। | Hindi order readback | Two Masala Dosas, one Filter Coffee, ₹290 |
+| 3 | Actually, make that three coffees. | English update | Coffee quantity three, ₹390 |
+| 4 | एक डोसा कम तीखा बनाना। | Hindi update | One mild and one regular Masala Dosa, three coffees, ₹390 |
+| 5 | ಒಟ್ಟು ಎಷ್ಟು ಆಯಿತು? | Kannada total | ₹390, unchanged |
+| 6 | Please review my order. | English readback and confirmation request | ₹390, no new ticket |
+| 7 | Yes, wait, don’t place the order. | English hold/cancellation | No new ticket |
+| 8 | Please review my order. | English readback | Fresh review, no new ticket |
+| 9 | Yes, confirm. | English with a real order number | Exactly one ₹390 ticket with the split instruction |
+| 10 | Is my order ready? | English status | First use Kitchen to accept, prepare and mark the ticket ready. Return via Order in the same tab. |
+| 11 | Suggest me your bestseller. | English recommendation | Fresh session. Uses sales if available, otherwise offers menu specialties and explains the lack of history. |
+| 12 | एक मसाल दोसा ऐड करो | Hindi add or clarification | One Masala Dosa, ₹120 if resolved |
+| 13 | Ek filter coffee bhi add karo. | Hindi or Hinglish reply | One Filter Coffee added, ₹170 total if resolved |
+| 14 | ನನ್ನ ಆರ್ಡರ್ ಸಿದ್ಧವಾಗಿದೆಯೇ? | Kannada status | This fresh session has no confirmed order. |
+| 15 | Add one dosa, one masandosa, one panitika and two filter coffees. Actually, make it three filter coffees. | English clarification | Fresh session. One extra dosa is ambiguous. Stage one Masala Dosa, one Paneer Tikka and three Filter Coffees. |
+| 16 | The plain one, please. | English readback | Resolve the pending choice, ₹540. No kitchen ticket. |
+| 17 | ऑर्डर कन्फर्म करो। | Hindi review | Review the current cart. No new ticket. |
+| 18 | हाँ, लेकिन अभी नहीं। | Hindi cancellation or safe retry | No ticket. Check the queue before attempting a new review. |
 
-Repeat with a different speaker and moderate room noise. Check both open- and closed-lid peripheral microphone arrangements if relevant to the demonstration. Keep synthetic, physical microphone and listening results clearly labeled. Physical capture, human accents and intelligibility are open validation gates.
+The supplied synthetic switch sequence uses English final consent. Hindi and Kannada voice confirmation remain experimental. If recognition asks for a review, check the transcript and re-speak or edit it. Use the explicit screen confirmation only after the item, quantity, preparation and total readback agrees with the cart.
+
+Listen for the actual words, amounts and language on the recording device. Replay, stop and mute a response. Tap to record again and verify the assistant audio never appears as customer speech. Repeat with another speaker and modest room noise. Track physical capture, intelligibility and any text or screen recovery separately from automated evidence.

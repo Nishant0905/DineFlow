@@ -603,6 +603,9 @@ summary {
   padding: 14px 0;
   border-bottom: 1px solid var(--line);
 }
+.cart-lines > li > div > strong {
+  display: block;
+}
 .stepper {
   display: inline-flex;
   align-items: center;
@@ -616,9 +619,15 @@ summary {
   background: #f4f6ee;
   border: 1px solid #dce6d9;
   border-radius: 7px;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   color: var(--green);
+}
+@media (pointer: coarse) {
+  .stepper button {
+    width: 44px;
+    height: 44px;
+  }
 }
 .totals {
   border-top: 1px solid var(--line);

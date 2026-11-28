@@ -8,7 +8,7 @@ DineFlow gives customers at Indian restaurants, cafés and small eateries a voic
 
 ## Docker quick start
 
-Install Docker Desktop or Docker Engine with the Compose plugin. Allow internet access on the first build so Docker can pull dependencies and the public multilingual Whisper model. On Docker Desktop, 4 virtual CPUs and 4 GB of memory are a practical starting allocation.
+Install Docker Desktop or Docker Engine with the Compose plugin. Allow internet access on the first build for dependencies and pinned public Whisper Base, Hindi IndicConformer and Kannada IndicConformer weights. The regional downloads add about 376 MiB. Subsequent speech processing uses the packaged models locally. On Docker Desktop, 4 virtual CPUs and 4 GB of memory are a practical starting allocation.
 
 ```sh
 git clone <repository-url>
@@ -23,6 +23,7 @@ Open [DineFlow](http://localhost:3000). The build includes local speech recognit
 | Customer | [localhost:3000](http://localhost:3000) |
 | Kitchen | [localhost:3000/kitchen](http://localhost:3000/kitchen) |
 | Management | [localhost:3000/admin](http://localhost:3000/admin) |
+| Diagnostics | [localhost:3000/?voice-test=1](http://localhost:3000/?voice-test=1) |
 | About | [localhost:3000/about](http://localhost:3000/about) |
 | API reference | [Swagger UI](http://localhost:3000/docs) · [OpenAPI JSON](http://localhost:3000/openapi.json) |
 
@@ -39,7 +40,7 @@ Printed menus, QR codes and busy dining rooms can make ordering difficult for pe
 3. Say “Give me two masala dosas and one filter coffee.” The seeded cart comes to ₹290, including tax.
 4. Say “Make one dosa less spicy.” The cart splits the dosa into two preparation lines.
 5. Say “Confirm my order.” Review the readback, then say “Yes, confirm.” Write down the generated order number or follow the tracking link.
-6. In the kitchen tab, find the order under New. Select Accept, Start preparing, then Mark ready. The customer sees status changes automatically.
+6. Open Kitchen using the navigation and find the order under New. Select Accept, Start preparing, then Mark ready. The customer sees status changes automatically.
 
 | Language | Example instructions |
 | --- | --- |
@@ -53,7 +54,7 @@ Staff can manage prices, translations, descriptions and availability from the ma
 
 ## Architecture
 
-React, TypeScript, Vite, Tailwind CSS and Lucide make up the browser UI. FastAPI serves compiled assets and a same-origin API. The browser’s MediaRecorder uploads audio to FastAPI. FFmpeg converts it to 16 kHz mono PCM. A resident CPU-only whisper.cpp process transcribes it. The deterministic conversation fast path and a local similarity model propose actions, and the server validates them against the current menu, cart and session. Replies follow the conversation language, including supported switches in Automatic mode. The browser prefers an installed voice in that language, with eSpeak NG available inside Docker as a local fallback. SQLite persists sessions, carts, orders and status history in a named volume. See [architecture](docs/ARCHITECTURE.md) and [voice engine](docs/VOICE_ENGINE.md).
+React, TypeScript, Vite, Tailwind CSS and Lucide make up the browser UI. FastAPI serves compiled assets and a same-origin API. The browser’s MediaRecorder uploads audio to FastAPI. FFmpeg converts it to 16 kHz mono PCM. A resident CPU-only whisper.cpp process detects the acoustic language. Whisper Base handles English and pinned sherpa-onnx IndicConformer models handle Hindi and Kannada. All three are available in the same session. The regional recognizers load on first use. The deterministic conversation fast path and a local similarity model propose actions, and the server validates them against the current menu, cart and session. Replies follow the conversation language, including supported switches in Automatic mode. The browser prefers an installed voice in that language, with eSpeak NG available inside Docker as a local fallback. SQLite persists sessions, carts, orders and status history in a named volume. See [architecture](docs/ARCHITECTURE.md) and [voice engine](docs/VOICE_ENGINE.md).
 
 ## Development and tests
 
@@ -73,7 +74,7 @@ The host development server can serve text and ordering when a local speech bina
 
 ## Privacy and prototype limits
 
-The default service processes audio locally and clears temporary files after each attempt. There is no registration, payment, analytics collection or audio retention. Optional browser speech can send audio to the browser vendor. The customer must choose to enable it and can switch back. If both local playback options are unavailable, the assistant reports it in the selected language and keeps the response visible.
+The default service processes audio locally and clears temporary files after each attempt. There is no registration, payment, analytics collection or audio retention. Optional browser speech sends audio to the browser vendor if that implementation uses a remote service. It is available in diagnostics and requires explicit customer opt-in. It uses the current locale as a fixed hint, and may depend on internet access and browser support. Availability and pricing are controlled by the browser vendor. If both local playback options are unavailable, the assistant reports it in the selected language and keeps the response visible.
 
 Recognition varies with background noise, speech rate, accents, regional language and code-mixing. The assistant may ask for a different dish name or show an editable transcript. The container is bound to host loopback for the demonstration. Public use needs authenticated staff routes, HTTPS, appropriate data access controls, monitoring and production load tests.
 
@@ -95,23 +96,12 @@ Evaluate speech with consenting bilingual speakers in noisy environments, expand
 
 [Three-minute demo guide](docs/DEMO_GUIDE.md) · [Dependencies and risks](docs/DEPENDENCIES_AND_RISKS.md) · [Round 2 compliance](docs/HACKATHON_COMPLIANCE.md)
 
-## Multilingual reliability sprint
+## Speech coverage and release evidence
 
-Use the default English voice route for the live demo. Hindi and Kannada recognition remain experimental. Their conversation text and regional synthesis are available in the default image. The optional local IndicConformer profile transcribes regional cart turns with fewer errors on the synthetic evaluation. Its confidence-free output requires an explicit on-screen or typed final confirmation.
+The same customer page, microphone and cart support Automatic language turns in English, Hindi and Kannada. A synthetic English → Hindi → English → Hindi → Kannada session reached the kitchen with a later English voice confirmation. Broader Hindi and Kannada recognition remains experimental, particularly for code-mixing and short affirmative turns. Use the explicit on-screen confirmation if regional voice confirmation is rejected. Rehearse the exact microphone and speaker setup before recording.
 
-```sh
-./scripts/fetch-indic-models.sh
-docker compose -f docker-compose.yml -f docker-compose.indic.yml up --build
-```
+[Release evidence](docs/RELEASE_REPORT.md) · [Language routing](docs/LANGUAGE_DETECTION.md) · [Physical rehearsal](docs/MANUAL_VOICE_TESTING.md) · [Pitch evidence](docs/PITCH_EVIDENCE.md)
 
-This mounts local Hindi and Kannada weights, about 198 MB per locale, and adds a pinned CPU runtime. Initial downloads are keyless. Later startup uses only local files. The default image packages one Whisper model. You can select the slower evaluated alternative with `WHISPER_MODEL_VARIANT=small-q5_1 docker compose up --build`.
+Use **Start a fresh demo session** in [diagnostics](http://localhost:3000/?voice-test=1) to start with an empty cart in Automatic mode and preserve historical orders. Diagnostics can export transcripts and cart outcomes. Use them with demo speech because exported transcripts may contain anything the speaker said.
 
-For your own microphone evaluation, open [table 12 with diagnostics](http://localhost:3000/?table=12&voice-test=1). Select the expected intent, speak a command, check the actual transcript, reported time, cart and clarification, then mark correctness and log the result. Export the transcript-only JSON if needed. This page also offers explicitly activated experimental hands-free mode. Use a separate demo table and reset its cart between tests.
-
-[Multilingual evaluation and screenshots](docs/MULTILINGUAL_EVALUATION.md) · [Current verification](docs/TESTING.md)
-
-[Conversational sprint results, benchmarks and manual test guide](docs/CONVERSATIONAL_EVALUATION.md)
-
-## Release evidence
-
-The default decoder attempts automatic recognition in English, Hindi and Kannada. Text ordering and localized replies are available in all three. Regional acoustic recognition is experimental, and the optional IndicConformer decoders require explicit screen or typed consent for the final order. See the [release report](docs/RELEASE_REPORT.md), [language detection](docs/LANGUAGE_DETECTION.md), and [physical microphone rehearsal](docs/MANUAL_VOICE_TESTING.md) for evidence and limitations.
+The `dineflow-round2-baseline` Git tag preserves the starting release. To use Whisper only with the current application, run `DINEFLOW_BUILD_TARGET=runtime docker compose up --build`. See [.env.example](.env.example) for overrides.

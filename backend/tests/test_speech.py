@@ -98,6 +98,7 @@ def test_regional_consent_requires_exact_whisper_corroboration(text, probabiliti
 
 @pytest.mark.parametrize(("text", "needs_review"), [
     ("ಒಟ್ಟು ಎಷ್ಟು ಆಯಿತು?", False),
+    ("ಎಷ್ಟು ಆಯಿತು", False),
     ("ಒಟ್ಟು ಎಷ್ಟು ಆಯಿತು ಒಂದು ಕಾಫಿ ಕೊಡಿ", True),
     ("ಒಂದು ಕಾಫಿ ಕೊಡಿ", True),
     ("ಹೌದು ದೃಢೀಕರಿಸಿ", True),

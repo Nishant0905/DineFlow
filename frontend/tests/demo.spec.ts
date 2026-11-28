@@ -215,3 +215,45 @@ test('conversation history crosses languages and a fresh demo drops the old cart
   const original = await (await request.get(`/api/v1/sessions/${previous}/cart`)).json()
   expect(original.total_paise).toBe(17000)
 })
+
+test('actual WAV playback starts and ends across five reply-language changes', async ({ page, request }) => {
+  test.setTimeout(60000)
+  const capabilities = await (await request.get('/api/v1/capabilities')).json()
+  test.skip(!capabilities.synthesis?.locales.includes('kn-IN'), 'Run against the Docker eSpeak runtime.')
+  await page.addInitScript(() => {
+    // Force the real local audio path while observing native media events.
+    speechSynthesis.getVoices = () => []
+    const play = HTMLMediaElement.prototype.play
+    HTMLMediaElement.prototype.play = function () {
+      for (const event of ['playing', 'ended']) {
+        this.addEventListener(event, () => {
+          const count = document.documentElement.getAttribute(`data-audio-${event}`) ?? '0'
+          document.documentElement.setAttribute(`data-audio-${event}`, String(Number(count) + 1))
+        }, { once: true })
+      }
+      return play.call(this)
+    }
+  })
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Unmute voice' }).click()
+  await page.getByRole('button', { name: 'Type instead' }).click()
+  const steps = [
+    ['What is my total?', 'en-IN'],
+    ['कुल कितने पैसे हुए?', 'hi-IN'],
+    ['Please show my total', 'en-IN'],
+    ['ಒಟ್ಟು ಎಷ್ಟು ಆಯಿತು?', 'kn-IN'],
+    ['कुल कितना हुआ?', 'hi-IN'],
+  ]
+  for (const [index, [text, language]] of steps.entries()) {
+    const clip = page.waitForResponse((r) => r.url().endsWith('/speech/synthesize'))
+    const input = page.getByRole('textbox')
+    await input.fill(text)
+    await input.press('Enter')
+    const response = await clip
+    expect(response.status()).toBe(200)
+    expect(response.request().postDataJSON().language).toBe(language)
+    await expect(page.locator('.answer p')).toHaveAttribute('lang', language)
+    await expect(page.locator('html')).toHaveAttribute('data-audio-playing', String(index + 1))
+    await expect(page.locator('html')).toHaveAttribute('data-audio-ended', String(index + 1), { timeout: 10000 })
+  }
+})

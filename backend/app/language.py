@@ -263,7 +263,7 @@ MESSAGES.update({
 
 WORDS["hold_confirmation"] = "wait|not yet|don t confirm|do not confirm|अभी नहीं|रुको|मत करो|ಇನ್ನೂ ಬೇಡ|ಸ್ವಲ್ಪ ತಾಳಿ"
 
-WORDS["total"] += "|what s the damage|what is the damage|ಒಟ್ಟು ಎಷ್ಟು ಆಯಿತು|ಒಟ್ಟು ಎಷ್ಟಾಯಿತು"
+WORDS["total"] += "|what s the damage|what is the damage|ಒಟ್ಟು ಎಷ್ಟು ಆಯಿತು|ಒಟ್ಟು ಎಷ್ಟಾಯಿತು|ಎಷ್ಟು ಆಯಿತು|ಎಷ್ಟಾಯಿತು"
 
 MESSAGES["staged_cancelled"] = (
     "I dropped the pending request. Your current cart is unchanged.",
