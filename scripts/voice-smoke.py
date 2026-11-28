@@ -64,13 +64,15 @@ def main():
     parser.add_argument("--url", default="http://localhost:3000")
     parser.add_argument("--language", choices=UTTERANCES, action="append")
     parser.add_argument("--fixture-dir", type=Path, help="use pre-generated language-index.wav files")
+    parser.add_argument("--auto", action="store_true", help="Exercise automatic speech and reply routing")
     args = parser.parse_args()
     if not args.fixture_dir and platform.system() != "Darwin":
         parser.error("Use --fixture-dir on platforms without macOS say and afconvert.")
     failures = []
     for language in args.language or UTTERANCES:
         voice, utterances = UTTERANCES[language]
-        session = request(args.url, "/sessions", {"table_number": 11, "language": language})["session_id"]
+        mode = "auto" if args.auto else language
+        session = request(args.url, "/sessions", {"table_number": 11, "language": mode})["session_id"]
         with TemporaryDirectory(prefix="dineflow-voice-smoke-") as folder:
             for index, (prompt, expected) in enumerate(utterances):
                 if args.fixture_dir:
@@ -83,14 +85,15 @@ def main():
                     subprocess.run(["say", "-v", voice, "-o", str(aiff), prompt], check=True)
                     subprocess.run(["afconvert", "-f", "WAVE", "-d", "LEI16", str(aiff), str(wav)], check=True)
                 start = time.monotonic()
-                result = request(args.url, "/speech/transcribe", (language, wav.read_bytes(), session), multipart=True)
+                result = request(args.url, "/speech/transcribe", (mode, wav.read_bytes(), session), multipart=True)
                 seconds = time.monotonic() - start
                 transcript = result.get("transcript")
                 reply = request(args.url, "/conversations/message", {
-                    "session_id": session, "text": transcript, "language": language, "source": "local",
+                    "session_id": session, "text": transcript, "language": mode, "source": "local", "spoken_language": result.get("language"),
                     "confirmation_receipt": result.get("confirmation_receipt"),
                 }) if transcript and not result.get("needs_review") else {}
-                print(f"{language} {seconds:.2f}s | {prompt} → {result} → {reply.get('intent', reply.get('code', 'review'))}", flush=True)
+                evidence = {key: value for key, value in result.items() if key != "confirmation_receipt"}
+                print(f"{language} {seconds:.2f}s | {prompt} → {evidence} → {reply.get('intent', reply.get('code', 'review'))}", flush=True)
                 cart = reply.get("cart", {})
                 order = reply.get("order")
                 passed = reply.get("intent") == expected

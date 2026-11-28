@@ -147,7 +147,8 @@ def create_app(settings=None, provider_factory=LocalWhisper, intent_provider=DEF
     @api.post("/speech/transcribe")
     async def transcribe(request: Request, audio: Annotated[UploadFile, File()],
                          language: Annotated[LanguageMode | None, Form()] = None,
-                         session_id: Annotated[UUID | None, Form()] = None):
+                         session_id: Annotated[UUID | None, Form()] = None,
+                         diagnostics: Annotated[bool, Form()] = False):
         try:
             previous = "en-IN"
             challenge = None
@@ -169,6 +170,8 @@ def create_app(settings=None, provider_factory=LocalWhisper, intent_provider=DEF
             if not contents:
                 raise SpeechProblem(422, "no_speech", "The recording was empty.")
             result = await request.app.state.speech.transcribe(contents, language)
+            if not diagnostics and not settings.language_diagnostics:
+                result.pop("diagnostics", None)
             token = issue(consent_secret, str(session_id), challenge, result)
             if token:
                 result["confirmation_receipt"] = token

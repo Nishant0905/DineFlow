@@ -75,3 +75,54 @@ def test_food_names_in_other_scripts_do_not_switch_an_established_locale(client,
     result = turn(client, sid, "ಮಸಾಲೆ ದೋಸೆ")
     assert result["language"] == "hi-IN"
     assert quantities(result) == {"masala-dosa": 1}
+
+
+def test_unrelated_mutation_cannot_abandon_pending_clarification(client, sid):
+    original = turn(client, sid, "One dosa")
+    assert original["requires_clarification"]
+    result = turn(client, sid, "Add filter coffee")
+    assert result["requires_clarification"] and quantities(result) == {"filter-coffee": 1}
+    assert turn(client, sid, "Place my order")["requires_clarification"]
+    assert not turn(client, sid, "Yes, confirm")["order"]
+    result = turn(client, sid, "The masala one")
+    assert not result["requires_clarification"] and quantities(result) == {"masala-dosa": 1, "filter-coffee": 1}
+
+
+def test_quoted_clear_instruction_does_not_delete_cart(client, sid):
+    turn(client, sid, "One filter coffee")
+    result = turn(client, sid, "What happens when I say clear my cart?")
+    assert quantities(result) == {"filter-coffee": 1}
+    assert quantities(turn(client, sid, "Please clear my cart")) == {}
+
+
+def test_voice_consent_is_bound_to_review_and_session(client, sid, monkeypatch):
+    async def recognized_consent(_audio, _language):
+        return {"transcript": "Yes, confirm", "confirmation_confident": True, "needs_review": False}
+
+    monkeypatch.setattr(client.app.state.speech, "transcribe", recognized_consent)
+    other = client.post("/api/v1/sessions", json={"table_number": 5}).json()["session_id"]
+    for session in (sid, other):
+        turn(client, session, "One idli")
+        assert turn(client, session, "Review my order")["requires_confirmation"]
+    receipt = client.post("/api/v1/speech/transcribe", data={"session_id": sid},
+                          files={"audio": ("fixture.wav", b"fixture")}).json()["confirmation_receipt"]
+    for target, text in ((other, "Yes, confirm"), (sid, "Yes, place my order")):
+        denied = client.post("/api/v1/conversations/message", json={
+            "session_id": target, "text": text, "source": "local", "confirmation_receipt": receipt,
+        })
+        assert denied.status_code == 422
+    turn(client, sid, "Cancel confirmation")
+    turn(client, sid, "Review my order")
+    denied = client.post("/api/v1/conversations/message", json={
+        "session_id": sid, "text": "Yes, confirm", "source": "local", "confirmation_receipt": receipt,
+    })
+    assert denied.status_code == 422
+    assert client.get("/api/v1/orders").json() == []
+    assert quantities(turn(client, sid, "What's my total?")) == {"idli": 1}
+    assert quantities(turn(client, other, "What's my total?")) == {"idli": 1}
+
+
+def test_bare_multi_item_order_keeps_both_known_and_ambiguous_mentions(client, sid):
+    result = turn(client, sid, "One dosa and two filter coffees")
+    assert result["requires_clarification"] and "2 × Filter Coffee" in result["assistant_message"]
+    assert quantities(turn(client, sid, "The rava one")) == {"rava-dosa": 1, "filter-coffee": 2}

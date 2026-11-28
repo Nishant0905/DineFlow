@@ -158,6 +158,9 @@ def converse(db, session, raw, language, provider=None, *, context=None, locale_
         if pending:
             context["clarify"] = pending
             state = "CLARIFICATION_REQUIRED"
+    elif pending and proposal.requires_clarification:
+        context["clarify"] = pending
+        state, reply = "CLARIFICATION_REQUIRED", clarification(pending["ids"], pending.get("needs_quantity"))
     elif proposal.requires_clarification:
         ids = proposal.options
         context["clarify"] = {"ids": list(ids), "intent": intent, "instruction": instruction,
@@ -205,6 +208,9 @@ def converse(db, session, raw, language, provider=None, *, context=None, locale_
                 cancel_stale_review()
                 state = "CART_ACTIVE" if in_cart else "BROWSING"
                 reply = label(str(exc))
+                if pending:
+                    context["clarify"] = pending
+                    state = "CLARIFICATION_REQUIRED"
             else:
                 invalidate(db, sid)
                 current = cart(db, sid)
@@ -282,18 +288,18 @@ def converse(db, session, raw, language, provider=None, *, context=None, locale_
             reply = label(key, number=order["number"], status=label(order["status"])) if order else label(key)
     elif intent == "CANCEL_CONFIRMATION":
         db.execute("UPDATE carts SET pending_version=NULL WHERE session_id=?", (sid,))
-        state, reply = ("CART_ACTIVE" if in_cart else "BROWSING"), label("cancelled")
+        state, reply = ("CART_ACTIVE" if in_cart else "BROWSING"), label("staged_cancelled" if pending else "cancelled")
     elif intent == "CHECK_ORDER_STATUS":
         order = order_view(db, session["last_order_id"]) if session["last_order_id"] else None
         reply = label("status", number=order["number"], status=label(order["status"])) if order else label("no_order")
     else:
-        reply = label({"REQUEST_HELP": "help", "GREETING": "greet"}.get(intent, "unknown"))
+        reply = label({"REQUEST_HELP": "help", "GREETING": "greet", "SMALL_TALK": "small_talk"}.get(intent, "unknown"))
         if pending:
             context["clarify"] = pending
             state = "CLARIFICATION_REQUIRED"
 
-    if pending and "clarify" not in context and intent in (RECOMMENDATIONS | {"VIEW_CART", "GET_TOTAL", "CHECK_ORDER_STATUS",
-                                                  "ASK_PRICE", "ASK_INGREDIENTS", "ASK_AVAILABILITY", "COMPARE_DISHES"}):
+    if (pending and "clarify" not in context and not proposal.resolves_pending
+            and intent not in {"CANCEL_CONFIRMATION", "CLEAR_CART"}):
         context["clarify"] = pending
         state = "CLARIFICATION_REQUIRED"
     if not cart(db, sid)["requires_confirmation"] and state != "ORDER_CONFIRMED":

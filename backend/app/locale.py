@@ -4,7 +4,7 @@ from .understanding import QUANTITIES, normalize
 
 LOCALES = {"en": "en-IN", "hi": "hi-IN", "kn": "kn-IN"}
 LEXICAL = {
-    "hi-IN": {"teen", "ek", "karo", "kar", "kitna", "kitne", "chahiye", "dena", "dikhao", "batao", "dijiye", "aur", "nahi", "pakka", "hai", "hua"},
+    "hi-IN": {"teen", "ek", "karo", "kar", "kya", "kitna", "kitne", "chahiye", "dena", "dikhao", "batao", "dijiye", "aur", "nahi", "pakka", "hai", "hua"},
     "kn-IN": {"ondu", "eradu", "mooru", "maadi", "madi", "kodi", "beku", "beda", "eshtu", "ottu", "mattu", "helri", "aayta", "haaki"},
 }
 SWITCH = {
@@ -12,7 +12,7 @@ SWITCH = {
     "hindi please": "hi-IN", "please speak in hindi": "hi-IN", "हिंदी में बोलिए": "hi-IN",
     "kannada please": "kn-IN", "please speak in kannada": "kn-IN", "ಕನ್ನಡದಲ್ಲಿ ಹೇಳಿ": "kn-IN",
 }
-ENGLISH_CUES = {"actually", "please", "give", "make", "what", "recommend", "would", "could", "remove", "add", "want", "where", "how", "order", "confirm", "that", "total"}
+ENGLISH_CUES = {"actually", "please", "give", "make", "what", "recommend", "would", "could", "remove", "add", "want", "where", "how", "order", "confirm", "that", "total", "change", "don", "price", "can"}
 NATIVE_NEUTRAL = {"हाँ", "हां", "नहीं", "दो", "एक", "दोस", "दोसा", "डोसा", "कॉफी",
                   "ಹೌದು", "ಇಲ್ಲ", "ಒಂದು", "ಎರಡು", "ದೋಸೆ", "ಕಾಫಿ"}
 

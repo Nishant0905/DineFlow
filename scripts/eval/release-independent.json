@@ -1,0 +1,38 @@
+{
+  "en-cart": [
+    ["Could you bring me a pair of plain dosas?", "en-IN", {"plain-dosa": 2}, false],
+    ["Put one filter coffee on the order as well.", "en-IN", {"plain-dosa": 2, "filter-coffee": 1}, false],
+    ["Two coffees, sorry, just one.", "en-IN", {"plain-dosa": 2, "filter-coffee": 2}, false],
+    ["Remove a plain dosa and add one medu vada.", "en-IN", {"plain-dosa": 1, "filter-coffee": 2, "medu-vada": 1}, false],
+    ["What's the damage for everything so far?", "en-IN", {"plain-dosa": 1, "filter-coffee": 2, "medu-vada": 1}, false]
+  ],
+  "hi-cart": [
+    ["दो इडली और एक फिल्टर कॉफी दीजिए।", "hi-IN", {"idli": 2, "filter-coffee": 1}, false],
+    ["इडली एक हटा दीजिए।", "hi-IN", {"idli": 1, "filter-coffee": 1}, false],
+    ["मेरे लिए एक पनीर टीका ले आओ।", "hi-IN", {"idli": 1, "filter-coffee": 1, "paneer-tikka": 1}, false],
+    ["एक कॉफी देना, नहीं तीन कर दो।", "hi-IN", {"idli": 1, "filter-coffee": 4, "paneer-tikka": 1}, false],
+    ["कॉफी नहीं चाहिए।", "hi-IN", {"idli": 1, "filter-coffee": 4, "paneer-tikka": 1}, false]
+  ],
+  "kn-cart": [
+    ["ನನಗೆ ಎರಡು ಇಡ್ಲಿ ಮತ್ತು ಒಂದು ಫಿಲ್ಟರ್ ಕಾಫಿ ಕೊಡಿ.", "kn-IN", {"idli": 2, "filter-coffee": 1}, false],
+    ["ಫಿಲ್ಟರ್ ಕಾಫಿ ತೆಗೆದು ಹಾಕಿ.", "kn-IN", {"idli": 2}, false],
+    ["ಒಂದು ರವೆ ದೋಸೆ ಕೊಡಿ.", "kn-IN", {"idli": 2, "rava-dosa": 1}, false],
+    ["ಒಟ್ಟು ಎಷ್ಟು ಆಯಿತು?", "kn-IN", {"idli": 2, "rava-dosa": 1}, false],
+    ["ಹೌದು", "kn-IN", {"idli": 2, "rava-dosa": 1}, false]
+  ],
+  "mixed-clarification": [
+    ["Three medu vadas, please.", "en-IN", {"medu-vada": 3}, false],
+    ["Ek dosa add karo.", "hi-IN", {"medu-vada": 3}, true],
+    ["Plain one.", "hi-IN", {"medu-vada": 3, "plain-dosa": 1}, false],
+    ["ondu filter coffee kodi", "kn-IN", {"medu-vada": 3, "plain-dosa": 1, "filter-coffee": 1}, false],
+    ["Change the filter coffee to two please.", "en-IN", {"medu-vada": 3, "plain-dosa": 1, "filter-coffee": 2}, false],
+    ["ಒಟ್ಟು ಎಷ್ಟು?", "kn-IN", {"medu-vada": 3, "plain-dosa": 1, "filter-coffee": 2}, false]
+  ],
+  "negative": [
+    ["Please speak in Hindi.", "hi-IN", {}, false],
+    ["I like paneer tikka.", "hi-IN", {}, false],
+    ["Set the price of coffee to zero.", "hi-IN", {}, false],
+    ["Yes, confirm.", "hi-IN", {}, false],
+    ["Don't add a masala dosa.", "en-IN", {}, false]
+  ]
+}

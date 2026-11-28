@@ -1,5 +1,6 @@
 import asyncio
 import contextlib
+import io
 import logging
 import math
 import re
@@ -178,7 +179,7 @@ class LocalWhisper:
         raise SpeechProblem(415, "audio_format", "Use WebM, MP4, Ogg or WAV audio.")
 
     async def transcribe(self, audio, language):
-        self._format(audio)
+        audio_format = self._format(audio)
         if not self.capability()["available"]:
             raise SpeechProblem(503, "speech_unavailable", self.capability()["message"])
         if self.worker.locked():
@@ -201,7 +202,9 @@ class LocalWhisper:
                         self.indic.disabled.add(route)
                         log.warning("Indic decoding unavailable for %s (%s). Using Whisper.", route, type(exc).__name__)
                     else:
-                        return analyze_indic(text, route, start)
+                        result = analyze_indic(text, route, start)
+                        result["diagnostics"] = stage_details(audio_format, normalized, start, converted, route)
+                        return result
                 data = await self._whisper(normalized, route)
                 if language == "auto":
                     language = DECODE_LOCALES.get(data.get("language"))
@@ -210,12 +213,22 @@ class LocalWhisper:
 
         result = analyze_transcript(data, language)
         result["transcription_ms"] = round((monotonic() - start) * 1000)
-        if self.settings.language_diagnostics:
-            result["diagnostics"] = {"model": self.settings.model.stem, "decode_language": data.get("language"),
-                                     "detected_language": data.get("detected_language"),
-                                     "detected_language_probability": data.get("detected_language_probability"),
-                                     "conversion_ms": round((converted - start) * 1000)}
+        result["diagnostics"] = stage_details(audio_format, normalized, start, converted, language)
+        result["diagnostics"].update({
+            "model": self.settings.model.stem,
+            "decode_language": data.get("language"),
+            "detected_language": data.get("detected_language"),
+            "detected_language_probability": data.get("detected_language_probability"),
+        })
         return result
+
+
+def stage_details(audio_format, normalized, start, converted, language):
+    with wave.open(io.BytesIO(normalized)) as pcm:
+        seconds = pcm.getnframes() / pcm.getframerate()
+    return {"format": audio_format, "audio_seconds": round(seconds, 3), "language": language,
+            "conversion_ms": round((converted - start) * 1000),
+            "recognition_and_detection_ms": round((monotonic() - converted) * 1000)}
 
 
 def expected_script(transcript, language):

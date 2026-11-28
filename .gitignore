@@ -20,3 +20,6 @@ playwright-report/
 /models/
 *.pem
 *.key
+
+/training/runs/
+*.safetensors

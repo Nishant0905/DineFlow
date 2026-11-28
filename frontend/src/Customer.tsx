@@ -248,7 +248,7 @@ function TableOrder({ table, lang, mode, onResolved, diagnostics }: LocaleProps 
     requestAnimationFrame(() => input.current?.focus())
   }
 
-  const voice = useVoice(lang, mode, session, cap, async (value: Transcript, source) => {
+  const voice = useVoice(lang, mode, session, diagnostics, cap, async (value: Transcript, source) => {
     if (diagnostics)
       setAttempt({
         transcript: value.transcript,

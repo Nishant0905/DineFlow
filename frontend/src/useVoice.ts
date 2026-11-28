@@ -25,6 +25,7 @@ function upload(
   blob: Blob,
   mode: LanguageMode,
   session: string | null,
+  diagnostics: boolean,
   xhr: XMLHttpRequest,
   progress: (p: number | null) => void,
 ): Promise<Transcript> {
@@ -33,6 +34,7 @@ function upload(
     data.append('audio', blob, 'recording')
     data.append('language', mode)
     if (session) data.append('session_id', session)
+    if (diagnostics) data.append('diagnostics', 'true')
     xhr.open('POST', '/api/v1/speech/transcribe')
     xhr.responseType = 'json'
     xhr.timeout = 200_000
@@ -54,6 +56,7 @@ export function useVoice(
   lang: Lang,
   mode: LanguageMode,
   session: string | null,
+  diagnostics: boolean,
   cap: Capability | null,
   onTranscript: (value: Transcript, source: 'local' | 'browser') => Promise<void>,
 ) {
@@ -221,7 +224,10 @@ export function useVoice(
       void playLocal()
     }
     utterance.onend = () => finished()
-    utterance.onstart = () => clearTimeout(audio.playbackTimer)
+    utterance.onstart = () => {
+      clearTimeout(audio.playbackTimer)
+      audio.playbackTimer = window.setTimeout(browserFailed, Math.max(15000, text.length * 160))
+    }
     utterance.onerror = browserFailed
     setPhase('responding')
     audio.playbackTimer = window.setTimeout(browserFailed, 1800)
@@ -357,6 +363,14 @@ export function useVoice(
         return
       }
       audio.stream = stream
+      for (const track of stream.getAudioTracks()) {
+        track.addEventListener('ended', () => {
+          if (current() && audio.stream === stream) {
+            cancel()
+            fail('micPermission')
+          }
+        }, { once: true })
+      }
       let sampleLevel: (() => number) | undefined
       if (typeof AudioContext !== 'undefined') {
         try {
@@ -418,7 +432,7 @@ export function useVoice(
           const xhr = new XMLHttpRequest()
           audio.xhr = xhr
           setProgress(0)
-          const result = await upload(new Blob(chunks, { type: recorder.mimeType }), mode, session, xhr, setProgress)
+          const result = await upload(new Blob(chunks, { type: recorder.mimeType }), mode, session, diagnostics, xhr, setProgress)
           if (current()) await callback.current(result, 'local')
         } catch (e) {
           if (current()) fail(e instanceof ApiError ? e.code : 'speech_failed')

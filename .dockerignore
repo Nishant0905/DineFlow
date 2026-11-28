@@ -14,3 +14,6 @@
 *.m4a
 *.webm
 models
+
+training/runs
+*.safetensors

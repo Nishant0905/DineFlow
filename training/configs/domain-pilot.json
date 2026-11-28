@@ -1,0 +1,23 @@
+{
+  "seed": 17,
+  "model": "openai/whisper-base",
+  "learning_rate": 0.0001,
+  "epochs": 1,
+  "rank": 4,
+  "examples": [
+    ["train", "en", "Rishi", "Could you bring me one medu vada and a glass of lime soda?"],
+    ["train", "en", "Rishi", "Skip the chutney on my rava dosa, please."],
+    ["train", "en", "Rishi", "I'll take a pair of butter naans with the dal."],
+    ["train", "en", "Rishi", "I said ginger tea, not masala chai."],
+    ["train", "hi", "Lekha", "कृपया एक कटोरी सांभर और दो मेदु वड़े ले आइए।"],
+    ["train", "hi", "Lekha", "रवा डोसा के साथ नारियल की चटनी मत देना।"],
+    ["train", "hi", "Lekha", "आज गरम गुलाब जामुन मिलेगा क्या?"],
+    ["train", "hi", "Lekha", "बटर नान रहने दो, एक तंदूरी रोटी दे दो।"],
+    ["train", "kn", "Soumya", "ಒಂದು ರವೆ ದೋಸೆ ಮತ್ತು ಎರಡು ಮೆದು ವಡೆ ಕೊಡಿ."],
+    ["train", "kn", "Soumya", "ಬೆಣ್ಣೆ ನಾನ್ ಬೇಡ, ಎರಡು ರೊಟ್ಟಿ ಕೊಡಿ."],
+    ["train", "kn", "Soumya", "ಗೋಬಿ ಮಂಚೂರಿ ಸ್ವಲ್ಪ ಕಡಿಮೆ ಖಾರ ಮಾಡಿ."],
+    ["train", "kn", "Soumya", "ಕೇಸರಿ ಬಾತ್ ಎಷ್ಟು ರೂಪಾಯಿ?"],
+    ["validation", "en", "Daniel", "Could you bring a second uttapam without onions?"],
+    ["validation", "en", "Daniel", "Make the lemon rice a small portion, please."]
+  ]
+}

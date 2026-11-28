@@ -131,6 +131,17 @@ def evaluate(url, locale, split, folder, automatic=False):
                "voice_response_ms": round((responded - start) * 1000, 2) if result else None,
                "speech": {k: v for k, v in stt.items() if k not in {"transcript", "confirmation_receipt"}},
                "reference_words": len(tokens(prompt)), "word_edits": edit_distance(tokens(prompt), tokens(transcript or ""))}
+        if not passed:
+            if not transcript:
+                row["first_observed_failure"] = stt.get("code", "no_transcript")
+            elif stt["needs_review"]:
+                row["first_observed_failure"] = "asr_review"
+            elif result.get("code") == "uncertain_confirmation":
+                row["first_observed_failure"] = "consent_evidence"
+            elif parsed.get("intent") != target or signature(parsed) != want:
+                row["first_observed_failure"] = "transcript_interpretation"
+            else:
+                row["first_observed_failure"] = "session_flow"
         if expected.get("intent") != target:
             raise ValueError(f"Invalid oracle for {key}: {expected.get('intent')}, expected {target}")
         rows.append(row)

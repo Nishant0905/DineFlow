@@ -66,7 +66,7 @@ Intent = Literal[
     "COMPARE_DISHES", "GET_TOTAL", "VIEW_CART", "REQUEST_CONFIRMATION",
     "CONFIRM_ORDER", "CANCEL_CONFIRMATION", "CHECK_ORDER_STATUS", "UNKNOWN_INTENT",
     "CLEAR_CART", "SHOW_MENU", "FILTER_BUDGET", "FILTER_CATEGORY", "FILTER_VEGETARIAN",
-    "FILTER_NON_VEGETARIAN", "REQUEST_HELP", "GREETING",
+    "FILTER_NON_VEGETARIAN", "REQUEST_HELP", "GREETING", "SMALL_TALK",
 ]
 
 
@@ -102,6 +102,7 @@ class ActionProposal(ProposalFields):
     options: tuple[ItemId, ...] = ()
     unresolved_quantity: Quantity | None = None
     needs_quantity: bool = False
+    resolves_pending: bool = False
     cheaper: bool = False
     steps: tuple[MutationStep, ...] = Field(default=(), max_length=8)
 

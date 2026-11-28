@@ -249,7 +249,7 @@ def speech_text(text, language):
     return re.sub(r"₹([0-9](?:[0-9,]*[0-9])?)(?:\.([0-9]{2}))?", amount, text)
 
 
-WORDS["add"] += "|ऐड करो|एड करो|जोड़ दो|जोड दो|add karo|add maadi|ಆಡ್ ಮಾಡಿ|ले आओ"
+WORDS["add"] += "|on the order|ऐड करो|एड करो|जोड़ दो|जोड दो|add karo|add maadi|ಆಡ್ ಮಾಡಿ|ले आओ"
 WORDS["confirm"] += "|yes go ahead|yes confirm it|हाँ पक्का कर दो|हाँ ऑर्डर कर दो|ಹೌದು ಆರ್ಡರ್ ಮಾಡಿ"
 WORDS["review"] += "|review my order|ऑर्डर कर दो"
 WORDS["correction"] = "actually|so actually|no sorry|sorry|wait|i mean|on second thought|नहीं|अच्छा|बल्कि|उसकी जगह|ನಿಜವಾಗಿ|ಬದಲಿಗೆ|ಇಲ್ಲ"
@@ -262,3 +262,20 @@ MESSAGES.update({
 })
 
 WORDS["hold_confirmation"] = "wait|not yet|don t confirm|do not confirm|अभी नहीं|रुको|मत करो|ಇನ್ನೂ ಬೇಡ|ಸ್ವಲ್ಪ ತಾಳಿ"
+
+WORDS["total"] += "|what s the damage|what is the damage"
+
+MESSAGES["staged_cancelled"] = (
+    "I dropped the pending request. Your current cart is unchanged.",
+    "लंबित अनुरोध हटा दिया। कार्ट पहले जैसा है।",
+    "ಬಾಕಿ ಕೋರಿಕೆಯನ್ನು ಕೈಬಿಟ್ಟಿದ್ದೇನೆ. ಕಾರ್ಟ್ ಹಾಗೆಯೇ ಇದೆ.",
+)
+
+WORDS["small_talk"] = "thanks|thank you|okay|ok|give me a moment|i m still deciding|धन्यवाद|शुक्रिया|ठीक है|ಒಂದು ನಿಮಿಷ|ಧನ್ಯವಾದ|ಸರಿ"
+MESSAGES["small_talk"] = (
+    "Of course. Let me know when you’re ready.",
+    "ज़रूर। जब तैयार हों, बताइए।",
+    "ಖಂಡಿತ. ಸಿದ್ಧವಾದಾಗ ತಿಳಿಸಿ.",
+)
+
+WORDS["staff_price_change"] = "change the price|set the price|change menu prices|दाम बदलो|कीमत बदलो|ಬೆಲೆ ಬದಲಿಸಿ"

@@ -179,3 +179,18 @@ for (const regional of [
     expect(await page.locator('html').getAttribute('data-browser-voice')).toBeNull()
   })
 }
+
+test('automatic mode localizes a Hindi reply and preserves the cart after a Kannada turn', async ({ page }) => {
+  await page.goto('/?table=9')
+  await expect(page.getByLabel('Language')).toHaveValue('auto')
+  await expect(page.getByRole('button', { name: 'Start speaking' })).toBeEnabled()
+  await send(page, 'एक मसाल दोसा ऐड करो')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'hi-IN')
+  await expect(page.getByLabel('भाषा')).toHaveValue('auto')
+  await expect(page.getByRole('complementary').getByText('मसाला डोसा')).toBeVisible()
+  const conversation = page.getByRole('textbox')
+  await conversation.fill('ಒಟ್ಟು ಎಷ್ಟು ಆಯಿತು?')
+  await conversation.press('Enter')
+  await expect(page.locator('html')).toHaveAttribute('lang', 'kn-IN')
+  await expect(page.getByRole('complementary').getByText('ಮಸಾಲೆ ದೋಸೆ')).toBeVisible()
+})

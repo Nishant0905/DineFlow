@@ -91,7 +91,9 @@ def budget(text):
 
 @lru_cache(maxsize=256)
 def normalized_aliases(aliases):
-    return frozenset(filter(None, map(normalize, aliases)))
+    names = frozenset(filter(None, map(normalize, aliases)))
+    plurals = {f"{name}s" for name in names if re.search(r"[a-z]{3}$", name) and not name.endswith("s")}
+    return names | plurals
 
 
 FUZZY_STOP = frozenset({"please", "and", "aur", "और", "ಮತ್ತು", "mattu", "so", "actually",
@@ -134,7 +136,9 @@ def matches(text, items, fuzzy):
         for phrase in VOCABULARY[term]:
             for left, right in spans(text, phrase):
                 if all(right <= a or left >= b for a, b in claimed):
-                    options = {key for key in ids if key in items}
+                    options = {item["id"] for item in items.values()
+                               if item.get("available", True) and (item["id"] in ids or
+                                   any(list(spans(alias, phrase)) for alias in normalized_aliases(tuple(item["aliases"]))))}
                     if options:
                         ambiguous_hits.setdefault((left, right), set()).update(options)
     if not fuzzy:
@@ -185,7 +189,7 @@ def matches(text, items, fuzzy):
 def intent_for(text, instruction, price_limit, category, exact):
     for token, intent in (
         ("status", "CHECK_ORDER_STATUS"), ("review", "REQUEST_CONFIRMATION"),
-        ("clear", "CLEAR_CART"), ("allergy", "ASK_INGREDIENTS"), ("ingredients", "ASK_INGREDIENTS"),
+        ("allergy", "ASK_INGREDIENTS"), ("ingredients", "ASK_INGREDIENTS"),
         ("remove", "REMOVE_ITEM"),
     ):
         if has(text, token) and not (token == "ingredients" and category and not exact):
@@ -194,7 +198,7 @@ def intent_for(text, instruction, price_limit, category, exact):
         return "ADD_ITEM" if exact and ordering_signal(text) else "MODIFY_ITEM"
     if has(text, "total") and price_limit is None:
         return "GET_TOTAL"
-    if has(text, "quantity"):
+    if has(text, "quantity") or text.startswith("change ") and " to " in text and qty(text) is not None:
         return "CHANGE_QUANTITY"
     if price_limit is not None:
         return "FILTER_BUDGET"
@@ -267,11 +271,17 @@ def ordering_signal(text):
 def classify(text, hits, ambiguous, bare, instruction, ceiling, category, provider):
     if text in VOCABULARY["confirm"]:
         return "CONFIRM_ORDER"
+    if text.removeprefix("please ").removesuffix(" please") in VOCABULARY["clear"]:
+        return "CLEAR_CART"
+    if text in VOCABULARY["small_talk"]:
+        return "SMALL_TALK"
     if text in VOCABULARY["cancel"]:
         return "CANCEL_CONFIRMATION"
     if has(text, "status_query") and (has(text, "meal_reference") or has(text, "cart")) and not hits:
         return "CHECK_ORDER_STATUS"
     if has(text, "empty_negated"):
+        return "UNKNOWN_INTENT"
+    if has(text, "staff_price_change"):
         return "UNKNOWN_INTENT"
     if has(text, "compare"):
         return "COMPARE_DISHES"
@@ -330,6 +340,8 @@ def quantities(raw, text, hits):
         start = max((m.end() for m in cuts if last_end <= m.start() and m.end() <= a), default=last_end)
         prefix = text[start:a]
         count = spoken_quantity(raw, prefix)
+        if count is None and prefix.split()[-1:] in (["a"], ["an"]):
+            count = 1
         if count is None and re.search(r"(?:^| )(?:give|get|bring) me to $", prefix):
             count = 2
         if len(hits) == 1 and count is None:
@@ -369,7 +381,7 @@ def corrected_add(raw, text, language, items, in_cart, context, provider):
         return ActionProposal(intent="ADD_ITEM", language=language), "unknown_item"
     refs = list(base.references)
     leftover = masked(after, hits)
-    correction_filler = set("dish amount make it that to no please instead rather कर दो दीजिए देना ಮಾಡಿ ಕೊಡಿ".split())
+    correction_filler = set("dish amount make it that to no please just only instead rather कर दो दीजिए देना ಮಾಡಿ ಕೊಡಿ".split())
     removal_filler = {word for phrase in VOCABULARY["remove"] for word in phrase.split()}
     if not set(leftover.split()) <= correction_filler | removal_filler:
         return ActionProposal(intent="ADD_ITEM", language=language), "unknown_item"
@@ -444,7 +456,8 @@ def propose(raw, language, items, in_cart, context, pending, provider=None, *, c
             refs = pending["references"]
             if len(refs) == 1 and refs[0]["item_id"] in items:
                 return ActionProposal(intent=intent, language=language, instruction=pending["instruction"],
-                                      references=(DishReference(item_id=refs[0]["item_id"], quantity=count),)), None
+                                      references=(DishReference(item_id=refs[0]["item_id"], quantity=count),),
+                                      resolves_pending=True), None
     instruction = next((i for i in INSTRUCTIONS if has(text, i)), "")
     ceiling = budget(text)
     category = next((c for c in CATEGORIES if has(text, c)), None)
@@ -454,9 +467,10 @@ def propose(raw, language, items, in_cart, context, pending, provider=None, *, c
     hits, ambiguous_hits = matches(text, items, fuzzy)
     ambiguous = set().union(*ambiguous_hits.values())
     # Dish names alone (with an optional quantity) remain an ordering shorthand.
-    bare = bool(hits) and all(
+    mention_spans = sorted([*hits, *((left, right, "") for left, right in ambiguous_hits)])
+    bare = bool(mention_spans) and all(
         token.isdecimal() or token in QUANTITIES or token in {"a", "an", "and", "aur", "और", "ಮತ್ತು", "mattu", "please"}
-        for token in masked(text, hits).split() if token not in {"dish", "amount"}
+        for token in masked(text, mention_spans).split() if token not in {"dish", "amount"}
     )
     intent = classify(text, hits, ambiguous, bare, instruction, ceiling, category, provider)
     if pending and not hits and not ambiguous and not has(text, "negated_add"):
@@ -501,7 +515,9 @@ def propose(raw, language, items, in_cart, context, pending, provider=None, *, c
         if intent in MUTATIONS | ITEM_QUERIES and ordinal < len(options) and options[ordinal] in items:
             actions = [(options[ordinal], count)]
 
-    if pending and len(actions) == 1 and actions[0][0] in pending["ids"] and intent == "ADD_ITEM":
+    resolves_pending = bool(pending and len(actions) == 1 and actions[0][0] in pending["ids"]
+                            and intent == "ADD_ITEM" and not ordering_signal(text))
+    if resolves_pending:
         intent, instruction = pending["intent"], pending["instruction"]
         key, selected_quantity = actions[0]
         actions = [(ref["item_id"], ref["quantity"]) for ref in pending.get("references", []) if ref["item_id"] in items]
@@ -566,6 +582,7 @@ def propose(raw, language, items, in_cart, context, pending, provider=None, *, c
                 spice_preference=instruction if instruction in {"mild", "extra_spicy"} else None,
             ),
             cheaper=has(text, "cheaper"),
+            resolves_pending=resolves_pending,
         ), None
     except ValidationError:
         return ActionProposal(intent="UNKNOWN_INTENT", language=language), "unknown"

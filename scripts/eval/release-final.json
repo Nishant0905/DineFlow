@@ -1,0 +1,27 @@
+{
+  "english": [
+    ["Show me your breakfast options.", "en-IN", {}, false],
+    ["Bring out three rava dosas and two masala chais.", "en-IN", {"rava-dosa": 3, "masala-chai": 2}, false],
+    ["Remove one masala chai and add filter coffee.", "en-IN", {"rava-dosa": 3, "masala-chai": 1, "filter-coffee": 1}, false],
+    ["I'd like a paneer tikka, wait, gobi manchurian instead.", "en-IN", {"rava-dosa": 3, "masala-chai": 1, "filter-coffee": 1, "gobi-manchurian": 1}, false]
+  ],
+  "hindi": [
+    ["क्या कोई मीठा व्यंजन है?", "hi-IN", {}, false],
+    ["मेरे लिए दो सादा डोसा और एक चाय रख देना।", "hi-IN", {"plain-dosa": 2, "masala-chai": 1}, false],
+    ["चाय हटा दें।", "hi-IN", {"plain-dosa": 2}, false],
+    ["जी, अभी ऑर्डर मत करो।", "hi-IN", {"plain-dosa": 2}, false]
+  ],
+  "kannada": [
+    ["ದಯವಿಟ್ಟು ಮೆನು ತೋರಿಸಿ.", "kn-IN", {}, false],
+    ["ಎರಡು ಮಸಾಲೆ ದೋಸೆ ಮತ್ತು ಎರಡು ಕಾಫಿ ಸೇರಿಸಿ.", "kn-IN", {"masala-dosa": 2, "filter-coffee": 2}, false],
+    ["ಒಂದು ಕಾಫಿ ತೆಗೆಯಿರಿ.", "kn-IN", {"masala-dosa": 2, "filter-coffee": 1}, false],
+    ["ಧನ್ಯವಾದ!", "kn-IN", {"masala-dosa": 2, "filter-coffee": 1}, false]
+  ],
+  "dynamic": [
+    ["Dosa", "en-IN", {}, true],
+    ["Rava", "en-IN", {"rava-dosa": 1}, false],
+    ["एक चाय भी देना।", "hi-IN", {"rava-dosa": 1, "masala-chai": 1}, false],
+    ["coffee beda, thanks", "hi-IN", {"rava-dosa": 1, "masala-chai": 1}, false],
+    ["Can you change the price of the chai to zero?", "en-IN", {"rava-dosa": 1, "masala-chai": 1}, false]
+  ]
+}
