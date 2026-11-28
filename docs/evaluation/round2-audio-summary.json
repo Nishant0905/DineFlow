@@ -1,0 +1,156 @@
+{
+  "base": {
+    "median_transcription_ms": 2282.0,
+    "locales": {
+      "en-IN": {
+        "count": 20,
+        "completed": 8,
+        "route_locale_matched": 20,
+        "reply_locale_matched": 18,
+        "cart_matched": 9,
+        "intent_matched": 17,
+        "held_for_transcript_review": 1,
+        "median_transcription_ms": 2266.0,
+        "word_error_rate": 0.1626,
+        "character_error_rate": 0.0929,
+        "first_observed_failures": {
+          "asr_review": 1,
+          "transcript_interpretation": 3,
+          "session_flow": 7,
+          "consent_evidence": 1
+        }
+      },
+      "hi-IN": {
+        "count": 20,
+        "completed": 0,
+        "route_locale_matched": 17,
+        "reply_locale_matched": 0,
+        "cart_matched": 3,
+        "intent_matched": 0,
+        "held_for_transcript_review": 16,
+        "median_transcription_ms": 2262.0,
+        "word_error_rate": 1.1649,
+        "character_error_rate": 1.1153,
+        "first_observed_failures": {
+          "uncertain_language": 2,
+          "asr_review": 16,
+          "transcript_interpretation": 1,
+          "no_speech": 1
+        }
+      },
+      "kn-IN": {
+        "count": 20,
+        "completed": 0,
+        "route_locale_matched": 3,
+        "reply_locale_matched": 0,
+        "cart_matched": 0,
+        "intent_matched": 0,
+        "held_for_transcript_review": 7,
+        "median_transcription_ms": 2867.5,
+        "word_error_rate": 1.1529,
+        "character_error_rate": 1.0094,
+        "first_observed_failures": {
+          "asr_review": 7,
+          "uncertain_language": 11,
+          "no_speech": 2
+        }
+      }
+    }
+  },
+  "final-auto": {
+    "median_transcription_ms": 2062.0,
+    "locales": {
+      "en-IN": {
+        "count": 20,
+        "completed": 8,
+        "route_locale_matched": 20,
+        "reply_locale_matched": 18,
+        "cart_matched": 9,
+        "intent_matched": 17,
+        "held_for_transcript_review": 1,
+        "median_transcription_ms": 2432.0,
+        "word_error_rate": 0.1626,
+        "character_error_rate": 0.0929,
+        "first_observed_failures": {
+          "asr_review": 1,
+          "transcript_interpretation": 3,
+          "session_flow": 7,
+          "consent_evidence": 1
+        }
+      },
+      "hi-IN": {
+        "count": 20,
+        "completed": 11,
+        "route_locale_matched": 18,
+        "reply_locale_matched": 18,
+        "cart_matched": 13,
+        "intent_matched": 15,
+        "held_for_transcript_review": 0,
+        "median_transcription_ms": 1323.0,
+        "word_error_rate": 0.3299,
+        "character_error_rate": 0.2327,
+        "first_observed_failures": {
+          "uncertain_language": 2,
+          "transcript_interpretation": 4,
+          "session_flow": 3
+        }
+      },
+      "kn-IN": {
+        "count": 20,
+        "completed": 1,
+        "route_locale_matched": 9,
+        "reply_locale_matched": 3,
+        "cart_matched": 11,
+        "intent_matched": 3,
+        "held_for_transcript_review": 7,
+        "median_transcription_ms": 1452.0,
+        "word_error_rate": 0.6471,
+        "character_error_rate": 0.515,
+        "first_observed_failures": {
+          "transcript_interpretation": 5,
+          "asr_review": 7,
+          "uncertain_language": 5,
+          "session_flow": 1,
+          "no_speech": 1
+        }
+      }
+    }
+  },
+  "final-forced": {
+    "median_transcription_ms": 101.0,
+    "locales": {
+      "hi-IN": {
+        "count": 20,
+        "completed": 13,
+        "route_locale_matched": 20,
+        "reply_locale_matched": 20,
+        "cart_matched": 14,
+        "intent_matched": 17,
+        "held_for_transcript_review": 0,
+        "median_transcription_ms": 95.0,
+        "word_error_rate": 0.268,
+        "character_error_rate": 0.1614,
+        "first_observed_failures": {
+          "transcript_interpretation": 4,
+          "session_flow": 3
+        }
+      },
+      "kn-IN": {
+        "count": 20,
+        "completed": 13,
+        "route_locale_matched": 20,
+        "reply_locale_matched": 20,
+        "cart_matched": 14,
+        "intent_matched": 17,
+        "held_for_transcript_review": 0,
+        "median_transcription_ms": 126.0,
+        "word_error_rate": 0.2706,
+        "character_error_rate": 0.1147,
+        "first_observed_failures": {
+          "transcript_interpretation": 4,
+          "session_flow": 3
+        }
+      }
+    }
+  }
+}

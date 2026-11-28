@@ -1,121 +1,111 @@
-# DineFlow release report
+# Round 2 release verification
 
-## 1. Executive summary
+**Limited demo ready.** A synthetic English-only ordering workflow and an Automatic session switching English → Hindi → English → Hindi → Kannada reached the kitchen with English voice confirmation. Both microphone fixture integration and order persistence were exercised in Chromium. Broader audio performance remains below the requested thresholds. Hindi and Kannada final spoken consent remain experimental. A physical microphone and human listening rehearsal are required before recording.
 
-Automatic mode removes language selection from the start of a customer session. The same cart survives localized replies, code-mixed orders and language changes. The original English and Hindi transcript failures now pass regression tests. Narrow multi-action plans execute atomically and exact final voice consent requires fresh review evidence.
+The release uses one customer page, microphone control, table, cart and session on port 3000. Automatic is the default. The kitchen and management views use the same service and database. No language-specific server, profile, port or manual language selection is required.
 
-The default model completed the English synthetic demo with real audio, a ₹290 order and kitchen integration on ARM64 and emulated AMD64. Broader synthetic recognition remains unreliable, especially in Hindi and Kannada. The English demonstration is conditional on physical rehearsal. The full multilingual voice-first objective remains below release acceptance.
+## What changed
 
-## 2. Repository status
+- Compose acquires checksum-verified Hindi and Kannada ONNX models during the build. Whisper Base stays resident and supplies language routing and English ASR. The regional recognizers initialize lazily. A Kannada recovery path uses actual acoustic alternatives and requires transcript review for mutations.
+- Regional voice confirmation requires an active review plus the same exact affirmative from IndicConformer and confidence-bearing Whisper. Recovery paths cannot issue consent. SQLite still validates menu snapshots, price, availability, reviewed cart version and idempotency.
+- Menu matching recovers more pronunciation variants and repeated names in corrections. A short homophone can resolve a unique pending menu choice. The original transcript stays visible. An ambiguous extra dosa stages the other items for readback.
+- Conversation history shows earlier languages in the active customer view. Diagnostics can start a fresh Automatic session without deleting orders. Browser recognition is available only in diagnostics with opt-in. Installed local voices are preferred by locale, with eSpeak NG WAV fallback. Cart controls use larger touch targets.
 
-Started on clean `main` at `f5d05398370206a7c80e9b2cb140e4eb5a70e17d`. The first local checkpoint is `a2e3b29` and the verified application source checkpoint is `edba2d4`. This report accompanies the final local commit on `main`. The parent of each commit and the exact final ID can be inspected with `git log -3 --oneline`. No source, model, recording or video was published. The existing service on port 3000 and its database were left available. Release validation used disposable instances on alternate loopback ports.
+## Audio results
 
-Primary changes include `backend/app/locale.py`, `consent.py`, `speech.py`, `understanding.py`, `conversation.py`, the customer and microphone UI, release test fixtures, evaluation tools and the isolated `training/` pipeline.
+The same 20 frozen macOS synthetic fixtures per language were used for the baseline and current run. Each language is one continuous scenario, so a missed early action can affect later exact-cart results. The baseline was reproduced at the verified starting commit. Forced routes are diagnostic and do not represent customer Automatic accuracy.
 
-## 3. Architecture
+| Locale | Baseline exact tasks | Final Automatic exact tasks | Final route locale | Final reply locale | Final exact cart | Final intent | Forced regional exact tasks |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| English | 8/20 | 8/20 | 20/20 | 18/20 | 9/20 | 17/20 | — |
+| Hindi | 0/20 | 11/20 | 18/20 | 18/20 | 13/20 | 15/20 | 13/20 |
+| Kannada | 0/20 | 1/20 | 9/20 | 3/20 | 11/20 | 3/20 | 13/20 |
 
-The browser uses MediaRecorder and real level feedback, stops capture before playback and uploads bounded audio. FFmpeg normalizes to 16 kHz mono PCM. Automatic Whisper chooses an acoustic language. The optional local regional profile selectively routes to IndicConformer. The reply locale uses script, lexical cues, the decode result and session context. Chrome browser recognition remains opt-in. The transcript and normalized representation are distinct.
+The route column counts returned locales, including reviewed Kannada recovery. The top Whisper acoustic label is a separate signal. Exact cart compares items, quantities, preparation and total. Exact task additionally checks intent and review, clarification and order state. One, zero and seven Automatic responses were held for transcript review in English, Hindi and Kannada respectively. A correct cart inherited from an earlier turn can coexist with failure of the current task.
 
-The existing sparse intent model and fast path feed a menu-grounded planner. It supports ordered, typed cart actions, staged clarification, same-turn quantity replacement and multilingual readback. SQLite validates prices, cart version, availability and IDs. A separate customer affirmation after review is required. The voice path validates a short-lived server receipt bound to the review. Locale-matched browser voices or local eSpeak read the response. The kitchen and customer poll actual persisted orders and statuses. [Architecture](ARCHITECTURE.md) · [Language](LANGUAGE_DETECTION.md) · [Conversation](CONVERSATION_ENGINE.md) · [Security](SECURITY.md)
+| Locale | Baseline WER / CER | Final WER / CER | Baseline → final Automatic median transcription |
+| --- | ---: | ---: | ---: |
+| English | 16.3% / 9.3% | 16.3% / 9.3% | 2.266 → 2.432 s |
+| Hindi | 116.5% / 111.5% | 33.0% / 23.3% | 2.262 → 1.323 s |
+| Kannada | 115.3% / 100.9% | 64.7% / 51.5% | 2.868 → 1.452 s |
 
-## 4. Model evaluation
+These are script-sensitive error rates. Rejections are scored as empty transcriptions. [Per-turn outcomes and first observed failures](evaluation/round2-automatic-audio.jsonl) · [Machine-readable aggregates](evaluation/round2-audio-summary.json)
 
-Base was retained after the forced and automatic runtime data, a weaker Small q5_1 English demo and an inconclusive-to-negative LoRA training comparison. Forced IndicConformer improved Hindi and Kannada on fixtures. Automatic routing struggled in Kannada, where acoustic misidentification commonly prevented the regional decoder from being reached. The unscored CTC output still requires explicit screen or typed final consent. A separate SpeechBrain acoustic language identifier was also benchmarked. It classified 1/20 English, 17/20 Hindi and 8/20 Kannada fixtures correctly and was rejected for general routing. Qwen was screened from its published artifact and resource footprint. No local LLM inference benchmark or integration was completed. [Model decisions](MODEL_BENCHMARKS.md) · [ASR benchmark](ASR_BENCHMARK.md) · [Model registry](MODEL_CARD.md)
+### What failed
 
-## 5. Language performance
+- **English** kept the baseline ASR error rate. Quantity and item errors poisoned later cart checks. One clip was held for review. The longer exact affirmative could not finalize after the earlier failed review, despite a confident transcript. The short reviewed “Yes, confirm” did finalize in the release workflow.
+- **Hindi** had two unsupported acoustic labels, four transcript/interpretation failures and three downstream session failures among unsuccessful held-out turns. The standalone affirmative “हाँ, कन्फर्म” was misrouted. A longer held-out affirmative was transcribed “हाँ ऑर्दर की पुष्टि करें” and issued no receipt. Hindi order review and rejection of “हाँ, लेकिन अभी नहीं” worked in the targeted probes.
+- **Kannada** had seven review holds, five unsupported acoustic labels, one no-speech rejection, five transcript/interpretation failures and one downstream failure. Forced recognition improved the transcript and cart outcome sharply. Short regional consent remains unresolved.
+- **Code mixing and noise.** The short synthetic Hinglish and Kannada-English order probes failed at transcription/routing. Their original typed text produced the intended carts. On five public human CoSHE-500 Hinglish clips, Automatic produced 56.9% WER and decoded 4/5. Forced Hindi produced 48.6% WER and decoded 5/5. The historical Base Automatic result was 98.9% WER. This is limited human ASR evidence on conversational audio and provides no restaurant task score. Synthetic chatter, silence, clipped speech and white noise produced zero unauthorized orders in the safety probes. The foreground speech plus chatter was held for review. [Human audio source](https://huggingface.co/datasets/Trelis/CoSHE-500)
 
-| Layer | English | Hindi | Kannada |
-|---|---:|---:|---:|
-| Reproduced baseline text intent/task | 45/46 | 47/48 | 42/46 |
-| Updated existing text intent/task | 45/46 | 47/48 | 42/46 |
-| Updated reply language on explicitly localized existing cases | 46/46 | 48/48 | 46/46 |
-| Final automatic audio tasks | 8/20 | 0/20 | 0/20 |
-| Optional forced regional audio at baseline | — | 13/20 | 7/20 |
-| Optional automatic regional audio | — | 11/20 | 1/20 |
+## Same-session audio regression
 
-The new 26-turn automatic text set initially passed 19/26 and passed 26/26 after root-cause fixes. A separate frozen 17-turn set initially passed 13/17 and passed 17/17 after fixing plural dish names and English cues. These match exact cart, reply locale, clarification and negative order expectations. They are small text samples and the retest results are regression evidence. The existing held-out intent labels do not measure an exhaustive exact action plan. New coverage includes Hinglish, romanized Kannada, short ambiguous turns and multiple language changes. A 90% independent exact-plan target remains unverified. A separate five-clip public human Hinglish probe produced 98.9% WER in Automatic mode. It measured general speech recognition, without restaurant action scoring.
+The macOS synthetic WAV harness exercised the sequence through actual FFmpeg and ASR. Chromium also recorded synthetic audio through MediaRecorder and submitted the browser's encoded data. The same tab went to Kitchen and back to the customer's session. The browser lost the first word of the Kannada utterance and still recognized the shorter total question. Both recordings used one continuous Automatic session. A second Automatic sequence returned the correct Hindi ₹120 add and finalized it after English review and explicit voice consent. It missed the requested coffee after Whisper returned “full truck coffee” for review, and it missed the Hindi total after a truncated transcript. The persisted ticket matched the spoken review.
 
-Network-isolated synthesis returned nonempty WAV audio for all three locales. Controlled Chromium regional playback tests verified locale-specific pathways and fallback. Human listening and pronunciation quality remain open.
+| Turn | Outcome |
+| --- | --- |
+| English recommendation | Actual house specialties, empty cart |
+| Hindi multi-item order | Two Masala Dosas, one Filter Coffee, ₹290, Hindi readback |
+| English correction | Three Filter Coffees, ₹390, English readback |
+| Hindi preparation | One regular and one less-spicy Masala Dosa, ₹390, Hindi readback |
+| Kannada total | Kannada ₹390 reply, same cart |
+| English review | Accurate split and total, no new ticket |
+| English affirmative | One new persisted ₹390 ticket |
+| Kitchen and customer status | Exact quantities and one less-spicy instruction. Accepted → Preparing → Ready. Customer voice status returned that ticket as Ready. |
 
-## 6. Reported failures
+## Reported regressions
 
-| Case | Root cause and observed new result |
-|---|---|
-| “Add 1 dosa, 1 masandosa, 1 panitika and 2 filter coffee. So, actually make it 3 filter coffee.” | Confirmed prior empty cart and generic failure. The old intent treated the correction as a single quantity update and exact coffee suppressed fuzzy lookup elsewhere. The new text regression stages one Masala Dosa, one Paneer Tikka and three Filter Coffees, asks which additional dosa to use and commits once after the choice. A Plain Dosa answer produces ₹540. |
-| “एक मसाल दोसा ऐड करो” | Confirmed prior unknown intent. Added native/script normalization and a code-mixed operation cue. The text and Chromium regression add one Masala Dosa and reply in Hindi with ₹120. |
-| “Suggest me your bestseller” | Already recognized at starting HEAD. Current behavior distinguishes the sales history from restaurant recommendations. A held-out backend case checks the response before and after actual completed test orders. |
+| Request | Observed result |
+| --- | --- |
+| Complex dosa, “masandosa,” “panitika,” coffee revision | Typed, direct WAV and browser audio all staged one Masala Dosa, one Paneer Tikka and three Filter Coffees and asked which additional dosa. The shorter synthetic “Plain dosa” decoded “Lane Dosa” and was held for review. A longer spoken clarification resolved the unique Plain Dosa choice in both direct WAV and Chromium and produced ₹540. Neither clarification placed an order. |
+| “एक मसाल दोसा ऐड करो” | Typed, direct WAV and browser MediaRecorder all added one Masala Dosa and returned Hindi with ₹120. |
+| “Suggest me your bestseller” | Typed, direct WAV and browser audio identified the request. With insufficient order history it said so and recommended actual menu specialties. It added nothing. |
 
-The two reported utterances were reproduced as transcript inputs. No physical microphone recording of those utterances was used.
+## Provider and resource decisions
 
-## 7. Performance
+| Candidate | Decision |
+| --- | --- |
+| Whisper Base CPU | Retained for English, acoustic language routing and consent checks. Preserved the English 5/5 targeted audio demo and 8/20 broad score. |
+| IndicConformer CTC via pinned sherpa-onnx | Included for Hindi and Kannada. Forced controls and same-session results support the choice. Each quantized export is about 188 MiB and has no token confidence. |
+| Whisper Small q5_1 and VoxLingua107 | Rejected based on historical local measurements. Small took about 8.5 s per request and completed 1/5 English demo turns. VoxLingua107 improved Kannada labels at the expense of English. |
+| IndicWhisper and AI4Bharat official 600M | Reviewed public upstream documentation. IndicWhisper uses separately tuned Whisper-medium weights. The official multilingual IndicConformer requires a language hint and its hosted checkpoint is gated. The smaller pinned public exports already fit CPU-only Docker and were measured directly. |
+| Sherpa-ONNX Omnilingual CTC 300M int8 | Rejected after an offline ARM64 probe on six fixed clips per language. WER was 75.0% English, 94.3% Hindi and 56.2% Kannada on that subset, versus 22.9%, 25.7% and 12.5% for the current Automatic route on the same clips. Mixed or unexpected script was frequent. The recognizer returned no locale tags in this probe. Median model decode was 258/256/387 ms and model initialization took 2.94 s. The ONNX file was about 348 MiB. |
+| Chrome Web Speech | Chrome 158 exposed the API. Four headless synthetic probes using explicit English, Hindi and Kannada locale hints ended without a transcript. External recognition remains opt-in in diagnostics, may require an internet connection, and cannot authorize consent. |
+| LoRA pilot | No additional training. The earlier synthetic pilot had no meaningful English/Hindi gain and regressed Kannada. |
 
-Semantic processing stayed in the low-millisecond range. The final Automatic run took 2.28 s median transcription versus 1.19 s in the new fixed-locale baseline. Peak stages and timings are separated from audible latency. Concurrent ASR is bounded at one active job. Short and long recordings share a configured upload and inference bound. [Performance and limits](PERFORMANCE.md)
+Pinned public models, CPU runtimes and Debian audio packages require no paid API, accounts, tokens or runtime downloads. There is an installation download and a local hardware/electricity cost. [AI4Bharat IndicConformer](https://github.com/AI4Bharat/IndicConformerASR) · [AI4Bharat Vistaar](https://github.com/AI4Bharat/vistaar) · [Pinned ONNX export](https://huggingface.co/parismitaglobalsolutions/indicconformer-sherpa-onnx/tree/9721eb71eea141fae0982cfcdb9dd2e3d4953c4a) · [Sherpa-ONNX Omnilingual model](https://k2-fsa.github.io/sherpa/onnx/omnilingual-asr/index.html) · [Meta model license](https://github.com/facebookresearch/omnilingual-asr/blob/main/LICENSE) · [Web Speech language hint](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition/lang)
 
-## 8. Verification
+## Performance
 
-The executed release checks covered Python tests, TypeScript/Vite, Chromium, persistent orders and kitchen status, automatic language evaluation, network-isolated audio and synthesis, negative audio consent, independent text/cart scenarios, and pretrained and trained model comparisons. The core commands were:
+Overall frozen benchmark median was 2.062 s Automatic versus 2.282 s at baseline. Forced regional medians were 95 ms Hindi and 126 ms Kannada. The ordinary Automatic-vs-forced differences in these separate runs were about 1.23 s and 1.33 s, including more than just detector time. English went from 2.266 s to 2.432 s median. The English targeted demo measured roughly 2.30–2.65 s per ASR request in the quieter ARM64 run, and the complex direct audio order measured 2.39 s in development. Concurrent validation and Kannada alternative routing occasionally exceeded those times. Independent text processing medians were 0.84 ms and 0.91 ms. The earlier Whisper Automatic path performs language identification plus decoding. The current router avoids that second Whisper pass for ordinary regional speech and requests another probability computation only for a possible Kannada recovery. Five sampled conversions took 53–59 ms. Recognition and routing for those inputs took 1.13–3.45 s, including a Kannada total whose top acoustic label was Bengali. Browser finalization and upload were exercised end to end. Standalone browser upload-to-audible timing remains unmeasured.
 
-```sh
-PYTHONPATH=backend .venv/bin/pytest backend/tests -q
-./scripts/verify-submission.sh
-npm --prefix frontend run build
-DINEFLOW_BASE_URL=http://127.0.0.1:3392 DINEFLOW_TEST_AUDIO=/tmp/dineflow-sprint/browser-quiet.wav npm --prefix frontend test
-DINEFLOW_PORT=3392 docker compose -p dineflow-auto-arm config
-DINEFLOW_PORT=3392 docker compose -p dineflow-auto-arm build
-DINEFLOW_PORT=3392 docker compose -p dineflow-auto-arm up -d --no-build
-./scripts/smoke-test.sh --url http://127.0.0.1:3392 --project dineflow-auto-arm --restart
-DOCKER_DEFAULT_PLATFORM=linux/amd64 DINEFLOW_PORT=3394 docker compose -p dineflow-auto-amd build
-DOCKER_DEFAULT_PLATFORM=linux/amd64 DINEFLOW_PORT=3394 docker compose -p dineflow-auto-amd up -d --no-build
-./scripts/smoke-test.sh --url http://127.0.0.1:3394 --project dineflow-auto-amd --restart
-python3 scripts/voice-smoke.py --auto --language en-IN --url http://127.0.0.1:3392
-python3 scripts/voice-smoke.py --auto --language en-IN --url http://127.0.0.1:3394
-python3 scripts/voice-safety-smoke.py --url http://127.0.0.1:3392
-python3 scripts/voice-eval.py --url http://127.0.0.1:3392 --auto --split heldout \
-  --fixtures /tmp/dineflow-sprint/audio --output /tmp/dineflow-sprint/release-audio.json
-SSL_CERT_FILE="$(.venv/bin/python -m certifi)" .venv/bin/python scripts/public-speech-eval.py \
-  --url http://127.0.0.1:3397 --output /tmp/dineflow-sprint/coshe-results.json
-```
+Network-isolated readiness took 0.83 s from the first health attempt in the sampled harness. The regional recognizers load on first use and that latency is included in the first regional turn. Arm64 memory was about 0.9–1.0 GiB with both regional recognizers resident. Docker reported roughly 1.93 GB ARM64 and 1.97 GB AMD64 image sizes. Playback start/end events were observed in Chromium. Human end-of-speech-to-audible latency, language pronunciation and naturalness were not measured. AMD64 emulation was markedly slower.
 
-Backend pytest finished with 97 passed, 0 failed and 0 skipped. Chromium finished with 12 passed, 0 failed and 0 skipped using the virtual WAV input. The frontend build and dependency verifier passed, with zero frontend audit advisories reported at execution. A clean Git archive built and passed smoke with no worktree models or environment file. The Compose builds and restart smokes passed on both architectures, with no `.env` and no provider credentials. AMD64 ran in emulation. English synthetic voice completion was 5/5 on each. Four actual synthetic audio safety probes resulted in zero unauthorized orders. SQLite confirmation tests include stale reviews, duplicate confirmation, concurrent delivery and forged or cross-session evidence. Requested settings, availability and price snapshot tests assert persisted effects. Browser permission testing and playback interlocks use controlled simulations. The virtual microphone test encodes browser MediaRecorder audio and sends it to the actual backend. A network-isolated ARM64 container decoded WAV, AAC and Ogg files, returned all three synthesis WAVs, and left no per-upload temporary audio directories.
+## Regression, safety and delivery
 
-## 9. User experience
+- Backend pytest **112 passed, 0 failed, 0 skipped**. Chromium **14 passed, 0 failed, 0 skipped**. The browser suite includes simulated permission denial and playback interlocks alongside actual synthetic recording, server ASR and real WAV playback.
+- Frozen independent text scenarios **26/26**, plus final multilingual text scenarios **17/17**. The five-turn English synthetic ordering demo passed on ARM64 and emulated AMD64. The eight speech turns plus kitchen handoff passed on both architectures via direct audio. Chromium also completed the same-tab synthetic sequence on ARM64.
+- Eight executed negative or noisy audio probes produced **zero unauthorized persisted orders**. SQLite and Compose smoke tests observed **zero duplicate orders** in executed idempotency cases. Stale review, exact consent, price/availability changes, session ownership and restart persistence were exercised.
+- Network-isolated ARM64 transcribed English WAV/AAC/Ogg plus Hindi and Kannada WAV, generated English/Hindi/Kannada WAVs, and observed no leftover per-upload audio folders. Chromium also observed actual WAV start/end events in English, Hindi, English, Kannada and Hindi. Intelligibility ratings remain pending.
+- A clean Git archive without local models or .env built and started with an empty kitchen. Compose config, build, startup and restart smoke passed on native-architecture ARM64 and emulated AMD64 without a .env file or private credentials. Native x86 was not tested. Published port 3000 uses the default localhost binding. The existing canonical named volume retained both pre-existing orders. TypeScript/Vite production build passed. npm audit reported zero advisories at execution.
+- Browser screenshots covered 320, 390, 768 and 1440 px widths, listening, multilingual replies, clarification, order review, placed order and kitchen. No horizontal overflow was measured at those widths. Cart controls and localized layout were inspected. [Desktop](screenshots/round2/customer-desktop.jpg) · [Mobile](screenshots/round2/customer-mobile.jpg) · [Hindi cart](screenshots/round2/hindi-cart.jpg) · [Kannada total](screenshots/round2/kannada-total.jpg) · [Clarified cart](screenshots/round2/clarified-cart.jpg) · [Kitchen](screenshots/round2/kitchen.jpg)
+- Baseline commit `adaf29638bb5d174523ffc3efd48f3c01383bcff` is retained as `dineflow-round2-baseline`. No publication or deployment was performed.
 
-Chromium visual inspection covered customer widths 320, 390, 768, 1024 and 1440 px, Hindi/Kannada rendering, kitchen and admin. Separate captures verified clarification, order review and order placed states. The screenshot harness asserted zero horizontal overflow. The UI preserves the foreground microphone, localized text, visible cart, replay, mute and fallback. The included synthetic WAV tested MediaRecorder and controlled playback. Actual physical audio playback is a separate check.
-
-## 10. Hackathon compliance
-
-| Requirement | Status and evidence |
-|---|---|
-| Root Compose, single public local port | Configured and validated. Port default is 3000. Disposable verification used alternate loopback ports. |
-| No credentials or environment file | Verified builds, startup and smoke without them. Optional browser service remains customer opt-in. |
-| Actual voice with local model | English synthetic voice-to-kitchen and Chromium capture verified. Regional recognition remains experimental. |
-| Offline runtime | ARM64 verified local transcription for three inputs and eSpeak synthesis in three locales with container networking disabled. First build still downloads packages and weights. |
-| Source, dependencies and licensing | Repository contains source and metadata. Public trained artifacts, private audio and generated databases stay outside Git. |
-| ARM64 and AMD64 | Native ARM64 and emulated AMD64 verified. Native x86 and AMD64 regional speech unverified. |
-| Public release | Source remains local. Staff prototype routes are restricted to localhost by the default binding and lack production authentication. |
-
-[Compliance checklist](HACKATHON_COMPLIANCE.md) · [Dependencies](DEPENDENCIES_AND_RISKS.md)
-
-## 11. Physical microphone and listening gates
-
-Run the exact [physical rehearsal sequence](MANUAL_VOICE_TESTING.md) with English, Hindi, Kannada, code-mixed speech and an automatic language switch. It lists localhost URLs, expected quantities, amounts, explicit consent and corresponding kitchen status. Use optional diagnostic export to record text and outcomes.
-
-## 12. Remaining limitations
-
-Default Hindi and Kannada acoustic task completion remains below acceptance. Systematic human accent coverage, physical capture, native listening, restaurant noise and end-of-speech-to-audible latency remain open. A five-clip public Hinglish ASR probe supplies limited human audio evidence. Audio augmentation evidence is limited to a synthetic chatter probe. Short unknown language inputs can require a retry. Mixed orders with unrestricted grammar, multiple simultaneous clarifications, arbitrary customizations and language combinations remain limited. The optional experimental hands-free path lacks verified barge-in. Staff access and session lifecycle are appropriate for a local prototype only. The corpus was smaller than the requested large multilingual coverage goals.
-
-An actual 12-update synthetic LoRA experiment completed. It showed no meaningful task benefit. General Indian speech, larger adaptation, balanced speech and code-mixed training were deferred because usable representative training splits were unavailable without access or further adjudication. The public human Hinglish data was licensed and used for evaluation only. Export and quantization were skipped after the candidate failed the accuracy gate. [Training report](TRAINING_REPORT.md) · [Dataset card](DATASET_CARD.md)
-
-## 13. Launch
+## Launch and rehearse
 
 ```sh
-docker compose up --build
+docker compose up
 ```
 
-Open [customer](http://localhost:3000/), [kitchen](http://localhost:3000/kitchen), [management](http://localhost:3000/admin) or [diagnostics](http://localhost:3000/?table=12&voice-test=1). Keep Automatic selected. Initial build requires internet. The [demo guide](DEMO_GUIDE.md) uses a fresh browser session and leaves existing history intact.
+Open [customer](http://localhost:3000/), [Kitchen](http://localhost:3000/kitchen), [Admin](http://localhost:3000/admin) or [diagnostics](http://localhost:3000/?voice-test=1). The local service was left running on port 3000. Select **Start a fresh demo session** in diagnostics to begin the rehearsal. Use the [physical rehearsal](MANUAL_VOICE_TESTING.md) to verify the actual microphone, transitions, audible locale and kitchen ticket. Use the [three-minute guide](DEMO_GUIDE.md) and the [pitch evidence](PITCH_EVIDENCE.md) after that rehearsal.
 
-## 14. Release assessment
+## Handoff checklist
 
-**CONDITIONAL for an English hackathon demonstration.** The English synthetic audio-to-kitchen path, order safety, browser capture and restart behavior passed. Rehearse the physical microphone and audible response on the device used for the demonstration.
-
-**NOT READY for the full multilingual voice release.** Broad automatic Hindi and Kannada task completion and reliable voice consent remain open. Text and screen recovery are available while those acoustic gaps remain.
+- [x] Inspected the repository, model reports and prior evaluation data. Preserved the starting Git revision and existing database.
+- [x] Verified one keyless Automatic customer interface and the canonical port. Tested English and Hindi ordering, a Kannada total, code-mixed probes, language switches, quantity correction and clarification.
+- [x] Verified English voice review and consent, kitchen delivery and status, SQLite persistence, stale review rejection and idempotency.
+- [x] Ran backend and Chromium regression, frozen audio and text evaluations, voice safety, playback and offline Compose checks. Inspected responsive layouts.
+- [x] Updated setup, demo, rehearsal, pitch and release evidence. Committed locally. The service remains running on localhost.
+- [ ] Verify the physical microphone and audible English, Hindi and Kannada on the recording device. Human pronunciation, native-listener ratings and realistic restaurant noise remain open.
+- [ ] Reach broad multilingual task-completion targets and repeatable Hindi and Kannada spoken final consent.
+- [ ] Verify native x86 and physical mobile/browser combinations.

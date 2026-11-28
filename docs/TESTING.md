@@ -90,3 +90,14 @@ Open [manual microphone evaluation](http://localhost:3000/?table=12&voice-test=1
 ## Current release verification
 
 See the [release report](RELEASE_REPORT.md) for current results and the [manual checklist](MANUAL_VOICE_TESTING.md) for physical hardware checks. Use `--auto` with either voice evaluation script to exercise real automatic routing. The default evaluation mode is forced locale for comparison with historical runs. Use `scripts/release-eval.py --cases scripts/eval/release-final.json --url http://localhost:3012 --output /tmp/dineflow-release.json` for exact cart, locale and clarification assertions.
+
+### Round 2 speech regressions
+
+Run against a disposable Compose project. The switch smoke creates and advances a real order. The safety smoke verifies the persisted order queue across eight probes. Both scripts generate synthetic audio locally on macOS.
+
+```sh
+DINEFLOW_PORT=3012 docker compose -p dineflow-qa up -d --build --wait
+python3 scripts/voice-switch-smoke.py --url http://localhost:3012
+python3 scripts/voice-safety-smoke.py --auto --url http://localhost:3012
+python3 scripts/voice-eval.py --url http://localhost:3012 --auto --split heldout --fixtures /tmp/dineflow-fixtures --output /tmp/dineflow-heldout.json
+```
