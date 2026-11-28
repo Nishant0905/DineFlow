@@ -26,3 +26,16 @@ The demo binds the host port to loopback. Real restaurant use needs staff authen
 | Sarvam Saaras v4 | Hosted keyed API with Hindi and Kannada support, code-mixed and transliterated output modes, and keyterm prompting. Published pay-as-you-go speech pricing was ₹0.49 per minute on the evaluation date. No local runtime was established for this API. It would send audio to the vendor. [API documentation](https://docs.sarvam.ai/api/api-guides-tutorials/speech-to-text/overview) · [Pricing](https://www.sarvam.ai/api-pricing) | Researched only. No vendor calls, credentials or commercial runtime added. |
 
 The staff dashboard remains on host loopback. Production distribution requires authentication, authorization and a data-handling review before exposing any staff endpoints.
+
+## Release dependency versions and cost
+
+| Dependency | Current version or source | Setup, license and cost |
+|---|---|---|
+| API | FastAPI 0.128.0, Uvicorn 0.40.0, Pydantic 2.12.5, HTTPX 0.28.1 | Framework and validation packages from the pinned Python requirements. FastAPI/Pydantic use MIT, Uvicorn/HTTPX use BSD-3-Clause. Keyless API after build. |
+| Persistence | SQLite 3.40.1 in the Python 3.12.12 image | Public-domain SQLite. Disk, backup and host costs apply. |
+| Browser UI | React 19.2.1, React Router 7.18.7, Vite 7.3.8, Tailwind 4.1.17 | MIT packages installed from the npm lockfile at build time. Browser GPU or memory pressure can affect responsiveness. |
+| Audio utilities | Debian Bookworm FFmpeg 5.1.9 and eSpeak NG 1.51 | Compile/runtime licenses follow the packages shipped by Debian, including GPL components. Model-free WAV synthesis works locally. Intelligibility depends on language and playback device. |
+| Regional speech | sherpa-onnx and sherpa-onnx-core 2.0.3 | Optional runtime plus mounted public ONNX weights. Cold loading adds time and retained models use RAM. No per-request service charges. |
+| Training only | PyTorch 2.7.1, Transformers 4.52.4 and PEFT 0.15.2 | Separate host environment, public checkpoint and local computation. No deployment changes. |
+
+[Exact dependency pins](../backend/requirements.txt) · [Frontend package versions](../frontend/package.json) · [Release measurements](PERFORMANCE.md)

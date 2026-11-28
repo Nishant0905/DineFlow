@@ -67,3 +67,7 @@ The default lost one formerly accepted Hindi held-out turn. Whisper produced an 
 Open [manual evaluation](http://localhost:3000/?table=12&voice-test=1), select a language and expected action, then speak via the microphone. Compare transcript, intent, latency and cart. Mark whether the outcome was correct and whether clarification was necessary. Export only the transcript-level log you intend to share. Return to the normal customer URL for the demo. [Testing commands](TESTING.md) · [Demo guide](DEMO_GUIDE.md)
 
 **Submission assessment.** The English workflow is ready for a controlled human rehearsal. Present the optional regional profile as experimental cart assistance and show the confirmation limitation. Keep the app and staff routes on localhost.
+
+## Automatic-language release sprint
+
+The entries above are historical. The current comparison reruns the existing 140 text cases and 60 held-out audio prompts. Automatic mode, code-mixed text and cross-language cart state have separate exact-cart checks. See [runtime automatic ASR results](ASR_BENCHMARK.md) and the [release report](RELEASE_REPORT.md).

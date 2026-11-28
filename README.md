@@ -34,7 +34,7 @@ Printed menus, QR codes and busy dining rooms can make ordering difficult for pe
 
 ## Try the ordering flow
 
-1. Select a language. Tap the mic, speak one request, then tap again to send. Read the transcript and correct it if needed.
+1. Tap the microphone, speak naturally, then tap again to send. Automatic is the default language setting. English, Hindi and Kannada can also be selected in the header. Low-confidence transcripts can be reviewed before sending.
 2. Say “I want something vegetarian under 200 rupees.” Check the menu-grounded results and prices.
 3. Say “Give me two masala dosas and one filter coffee.” The seeded cart comes to ₹290, including tax.
 4. Say “Make one dosa less spicy.” The cart splits the dosa into two preparation lines.
@@ -53,7 +53,7 @@ Staff can manage prices, translations, descriptions and availability from the ma
 
 ## Architecture
 
-React, TypeScript, Vite, Tailwind CSS and Lucide make up the browser UI. FastAPI serves compiled assets and a same-origin API. The browser’s MediaRecorder uploads audio to FastAPI. FFmpeg converts it to 16 kHz mono PCM. A resident CPU-only whisper.cpp process transcribes it. The deterministic conversation fast path and a local similarity model propose actions, and the server validates them against the current menu, cart and session. Replies use the selected language. The browser prefers an installed voice in that language, with eSpeak NG available inside Docker as a local fallback. SQLite persists sessions, carts, orders and status history in a named volume. See [architecture](docs/ARCHITECTURE.md) and [voice engine](docs/VOICE_ENGINE.md).
+React, TypeScript, Vite, Tailwind CSS and Lucide make up the browser UI. FastAPI serves compiled assets and a same-origin API. The browser’s MediaRecorder uploads audio to FastAPI. FFmpeg converts it to 16 kHz mono PCM. A resident CPU-only whisper.cpp process transcribes it. The deterministic conversation fast path and a local similarity model propose actions, and the server validates them against the current menu, cart and session. Replies follow the conversation language, including supported switches in Automatic mode. The browser prefers an installed voice in that language, with eSpeak NG available inside Docker as a local fallback. SQLite persists sessions, carts, orders and status history in a named volume. See [architecture](docs/ARCHITECTURE.md) and [voice engine](docs/VOICE_ENGINE.md).
 
 ## Development and tests
 
@@ -86,7 +86,7 @@ Recognition varies with background noise, speech rate, accents, regional languag
 | Port 3000 is busy | Stop the other process using port 3000, then start DineFlow. |
 | Local speech is unavailable | Check [health](http://localhost:3000/health), [capabilities](http://localhost:3000/api/v1/capabilities) and `docker compose logs dineflow`. |
 | Browser cannot use the mic | Use localhost or HTTPS and check both browser and OS permissions. Localhost refers to the device running the browser. |
-| Speech is slow or unclear | Use shorter clips near the mic, check the selected language, or edit the transcript via Type instead. |
+| Speech is slow or unclear | Use shorter clips near the mic, try a supported-language override for that session, or edit the transcript via Type instead. |
 | Responses are silent | Check mute, allow playback and install the appropriate local device voice. Visible replies work either way. |
 
 ## Roadmap
@@ -111,3 +111,7 @@ For your own microphone evaluation, open [table 12 with diagnostics](http://loca
 [Multilingual evaluation and screenshots](docs/MULTILINGUAL_EVALUATION.md) · [Current verification](docs/TESTING.md)
 
 [Conversational sprint results, benchmarks and manual test guide](docs/CONVERSATIONAL_EVALUATION.md)
+
+## Release evidence
+
+The default decoder attempts automatic recognition in English, Hindi and Kannada. Text ordering and localized replies are available in all three. Regional acoustic recognition is experimental, and the optional IndicConformer decoders require explicit screen or typed consent for the final order. See the [release report](docs/RELEASE_REPORT.md), [language detection](docs/LANGUAGE_DETECTION.md), and [physical microphone rehearsal](docs/MANUAL_VOICE_TESTING.md) for evidence and limitations.

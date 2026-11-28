@@ -1,6 +1,6 @@
 # Verification
 
-Verified on 27 November 2026 on an Apple Silicon Mac with Docker Desktop. Playwright ran Chromium 143. The native Docker service used Linux ARM64, four Whisper threads, FFmpeg 5.1.9 and the default base model. Local tools included Python 3.12.2, Node 20.19.5, npm 11.14.1, Git 2.54.0, Docker 29.9.3 and Compose 5.7.0.
+Historical verification on 27 November 2026 on an Apple Silicon Mac with Docker Desktop. Playwright ran Chromium 143. The native Docker service used Linux ARM64, four Whisper threads, FFmpeg 5.1.9 and the default base model. Local tools included Python 3.12.2, Node 20.19.5, npm 11.14.1, Git 2.54.0, Docker 29.9.3 and Compose 5.7.0.
 
 | Check | Result |
 | --- | --- |
@@ -16,7 +16,7 @@ Verified on 27 November 2026 on an Apple Silicon Mac with Docker Desktop. Playwr
 
 ## Local Whisper by language
 
-The voice smoke script generated each utterance locally with macOS system speech. It uploaded the audio to the real endpoint inside Docker and passed the returned transcript and confidence to the real conversation API. The fixtures are synthetic. They are not an estimate of microphone, conversational or restaurant accuracy.
+The voice smoke script generated each utterance locally with macOS system speech. It uploaded the audio to the real endpoint inside Docker and passed the returned transcript and confidence from that implementation to the real conversation API. The fixtures are synthetic. They are not an estimate of microphone, conversational or restaurant accuracy.
 
 | Locale | Fixture outcomes |
 | --- | --- |
@@ -65,7 +65,7 @@ On other systems, supply an English budget-request PCM WAV fixture to Playwright
 ## Manual hardware verification
 
 1. Use a recent Chrome, Firefox or Safari browser at [table 4](http://localhost:3000/?table=4). Open [Kitchen](http://localhost:3000/kitchen) in another tab. Verify Local speech is ready.
-2. Select English and unmute the assistant. Tap Start speaking, grant OS and browser permission, speak the first prompt from the demo guide, then tap the listening control. Compare the visible transcript to what you said and listen for a response. If no installed voice matches, use the visible reply and record that limitation.
+2. Keep Automatic selected and unmute the assistant. Tap Start speaking, grant OS and browser permission, speak the first prompt from the demo guide, then tap the listening control. Compare the visible transcript to what you said and listen for a response. If no installed voice matches, use the visible reply and record that limitation.
 3. Speak the order, spice change, initial review and final consent. Confirm that the first confirmation request leaves the order pending. After explicit consent, check the table, total and preparation on the new kitchen order.
 4. Move the kitchen order through Accepted, Preparing and Ready. Watch customer tracking update. Repeat the same explicit confirmation and verify there is still one order.
 5. In new sessions, select Hindi and then Kannada. Use the localized README phrases and record which manual commands complete. When the transcript is unclear, repeat it or correct the visible draft. Check cancel, mic permission denial and keyboard-only ordering separately.
@@ -86,3 +86,7 @@ DINEFLOW_BASE_URL=http://localhost:3012 DINEFLOW_TEST_AUDIO=/absolute/path/to/fi
 ```
 
 Open [manual microphone evaluation](http://localhost:3000/?table=12&voice-test=1) to collect fresh human evidence. Choose the expected intent before speaking, verify the cart, then log the attempt. Include at least one add, quantity change, modification, removal and confirmation per locale. Test both a quiet room and moderate background speech. Export only the transcript and context you intend to share. Keep recording permissions and model choice consistent between comparisons.
+
+## Current release verification
+
+See the [release report](RELEASE_REPORT.md) for current results and the [manual checklist](MANUAL_VOICE_TESTING.md) for physical hardware checks. Use `--auto` with either voice evaluation script to exercise real automatic routing. The default evaluation mode is forced locale for comparison with historical runs. Use `scripts/release-eval.py --cases scripts/eval/release-final.json --url http://localhost:3012 --output /tmp/dineflow-release.json` for exact cart, locale and clarification assertions.

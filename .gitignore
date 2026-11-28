@@ -23,3 +23,4 @@ playwright-report/
 
 /training/runs/
 *.safetensors
+*.ckpt

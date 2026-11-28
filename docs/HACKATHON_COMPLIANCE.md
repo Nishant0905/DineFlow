@@ -51,3 +51,7 @@ Status labels describe work in this repository. See [test results](TESTING.md) f
 - Browser capture, hidden diagnostics, pause-based experimental capture, playback interlock and cancellation are covered in the Chromium suite. The stage is role-labelled and reports actual recording and processing state.
 
 [Multilingual evaluation](MULTILINGUAL_EVALUATION.md) · [Verification details](TESTING.md)
+
+## Current release checkpoint
+
+See the [release report](RELEASE_REPORT.md) for the rerun against this sprint. Keyless startup, ARM64 and emulated AMD64 Compose, virtual microphone integration, the English synthetic order and SQLite persistence were verified. The three-language human voice acceptance remains open.

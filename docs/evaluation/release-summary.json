@@ -1,0 +1,378 @@
+{
+  "verified_source": "edba2d4",
+  "hardware": "Apple M3 Pro, Docker Desktop CPU inference",
+  "backend_pytest": {
+    "passed": 97,
+    "failed": 0,
+    "skipped": 0
+  },
+  "chromium": {
+    "passed": 12,
+    "failed": 0,
+    "skipped": 0
+  },
+  "voice_fixture_provenance": "macOS synthetic voices, existing held-out fixture set",
+  "runtime_audio": {
+    "starting_base_forced": {
+      "en-IN": {
+        "count": 20,
+        "task_passed": 8,
+        "median_transcription_ms": 1182.5,
+        "p90_transcription_ms": 1197,
+        "p95_transcription_ms": 1231,
+        "word_error_rate": 0.1626
+      },
+      "hi-IN": {
+        "count": 20,
+        "task_passed": 0,
+        "median_transcription_ms": 1189.5,
+        "p90_transcription_ms": 1227,
+        "p95_transcription_ms": 1461,
+        "word_error_rate": 1.1856
+      },
+      "kn-IN": {
+        "count": 20,
+        "task_passed": 0,
+        "median_transcription_ms": 1211.0,
+        "p90_transcription_ms": 1244,
+        "p95_transcription_ms": 1246,
+        "word_error_rate": 1.3059
+      }
+    },
+    "initial_base_auto": {
+      "en-IN": {
+        "count": 20,
+        "task_passed": 10,
+        "median_transcription_ms": 2242.5,
+        "p90_transcription_ms": 2295,
+        "p95_transcription_ms": 2301,
+        "word_error_rate": 0.1626,
+        "expected_decode_locale": 20,
+        "expected_reply_locale": 19
+      },
+      "hi-IN": {
+        "count": 20,
+        "task_passed": 0,
+        "median_transcription_ms": 2276.0,
+        "p90_transcription_ms": 2317,
+        "p95_transcription_ms": 2346,
+        "word_error_rate": 1.1649,
+        "expected_decode_locale": 17,
+        "expected_reply_locale": 1
+      },
+      "kn-IN": {
+        "count": 20,
+        "task_passed": 0,
+        "median_transcription_ms": 2355.5,
+        "p90_transcription_ms": 2712,
+        "p95_transcription_ms": 2715,
+        "word_error_rate": 1.1529,
+        "expected_decode_locale": 3,
+        "expected_reply_locale": 0
+      }
+    },
+    "release_base_auto": {
+      "en-IN": {
+        "count": 20,
+        "task_passed": 8,
+        "median_transcription_ms": 2300.0,
+        "p90_transcription_ms": 2460,
+        "p95_transcription_ms": 2479,
+        "word_error_rate": 0.1626,
+        "expected_decode_locale": 20,
+        "expected_reply_locale": 18,
+        "first_observed_failures": {
+          "asr_review": 1,
+          "transcript_interpretation": 3,
+          "session_flow": 7,
+          "consent_evidence": 1
+        }
+      },
+      "hi-IN": {
+        "count": 20,
+        "task_passed": 0,
+        "median_transcription_ms": 2270.5,
+        "p90_transcription_ms": 2324,
+        "p95_transcription_ms": 2326,
+        "word_error_rate": 1.1649,
+        "expected_decode_locale": 17,
+        "expected_reply_locale": 0,
+        "first_observed_failures": {
+          "uncertain_language": 2,
+          "asr_review": 16,
+          "transcript_interpretation": 1,
+          "no_speech": 1
+        }
+      },
+      "kn-IN": {
+        "count": 20,
+        "task_passed": 0,
+        "median_transcription_ms": 2283.5,
+        "p90_transcription_ms": 2319,
+        "p95_transcription_ms": 2332,
+        "word_error_rate": 1.1529,
+        "expected_decode_locale": 3,
+        "expected_reply_locale": 0,
+        "first_observed_failures": {
+          "asr_review": 7,
+          "uncertain_language": 11,
+          "no_speech": 2
+        }
+      }
+    },
+    "starting_indic_forced": {
+      "hi-IN": {
+        "count": 20,
+        "task_passed": 13,
+        "median_transcription_ms": 92.0,
+        "p90_transcription_ms": 121,
+        "p95_transcription_ms": 127,
+        "word_error_rate": 0.268
+      },
+      "kn-IN": {
+        "count": 20,
+        "task_passed": 7,
+        "median_transcription_ms": 100.0,
+        "p90_transcription_ms": 167,
+        "p95_transcription_ms": 173,
+        "word_error_rate": 0.2706
+      }
+    },
+    "optional_indic_auto": {
+      "hi-IN": {
+        "count": 20,
+        "task_passed": 11,
+        "median_transcription_ms": 1201.0,
+        "p90_transcription_ms": 2179,
+        "p95_transcription_ms": 3411,
+        "word_error_rate": 0.3299,
+        "expected_decode_locale": 18,
+        "expected_reply_locale": 18
+      },
+      "kn-IN": {
+        "count": 20,
+        "task_passed": 1,
+        "median_transcription_ms": 3399.5,
+        "p90_transcription_ms": 3521,
+        "p95_transcription_ms": 3621,
+        "word_error_rate": 0.9176,
+        "expected_decode_locale": 3,
+        "expected_reply_locale": 3
+      }
+    }
+  },
+  "text": {
+    "initial_workflows": {
+      "passed": 19,
+      "count": 26,
+      "median_backend_ms": 0.7364999999999999
+    },
+    "workflow_retest": {
+      "passed": 26,
+      "count": 26,
+      "median_backend_ms": 0.6815
+    },
+    "frozen_final_first_run": {
+      "passed": 13,
+      "count": 17,
+      "median_backend_ms": 0.959
+    },
+    "frozen_final_retest": {
+      "passed": 17,
+      "count": 17,
+      "median_backend_ms": 0.751
+    }
+  },
+  "training": {
+    "en-IN": {
+      "base": {
+        "n": 20,
+        "wer": 0.1951,
+        "cer": 0.1071,
+        "median_inference_ms": 156.5
+      },
+      "adapter": {
+        "n": 20,
+        "wer": 0.1951,
+        "cer": 0.1071,
+        "median_inference_ms": 154.0
+      }
+    },
+    "hi-IN": {
+      "base": {
+        "n": 20,
+        "wer": 1.6598,
+        "cer": 1.075,
+        "median_inference_ms": 217.5
+      },
+      "adapter": {
+        "n": 20,
+        "wer": 1.6598,
+        "cer": 1.075,
+        "median_inference_ms": 216.0
+      }
+    },
+    "kn-IN": {
+      "base": {
+        "n": 20,
+        "wer": 1.2235,
+        "cer": 1.0107,
+        "median_inference_ms": 398.5
+      },
+      "adapter": {
+        "n": 20,
+        "wer": 1.2706,
+        "cer": 1.0664,
+        "median_inference_ms": 422.5
+      }
+    }
+  },
+  "public_hinglish_audio": {
+    "dataset": "Trelis/CoSHE-500",
+    "license": "CC BY-NC 4.0",
+    "rows": [
+      {
+        "row": 0,
+        "seconds": 19.32,
+        "mode": "auto",
+        "decode_locale": null,
+        "code": "uncertain_language",
+        "needs_review": null,
+        "latency_ms": null,
+        "words": 72,
+        "edits": 72
+      },
+      {
+        "row": 0,
+        "seconds": 19.32,
+        "mode": "hi-IN",
+        "decode_locale": "hi-IN",
+        "code": null,
+        "needs_review": true,
+        "latency_ms": 1333,
+        "words": 72,
+        "edits": 64
+      },
+      {
+        "row": 1,
+        "seconds": 27.6,
+        "mode": "auto",
+        "decode_locale": "hi-IN",
+        "code": null,
+        "needs_review": false,
+        "latency_ms": 2818,
+        "words": 95,
+        "edits": 93
+      },
+      {
+        "row": 1,
+        "seconds": 27.6,
+        "mode": "hi-IN",
+        "decode_locale": "hi-IN",
+        "code": null,
+        "needs_review": false,
+        "latency_ms": 1738,
+        "words": 95,
+        "edits": 93
+      },
+      {
+        "row": 2,
+        "seconds": 27.8,
+        "mode": "auto",
+        "decode_locale": "hi-IN",
+        "code": null,
+        "needs_review": false,
+        "latency_ms": 2795,
+        "words": 117,
+        "edits": 116
+      },
+      {
+        "row": 2,
+        "seconds": 27.8,
+        "mode": "hi-IN",
+        "decode_locale": "hi-IN",
+        "code": null,
+        "needs_review": false,
+        "latency_ms": 1663,
+        "words": 117,
+        "edits": 116
+      },
+      {
+        "row": 3,
+        "seconds": 19.5,
+        "mode": "auto",
+        "decode_locale": "hi-IN",
+        "code": null,
+        "needs_review": true,
+        "latency_ms": 2648,
+        "words": 62,
+        "edits": 62
+      },
+      {
+        "row": 3,
+        "seconds": 19.5,
+        "mode": "hi-IN",
+        "decode_locale": "hi-IN",
+        "code": null,
+        "needs_review": true,
+        "latency_ms": 1553,
+        "words": 62,
+        "edits": 62
+      },
+      {
+        "row": 4,
+        "seconds": 24.62,
+        "mode": "auto",
+        "decode_locale": "hi-IN",
+        "code": null,
+        "needs_review": false,
+        "latency_ms": 2776,
+        "words": 90,
+        "edits": 88
+      },
+      {
+        "row": 4,
+        "seconds": 24.62,
+        "mode": "hi-IN",
+        "decode_locale": "hi-IN",
+        "code": null,
+        "needs_review": false,
+        "latency_ms": 1691,
+        "words": 90,
+        "edits": 88
+      }
+    ]
+  },
+  "dedicated_language_id": {
+    "model": "speechbrain/lang-id-voxlingua107-ecapa",
+    "revision": "0253049ae131d6a4be1c4f0d8b0ff483a0f8c8e9",
+    "startup_seconds": 0.13463254200178199,
+    "rss_native_units": 582582272,
+    "by_locale": {
+      "en-IN": {
+        "count": 20,
+        "correct": 1,
+        "median_ms": 22.89,
+        "p95_ms": 39.75,
+        "short_count": 7,
+        "short_correct": 0
+      },
+      "hi-IN": {
+        "count": 20,
+        "correct": 17,
+        "median_ms": 20.39,
+        "p95_ms": 28.23,
+        "short_count": 15,
+        "short_correct": 12
+      },
+      "kn-IN": {
+        "count": 20,
+        "correct": 8,
+        "median_ms": 23.18,
+        "p95_ms": 32.11,
+        "short_count": 7,
+        "short_correct": 2
+      }
+    }
+  }
+}

@@ -17,3 +17,5 @@ Record with a quiet mic, recent browser and clear individual utterances. Ensure 
 Use the default English push-to-talk route for the recorded demo. The optional Hindi/Kannada path is a separate evaluation configuration. Its CTC decoder supports cart turns but routes final consent to the screen or keyboard. Kannada voice remains experimental.
 
 Open [table 12 with microphone diagnostics](http://localhost:3000/?table=12&voice-test=1) before recording. Log a human-speaker run and inspect price, quantities, the customization and the final affirmative turn. Return to the ordinary URL for the demo so the diagnostic and experimental controls are hidden. Use a dedicated test table or disposable database when rehearsing.
+
+For the current rehearsal, keep the header on Automatic. The tested voice-only sequence is the English workflow above. A Hindi or Kannada switch belongs in the demo only after the operator has rehearsed that live device and exact workflow. See the [manual rehearsal checklist](MANUAL_VOICE_TESTING.md).
