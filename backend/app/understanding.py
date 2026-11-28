@@ -486,10 +486,19 @@ def propose(raw, language, items, in_cart, context, pending, provider=None, *, c
     )
     intent = classify(text, hits, ambiguous, bare, instruction, ceiling, category, provider)
     if pending and not hits and not ambiguous and not has(text, "negated_add"):
-        words = set(text.split()) - {"the", "one", "please", "wala", "वाला"}
+        words = set(text.split()) - {"the", "one", "1", "please", "wala", "वाला"}
         choices = [key for key in pending["ids"] if key in items and words and any(
             words <= set(alias.split()) for alias in normalized_aliases(tuple(items[key]["aliases"]))
         )]
+        if not choices and len(words) == 1:
+            # Accept a homophone only when it singles out a pending choice.
+            word = next(iter(words))
+            if word.isascii() and len(sound := phonetic_key(word, 3)) >= 3:
+                choices = [key for key in pending["ids"] if key in items and any(
+                    sound == phonetic_key(token, 3)
+                    for alias in normalized_aliases(tuple(items[key]["aliases"])) for token in alias.split()
+                    if token.isascii()
+                )]
         if len(choices) == 1 and intent == "UNKNOWN_INTENT":
             hits = [(0, len(text), choices[0])]
             intent = "ADD_ITEM"

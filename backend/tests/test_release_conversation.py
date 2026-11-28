@@ -18,7 +18,8 @@ def turn(client, sid, text, **fields):
     "Add 1 Dosa, 1 Mesandosa, 1 Panitika and 2 Filtrecofis. Actually, make it 3 Filtrecofis.",
     "Add 1 Dosa, 1 Messendoza, 1 Panitikar and 2 Fil Tracoffes. Actually, make it 3 Fil Tracoffes.",
 ])
-def test_original_complex_request_is_staged_and_committed_once(client, sid, transcript):
+@pytest.mark.parametrize("choice", ["The plain one", "The plane 1, please"])
+def test_original_complex_request_is_staged_and_committed_once(client, sid, transcript, choice):
     result = turn(client, sid, transcript,
                   diagnostics=True)
     assert not quantities(result) and result["requires_clarification"]
@@ -26,7 +27,7 @@ def test_original_complex_request_is_staged_and_committed_once(client, sid, tran
     assert "3 × Filter Coffee" in result["assistant_message"]
     assert turn(client, sid, "Place my order")["requires_clarification"]
     assert not client.get("/api/v1/orders").json()
-    result = turn(client, sid, "The plain one")
+    result = turn(client, sid, choice)
     assert quantities(result) == {"plain-dosa": 1, "masala-dosa": 1, "paneer-tikka": 1, "filter-coffee": 3}
     assert not result["requires_clarification"]
 
