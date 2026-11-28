@@ -50,12 +50,16 @@ export function VoiceDiagnostics({
   handsFree,
   toggleHandsFree,
   disabled,
+  freshSession,
+  freshDisabled,
 }: {
   locale: Lang
   attempt: VoiceAttempt | null
   handsFree: boolean
   toggleHandsFree: () => void
   disabled: boolean
+  freshSession: () => void
+  freshDisabled: boolean
 }) {
   const [expected, setExpected] = useState('')
   const [correct, setCorrect] = useState('')
@@ -80,6 +84,9 @@ export function VoiceDiagnostics({
         Use a demo table. The log stays in this tab until you export it and contains transcripts, timing and
         cart outcomes.
       </p>
+      <button type="button" className="secondary" disabled={freshDisabled} onClick={freshSession}>
+        Start a fresh demo session
+      </button>
       <label>
         Expected intent
         <select value={expected} onChange={(event) => setExpected(event.target.value)}>

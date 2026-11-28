@@ -101,11 +101,13 @@ FUZZY_STOP = frozenset({"please", "and", "aur", "और", "ಮತ್ತು", "ma
                           for word in phrase.split())})
 
 
-def phonetic_key(text):
+def phonetic_key(text, minimum_consonants=6):
     key = text.replace(" ", "")
     if key.isascii():
         key = re.sub(r"(.)\1+", r"\1", key)
-        key = re.sub(r"[aeiou]", "", key) if len(re.sub(r"[aeiou]", "", key)) >= 6 else key
+        consonants = re.sub(r"[aeiou]", "", key)
+        if len(consonants) >= minimum_consonants:
+            key = consonants
     else:
         key = key.replace("ड", "द")
     return key
@@ -113,7 +115,8 @@ def phonetic_key(text):
 
 @lru_cache(maxsize=256)
 def fuzzy_keys(aliases):
-    return frozenset(key for alias in normalized_aliases(aliases) if len(key := phonetic_key(alias)) >= 6)
+    return frozenset(key for alias in normalized_aliases(aliases) for minimum in (5, 6)
+                     if len(key := phonetic_key(alias, minimum)) >= 5)
 
 
 def matches(text, items, fuzzy):
@@ -156,15 +159,16 @@ def matches(text, items, fuzzy):
             overlapping = [(left, right) for left, right in ambiguous_hits if b > left and a < right]
             if any(a > left or b < right or (a, b) == (left, right) for left, right in overlapping):
                 continue
-            candidate = phonetic_key(text[a:b])
-            if len(candidate) < 6:
+            candidates = {phonetic_key(text[a:b], minimum) for minimum in (5, 6)}
+            if max(map(len, candidates)) < 5:
                 continue
             ranked = {}
             for item in items.values():
                 quality = max((SequenceMatcher(None, candidate, key, autojunk=False).ratio()
+                               for candidate in candidates
                                for key in fuzzy_keys(tuple(item["aliases"]))
                                if candidate[0] == key[0] and abs(len(candidate) - len(key)) <= 4), default=0)
-                if quality >= .82:
+                if quality >= .82 or (any(len(candidate) == 5 for candidate in candidates) and quality >= .8):
                     ranked[item["id"]] = quality
             if ranked:
                 scores[a, b] = ranked
@@ -377,6 +381,11 @@ def corrected_add(raw, text, language, items, in_cart, context, provider):
     if len(clause_breaks(after)) or any(has(after, word) for word in ("negated_add", "review", "clear")):
         return ActionProposal(intent="ADD_ITEM", language=language), "unknown_item"
     hits, ambiguous = matches(after, items, False)
+    if not hits and not ambiguous:
+        # Recover the name of an existing target when a revision repeats the
+        # same pronunciation. A fuzzy match cannot introduce a replacement dish.
+        prior = {ref.item_id: items[ref.item_id] for ref in base.references}
+        hits, ambiguous = matches(after, prior, True)
     if ambiguous:
         return ActionProposal(intent="ADD_ITEM", language=language), "unknown_item"
     refs = list(base.references)

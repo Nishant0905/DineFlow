@@ -19,6 +19,11 @@ const browser = window as Window & {
 }
 const Recognition = browser.SpeechRecognition ?? browser.webkitSpeechRecognition
 export const browserSpeechAvailable = Boolean(Recognition)
+const preferredVoice: Record<Lang, RegExp> = {
+  'en-IN': /\b(?:Tara|Veena)\b/i,
+  'hi-IN': /\bLekha\b/i,
+  'kn-IN': /\bSoumya\b/i,
+}
 type Phase = 'ready' | 'requesting' | 'listening' | 'processing' | 'responding' | 'error'
 
 function upload(
@@ -205,7 +210,8 @@ export function useVoice(
     const voices = synth?.getVoices().filter((voice) => voice.localService) ?? []
     const target = replyLanguage.toLowerCase()
     const localeOf = (voice: SpeechSynthesisVoice) => voice.lang.toLowerCase().replaceAll('_', '-')
-    const selected = voices.find((voice) => localeOf(voice) === target)
+    const selected = voices.find((voice) => localeOf(voice) === target && preferredVoice[replyLanguage].test(voice.name))
+      ?? voices.find((voice) => localeOf(voice) === target)
       ?? voices.find((voice) => localeOf(voice).split('-')[0] === target.split('-')[0])
     if (!synth || !selected) {
       void playLocal()

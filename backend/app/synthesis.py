@@ -23,7 +23,7 @@ class LocalSynthesis:
         async with self.worker:
             try:
                 process = await asyncio.create_subprocess_exec(
-                    self.binary, "-v", VOICES[language], "--stdin", "--stdout",
+                    self.binary, "-v", f"{VOICES[language]}+f3", "--stdin", "--stdout",
                     stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
                     stderr=asyncio.subprocess.DEVNULL,
                 )

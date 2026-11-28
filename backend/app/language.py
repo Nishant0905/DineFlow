@@ -85,7 +85,7 @@ WORDS = {
     "first": "first|पहला|पहली|pehla|ಮೊದಲ|ಮೊದಲನೆಯದು|modala",
     "second": "second|दूसरा|दूसरी|doosra|ಎರಡನೆಯದು|eradane",
     "third": "third|तीसरा|तीसरी|teesra|ಮೂರನೆಯದು|moorane",
-    "generic_dosa": "dosa|dosas|dose|डोसा|दोसा|ದೋಸೆ|ದೋಸಾ|डोसे|दोसे|ದೋಸೆಯಲ್ಲಿ|ದೋಸೆಗೆ|ದೋಸೆಯ|ದೋಸೆಯನ್ನು",
+    "generic_dosa": "dosa|dosas|dose|डोसा|दोसा|दोस|ಡೋಸೆ|ದೋಸೆ|ದೋಸಾ|डोसे|दोसे|ದೋಸೆಯಲ್ಲಿ|ದೋಸೆಗೆ|ದೋಸೆಯ|ದೋಸೆಯನ್ನು",
     "generic_biryani": "biryani|biriyani|बिरयानी|बिरियानी|ಬಿರಿಯಾನಿ",
     "generic_paneer": "paneer|panir|पनीर|ಪನೀರ್",
     "generic_chicken": "chicken|चिकन|ಚಿಕನ್",
@@ -263,7 +263,7 @@ MESSAGES.update({
 
 WORDS["hold_confirmation"] = "wait|not yet|don t confirm|do not confirm|अभी नहीं|रुको|मत करो|ಇನ್ನೂ ಬೇಡ|ಸ್ವಲ್ಪ ತಾಳಿ"
 
-WORDS["total"] += "|what s the damage|what is the damage"
+WORDS["total"] += "|what s the damage|what is the damage|ಒಟ್ಟು ಎಷ್ಟು ಆಯಿತು|ಒಟ್ಟು ಎಷ್ಟಾಯಿತು"
 
 MESSAGES["staged_cancelled"] = (
     "I dropped the pending request. Your current cart is unchanged.",

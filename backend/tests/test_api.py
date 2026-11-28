@@ -77,7 +77,8 @@ def test_confirmation_concurrency_and_speech_confidence(client, send, sid, monke
     assert client.post("/api/v1/conversations/message", json={**body, "confirmation_confident": True}).status_code == 422
     assert not client.get("/api/v1/orders").json()
 
-    async def recognized_consent(_audio, _language):
+    async def recognized_consent(_audio, _language, *, review_pending):
+        assert review_pending
         return {"transcript": "Yes, confirm", "confirmation_confident": True, "needs_review": False}
 
     monkeypatch.setattr(client.app.state.speech, "transcribe", recognized_consent)
@@ -106,7 +107,7 @@ def test_audio_validation(client):
 
 def test_speech_error_and_missing_binary(settings):
     class FailingWhisper(LocalWhisper):
-        async def transcribe(self, audio, language):
+        async def transcribe(self, audio, language, *, review_pending=False):
             raise SpeechProblem(504, "speech_timeout", "Transcription timed out.")
 
     with TestClient(create_app(settings, FailingWhisper)) as client:

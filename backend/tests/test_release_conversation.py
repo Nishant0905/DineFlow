@@ -96,7 +96,8 @@ def test_quoted_clear_instruction_does_not_delete_cart(client, sid):
 
 
 def test_voice_consent_is_bound_to_review_and_session(client, sid, monkeypatch):
-    async def recognized_consent(_audio, _language):
+    async def recognized_consent(_audio, _language, *, review_pending):
+        assert review_pending
         return {"transcript": "Yes, confirm", "confirmation_confident": True, "needs_review": False}
 
     monkeypatch.setattr(client.app.state.speech, "transcribe", recognized_consent)

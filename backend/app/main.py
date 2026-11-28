@@ -169,7 +169,7 @@ def create_app(settings=None, provider_factory=LocalWhisper, intent_provider=DEF
                 raise SpeechProblem(413, "too_large", "This recording exceeds the upload limit.")
             if not contents:
                 raise SpeechProblem(422, "no_speech", "The recording was empty.")
-            result = await request.app.state.speech.transcribe(contents, language)
+            result = await request.app.state.speech.transcribe(contents, language, review_pending=bool(challenge))
             if not diagnostics and not settings.language_diagnostics:
                 result.pop("diagnostics", None)
             token = issue(consent_secret, str(session_id), challenge, result)

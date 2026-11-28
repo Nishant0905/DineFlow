@@ -48,25 +48,41 @@ const formatError = (error: unknown, lang: Lang) =>
         : t(lang, 'generic')
     : t(lang, 'generic')
 
-type LocaleProps = { lang: Lang; mode: LanguageMode; onResolved: (language: Lang) => void }
+type LocaleProps = {
+  lang: Lang
+  mode: LanguageMode
+  onResolved: (language: Lang) => void
+  onFreshSession: () => void
+}
 
-export default function Customer({ lang, mode, onResolved }: LocaleProps) {
+export default function Customer(props: LocaleProps) {
   const [params] = useSearchParams()
+  const [fresh, setFresh] = useState(0)
   const code = params.get('table') ?? '4'
   const valid = /^(?:[1-9]|1[0-2])$/.test(code)
   return valid ? (
-    <TableOrder key={code} table={Number(code)} lang={lang} mode={mode} onResolved={onResolved} diagnostics={params.get('voice-test') === '1'} />
+    <TableOrder
+      {...props}
+      key={`${code}-${fresh}`}
+      table={Number(code)}
+      diagnostics={params.get('voice-test') === '1'}
+      onFreshSession={() => {
+        sessionStorage.removeItem(`dineflow-table-${code}`)
+        props.onFreshSession()
+        setFresh((value) => value + 1)
+      }}
+    />
   ) : (
     <main className="shell standalone">
-      <p role="alert">{t(lang, 'invalidTable')}</p>
+      <p role="alert">{t(props.lang, 'invalidTable')}</p>
       <Link className="primary" to="/?table=4">
-        {t(lang, 'defaultTable')}
+        {t(props.lang, 'defaultTable')}
       </Link>
     </main>
   )
 }
 
-function TableOrder({ table, lang, mode, onResolved, diagnostics }: LocaleProps & { table: number; diagnostics: boolean }) {
+function TableOrder({ table, lang, mode, onResolved, onFreshSession, diagnostics }: LocaleProps & { table: number; diagnostics: boolean }) {
   const [handsFree, setHandsFree] = useState(false)
   const [attempt, setAttempt] = useState<VoiceAttempt | null>(null)
   const [menu, setMenu] = useState<Menu | null>(null)
@@ -88,8 +104,7 @@ function TableOrder({ table, lang, mode, onResolved, diagnostics }: LocaleProps 
   const key = `dineflow-table-${table}`
   const selectedMode = useRef(mode)
   selectedMode.current = mode
-  const localizedReplies = replies.filter((reply) => reply.language === lang)
-  const latest = localizedReplies.at(-1)
+  const latest = replies.at(-1)
   const words = (key: Parameters<typeof t>[1]) => t(lang, key)
 
   useEffect(() => {
@@ -531,10 +546,10 @@ function TableOrder({ table, lang, mode, onResolved, diagnostics }: LocaleProps 
               </div>
             </div>
           )}
-          {localizedReplies.length > 1 && (
+          {replies.length > 1 && (
             <details className="history">
               <summary>{words('conversation')}</summary>
-              {localizedReplies.slice(0, -1).map((reply, i) => (
+              {replies.slice(0, -1).map((reply, i) => (
                 <div key={i}>
                   <strong>{reply.transcript}</strong>
                   <p lang={reply.language}>{reply.assistant_message}</p>
@@ -752,6 +767,8 @@ function TableOrder({ table, lang, mode, onResolved, diagnostics }: LocaleProps 
           attempt={attempt}
           handsFree={handsFree}
           disabled={working || busy || external || !session || !cap?.speech.available}
+          freshSession={onFreshSession}
+          freshDisabled={working || busy || !session}
           toggleHandsFree={() => {
             if (handsFree) voice.cancel()
             setHandsFree(!handsFree)

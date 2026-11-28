@@ -16,10 +16,12 @@ from typing import Protocol
 import httpx
 
 from .indic import IndicConformer
+from .understanding import VOCABULARY, normalize
 
 log = logging.getLogger("uvicorn.error")
 LANGUAGES = {"en-IN": "en", "hi-IN": "hi", "kn-IN": "kn", "auto": "auto"}
 DECODE_LOCALES = {"english": "en-IN", "hindi": "hi-IN", "kannada": "kn-IN"}
+SOUTHERN_LABELS = {"telugu", "tamil", "malayalam"}
 
 
 class SpeechProblem(Exception):
@@ -32,7 +34,7 @@ class SpeechProvider(Protocol):
     async def start(self): ...
     async def close(self): ...
     def capability(self) -> dict: ...
-    async def transcribe(self, audio: bytes, language: str) -> dict: ...
+    async def transcribe(self, audio: bytes, language: str, *, review_pending: bool = False) -> dict: ...
 
 
 class LocalWhisper:
@@ -54,7 +56,7 @@ class LocalWhisper:
         locales = {
             locale: {"provider": "indic-conformer" if locale in regional else "whisper",
                      "experimental": locale != "en-IN",
-                     "voice_confirmation": locale not in regional}
+                     "voice_confirmation": True}
             for locale in LANGUAGES if available and locale != "auto"
         }
         return {"provider": self.settings.provider, "available": available,
@@ -145,7 +147,7 @@ class LocalWhisper:
             raise SpeechProblem(422, "no_speech", "No clear speech was detected. Please try again.")
         return normalized.read_bytes()
 
-    async def _whisper(self, normalized, language, *, detect_only=False):
+    async def _whisper(self, normalized, language, *, detect_only=False, probabilities=False):
         try:
             response = await self.client.post("/inference", files={
                 "file": ("audio.wav", normalized, "audio/wav"),
@@ -155,7 +157,7 @@ class LocalWhisper:
                 "temperature": (None, "0"),
                 "temperature_inc": (None, "0"),
                 "suppress_non_speech": (None, "true"),
-                "no_language_probabilities": (None, "false" if self.settings.language_diagnostics else "true"),
+                "no_language_probabilities": (None, "false" if probabilities or self.settings.language_diagnostics else "true"),
             })
             response.raise_for_status()
             return response.json()
@@ -178,7 +180,7 @@ class LocalWhisper:
             return "ogg"
         raise SpeechProblem(415, "audio_format", "Use WebM, MP4, Ogg or WAV audio.")
 
-    async def transcribe(self, audio, language):
+    async def transcribe(self, audio, language, *, review_pending=False):
         audio_format = self._format(audio)
         if not self.capability()["available"]:
             raise SpeechProblem(503, "speech_unavailable", self.capability()["message"])
@@ -189,11 +191,21 @@ class LocalWhisper:
             with TemporaryDirectory(prefix="dineflow-audio-") as folder:
                 normalized = await self._convert(audio, folder)
                 converted = monotonic()
-                acoustic = None
-                if language == "auto" and self.indic.capability():
+                acoustic_label = None
+                recovery = False
+                route = language
+                if language == "auto" and (regional := self.indic.capability()):
                     detection = await self._whisper(normalized, "auto", detect_only=True)
-                    acoustic = DECODE_LOCALES.get(detection.get("language"))
-                route = acoustic or language
+                    acoustic_label = detection.get("language")
+                    route = DECODE_LOCALES.get(acoustic_label, "auto")
+                    if acoustic_label and route == "auto":
+                        if "kn-IN" in regional:
+                            if acoustic_label not in SOUTHERN_LABELS and "language_probabilities" not in detection:
+                                detection = await self._whisper(normalized, "auto", detect_only=True, probabilities=True)
+                            if kannada_candidate(detection):
+                                route, recovery = "kn-IN", True
+                        if not recovery:
+                            raise SpeechProblem(422, "uncertain_language", "I couldn't identify a supported language. Please try a longer request.")
                 model = self.indic.model(route)
                 if model:
                     try:
@@ -203,8 +215,22 @@ class LocalWhisper:
                         log.warning("Indic decoding unavailable for %s (%s). Using Whisper.", route, type(exc).__name__)
                     else:
                         result = analyze_indic(text, route, start)
+                        if recovery:
+                            # A different acoustic label can be genuine out-of-scope speech.
+                            # Only explicit, non-mutating queries can bypass transcript review.
+                            normalized_text = normalize(text)
+                            result["needs_review"] |= (
+                                normalized_text not in VOCABULARY["total"]
+                                and normalized_text not in VOCABULARY["status"]
+                            )
+                        elif review_pending and normalize(text) in VOCABULARY["confirm"]:
+                            await self._verify_consent(normalized, route, result)
+                        result["transcription_ms"] = round((monotonic() - start) * 1000)
                         result["diagnostics"] = stage_details(audio_format, normalized, start, converted, route)
+                        result["diagnostics"].update({"acoustic_label": acoustic_label, "recovery": recovery})
                         return result
+                    if recovery:
+                        route = "auto"
                 data = await self._whisper(normalized, route)
                 if language == "auto":
                     language = DECODE_LOCALES.get(data.get("language"))
@@ -219,8 +245,31 @@ class LocalWhisper:
             "decode_language": data.get("language"),
             "detected_language": data.get("detected_language"),
             "detected_language_probability": data.get("detected_language_probability"),
+            "acoustic_label": acoustic_label,
         })
         return result
+
+    async def _verify_consent(self, normalized, locale, result):
+        try:
+            corroboration = analyze_transcript(await self._whisper(normalized, locale), locale)
+        except SpeechProblem:
+            return
+        result["confirmation_confident"] = matching_consent(result, corroboration)
+
+
+def kannada_candidate(detection):
+    if detection.get("language") in SOUTHERN_LABELS:
+        return True
+    scores = detection.get("language_probabilities") or {}
+    kannada = scores.get("kn", 0)
+    return kannada > max(scores.get("hi", 0), scores.get("en", 0))
+
+
+def matching_consent(result, corroboration):
+    return (
+        corroboration["confirmation_confident"]
+        and normalize(corroboration["transcript"]) == normalize(result["transcript"])
+    )
 
 
 def stage_details(audio_format, normalized, start, converted, language):

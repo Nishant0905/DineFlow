@@ -24,7 +24,10 @@ function App() {
     <BrowserRouter>
       <Header lang={lang} mode={mode} changeLanguage={setMode} />
       <Routes>
-        <Route path="/" element={<Customer lang={lang} mode={mode} onResolved={setResolved} />} />
+        <Route path="/" element={<Customer lang={lang} mode={mode} onResolved={setResolved} onFreshSession={() => {
+          setMode('auto')
+          setResolved('en-IN')
+        }} />} />
         <Route path="/order/:orderId" element={<OrderPage lang={lang} />} />
         <Route path="/kitchen" element={<Kitchen />} />
         <Route path="/admin" element={<Admin />} />

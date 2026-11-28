@@ -4,6 +4,7 @@ services:
   dineflow:
     build:
       context: .
+      target: ${DINEFLOW_BUILD_TARGET:-default}
       args:
         WHISPER_MODEL_VARIANT: ${WHISPER_MODEL_VARIANT:-base}
     init: true
