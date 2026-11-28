@@ -4,6 +4,7 @@ from uuid import UUID
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 Language = Literal["en-IN", "hi-IN", "kn-IN"]
+LanguageMode = Language | Literal["auto"]
 Instruction = Literal["", "mild", "extra_spicy", "no_onion", "no_sugar"]
 Status = Literal["NEW", "ACCEPTED", "PREPARING", "READY", "COMPLETED", "CANCELLED"]
 ShortText = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)]
@@ -18,16 +19,20 @@ class Payload(BaseModel):
 class SessionIn(Payload):
     restaurant_id: int = Field(default=1, strict=True, ge=1)
     table_number: int = Field(default=4, strict=True, ge=1, le=999)
-    language: Language = "en-IN"
+    language: LanguageMode = "auto"
 
 
 class ConversationIn(Payload):
     session_id: UUID
     text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
-    language: Language | None = None
+    language: LanguageMode | None = None
+    spoken_language: Language | None = None
+    diagnostics: bool = False
     source: Literal["text", "local", "browser"] = "text"
-    # Confidence is returned by local transcription to let the browser display an editable draft.
+    # Legacy hint is accepted for compatibility. Voice consent requires a server receipt.
     confirmation_confident: bool = False
+    confirmation_receipt: str | None = Field(default=None, max_length=100)
+    request_id: UUID | None = None
 
 
 class CartAdd(Payload):
@@ -52,7 +57,7 @@ class MenuChange(Payload):
 
 
 class SessionLanguage(Payload):
-    language: Language
+    language: LanguageMode
 
 
 Intent = Literal[
@@ -81,6 +86,12 @@ class DishReference(ProposalFields):
     quantity: Quantity | None = None
 
 
+class MutationStep(ProposalFields):
+    operation: Literal["ADD_ITEM", "REMOVE_ITEM", "CHANGE_QUANTITY", "MODIFY_ITEM"]
+    references: tuple[DishReference, ...] = Field(min_length=1, max_length=12)
+    instruction: Instruction = ""
+
+
 class ActionProposal(ProposalFields):
     intent: Intent
     language: Language
@@ -92,6 +103,7 @@ class ActionProposal(ProposalFields):
     unresolved_quantity: Quantity | None = None
     needs_quantity: bool = False
     cheaper: bool = False
+    steps: tuple[MutationStep, ...] = Field(default=(), max_length=8)
 
 
 class SynthesisIn(Payload):

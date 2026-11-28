@@ -3,26 +3,28 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
 import Customer from './Customer'
 import { Header } from './components'
-import type { Lang } from './data'
+import type { Lang, LanguageMode } from './data'
 import { languages, t } from './i18n'
 import OrderPage from './OrderPage'
 import { About, Admin, Kitchen } from './Staff'
 import './styles.css'
 
 function App() {
-  const [lang, setLang] = useState<Lang>(() => {
+  const [mode, setMode] = useState<LanguageMode>(() => {
     const saved = localStorage.getItem('dineflow-lang')
-    return saved && Object.hasOwn(languages, saved) ? (saved as Lang) : 'en-IN'
+    return saved && Object.hasOwn(languages, saved) ? (saved as Lang) : 'auto'
   })
+  const [resolved, setResolved] = useState<Lang>('en-IN')
+  const lang = mode === 'auto' ? resolved : mode
   useEffect(() => {
     document.documentElement.lang = lang
-    localStorage.setItem('dineflow-lang', lang)
-  }, [lang])
+    localStorage.setItem('dineflow-lang', mode)
+  }, [lang, mode])
   return (
     <BrowserRouter>
-      <Header lang={lang} changeLanguage={setLang} />
+      <Header lang={lang} mode={mode} changeLanguage={setMode} />
       <Routes>
-        <Route path="/" element={<Customer lang={lang} />} />
+        <Route path="/" element={<Customer lang={lang} mode={mode} onResolved={setResolved} />} />
         <Route path="/order/:orderId" element={<OrderPage lang={lang} />} />
         <Route path="/kitchen" element={<Kitchen />} />
         <Route path="/admin" element={<Admin />} />

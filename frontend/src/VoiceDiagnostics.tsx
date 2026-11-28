@@ -9,6 +9,13 @@ export type VoiceAttempt = {
   clarification: boolean
   reviewRequired: boolean
   error?: string
+  provider?: string
+  decodedLanguage?: Lang
+  replyLanguage?: Lang
+  speech?: unknown
+  interpretation?: unknown
+  confirmation?: boolean
+  cartBefore?: VoiceAttempt['cart']
 }
 
 const intents = [
@@ -119,6 +126,10 @@ export function VoiceDiagnostics({
               </div>
             )}
           </dl>
+          <details>
+            <summary>Processing details</summary>
+            <pre className="diagnostic-data">{JSON.stringify(attempt, null, 2)}</pre>
+          </details>
           <label>
             Cart change correct?
             <select value={correct} onChange={(event) => setCorrect(event.target.value)}>

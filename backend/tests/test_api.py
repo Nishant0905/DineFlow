@@ -67,16 +67,25 @@ def test_cancelled_excluded_and_availability_revalidated(client, send):
     assert summary["status_counts"] == {"CANCELLED": 1}
 
 
-def test_confirmation_concurrency_and_speech_confidence(client, send, sid):
+def test_confirmation_concurrency_and_speech_confidence(client, send, sid, monkeypatch):
     send("Add idli")
     send("Confirm my order")
     body = {"session_id": sid, "text": "Yes, confirm", "source": "local"}
     assert client.post("/api/v1/conversations/message", json=body).status_code == 422
     assert not client.get("/api/v1/orders").json()
 
+    assert client.post("/api/v1/conversations/message", json={**body, "confirmation_confident": True}).status_code == 422
+    assert not client.get("/api/v1/orders").json()
+
+    async def recognized_consent(_audio, _language):
+        return {"transcript": "Yes, confirm", "confirmation_confident": True, "needs_review": False}
+
+    monkeypatch.setattr(client.app.state.speech, "transcribe", recognized_consent)
+    token = client.post("/api/v1/speech/transcribe", data={"session_id": sid},
+                        files={"audio": ("fixture.wav", b"fixture")}).json()["confirmation_receipt"]
     with concurrent.futures.ThreadPoolExecutor(2) as pool:
         responses = list(pool.map(lambda _: client.post("/api/v1/conversations/message",
-                                  json={**body, "confirmation_confident": True}), range(2)))
+                                  json={**body, "confirmation_receipt": token}), range(2)))
     assert all(response.status_code == 200 for response in responses)
     assert len({response.json()["order"]["id"] for response in responses}) == 1
     assert len(client.get("/api/v1/orders").json()) == 1

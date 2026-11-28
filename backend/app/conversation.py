@@ -1,10 +1,12 @@
 import json
+from time import perf_counter
+from uuid import uuid4
 
 from .database import menu, popular_items
 from .language import detail_terms, message, speech_text
 from .ordering import OrderProblem, add, cart, finalize, invalidate, order_view, review_cart, set_line
 from .seed import SPECIALTIES
-from .understanding import MUTATIONS, RECOMMENDATIONS, VOCABULARY, normalize, propose, qty
+from .understanding import MUTATIONS, RECOMMENDATIONS, has, normalize, propose, qty
 
 def summary(lines, language):
     return ", ".join(
@@ -106,12 +108,14 @@ def recommendations(db, restaurant, intent, proposal, items, context):
         return sorted(candidates, key=lambda item: item["price_paise"])[:3], "recommend"
     specialties = [i for key in SPECIALTIES for i in candidates if i["id"] == key]
     if specialties:
-        return specialties[:3], "specialties"
+        return specialties[:3], "no_sales" if intent == "ASK_POPULAR" else "specialties"
     return sorted(candidates, key=lambda item: item["price_paise"])[:3], "recommend"
 
-def converse(db, session, raw, language, provider=None):
+def converse(db, session, raw, language, provider=None, *, context=None, locale_reason=None, diagnostics=False):
+    started = perf_counter()
     sid = session["id"]
-    context = json.loads(session["context"])
+    if context is None:
+        context = json.loads(session["context"])
     pending = context.pop("clarify", None)
     state = session["state"]
     current = cart(db, sid)
@@ -123,7 +127,10 @@ def converse(db, session, raw, language, provider=None):
     recommended = []
     order = None
     proposal, problem = propose(raw, language, items, in_cart, context, pending, provider)
+    understood = perf_counter()
     intent, instruction = proposal.intent, proposal.instruction
+    if current["requires_confirmation"] and intent != "CONFIRM_ORDER" and has(normalize(raw), "hold_confirmation"):
+        intent, problem = "CANCEL_CONFIRMATION", None
     actions = [(ref.item_id, ref.quantity) for ref in proposal.references]
 
     if state == "CLARIFICATION_REQUIRED":
@@ -138,7 +145,12 @@ def converse(db, session, raw, language, provider=None):
         if current["requires_confirmation"]:
             db.execute("UPDATE carts SET pending_version=NULL WHERE session_id=?", (sid,))
 
-    if problem:
+    if locale_reason == "explicit_request":
+        reply = label("language_switched")
+        if pending:
+            context["clarify"] = pending
+            state = "CLARIFICATION_REQUIRED"
+    elif problem:
         reply = label(problem)
         if intent in MUTATIONS:
             cancel_stale_review()
@@ -154,7 +166,28 @@ def converse(db, session, raw, language, provider=None):
         if intent in MUTATIONS:
             cancel_stale_review()
         state = "CLARIFICATION_REQUIRED"
-        reply = label("clarify", items=item_list(ids)) if ids else label("unknown_item")
+        reply = clarification(ids, proposal.needs_quantity)
+        if actions and intent == "ADD_ITEM":
+            staged = ", ".join(f"{count or 1} × {items[key]['names'][language]}" for key, count in actions)
+            reply = label("staged", items=staged, question=reply)
+    elif proposal.steps and intent in MUTATIONS:
+        db.execute("SAVEPOINT compound_mutation")
+        try:
+            for step in proposal.steps:
+                apply_mutation(db, sid, step.operation, [(ref.item_id, ref.quantity) for ref in step.references],
+                               items, step.instruction)
+        except OrderProblem as exc:
+            db.execute("ROLLBACK TO compound_mutation")
+            cancel_stale_review()
+            state, reply = ("CART_ACTIVE" if in_cart else "BROWSING"), label(str(exc))
+        else:
+            invalidate(db, sid)
+            current = cart(db, sid)
+            state = "CART_ACTIVE" if current["items"] else "BROWSING"
+            reply = label("cart", items=summary(current["items"], language), total=money(current["total_paise"])) if current["items"] else label("empty")
+            context["last_item"] = proposal.steps[-1].references[-1].item_id
+        finally:
+            db.execute("RELEASE compound_mutation")
     elif intent in MUTATIONS or intent in {"ASK_PRICE", "ASK_AVAILABILITY", "ASK_INGREDIENTS", "COMPARE_DISHES"}:
         if not actions:
             reply = label("unknown_item")
@@ -177,6 +210,10 @@ def converse(db, session, raw, language, provider=None):
                 current = cart(db, sid)
                 state = "CART_ACTIVE" if current["items"] else "BROWSING"
                 reply = label("updated", total=money(current["total_paise"]))
+                if intent == "ADD_ITEM":
+                    added = ", ".join(f"{count or 1} × {items[key]['names'][language]}"
+                                      for key, count in consolidated.items())
+                    reply = label("items_added", items=added, total=money(current["total_paise"]))
                 context["last_item"] = actions[-1][0]
             finally:
                 db.execute("RELEASE mutation")
@@ -227,6 +264,7 @@ def converse(db, session, raw, language, provider=None):
                 state = "CART_ACTIVE"
         else:
             db.execute("UPDATE carts SET pending_version=version WHERE session_id=?", (sid,))
+            context["review_challenge"] = uuid4().hex
             state = "AWAITING_CONFIRMATION"
             reply = label("review", items=summary(current["items"], language), total=money(current["total_paise"]))
     elif intent == "CONFIRM_ORDER":
@@ -258,12 +296,21 @@ def converse(db, session, raw, language, provider=None):
                                                   "ASK_PRICE", "ASK_INGREDIENTS", "ASK_AVAILABILITY", "COMPARE_DISHES"}):
         context["clarify"] = pending
         state = "CLARIFICATION_REQUIRED"
+    if not cart(db, sid)["requires_confirmation"] and state != "ORDER_CONFIRMED":
+        context.pop("review_challenge", None)
     db.execute("UPDATE customer_sessions SET context=?, state=?, language=? WHERE id=?",
                (json.dumps(context), state, language, sid))
     current = cart(db, sid)
-    return {"session_id": sid, "intent": intent, "transcript": raw, "assistant_message": reply,
+    result = {"session_id": sid, "intent": intent, "transcript": raw, "assistant_message": reply,
             "speech_text": speech_text(reply, language),
             "language": language, "cart": current, "conversation_state": state, "recommended_items": recommended,
             "requires_clarification": state == "CLARIFICATION_REQUIRED",
             "requires_confirmation": current["requires_confirmation"] and state == "AWAITING_CONFIRMATION",
             "order": order}
+    if diagnostics:
+        result["diagnostics"] = {
+            "normalized_transcript": normalize(raw), "plan": proposal.model_dump(), "problem": problem,
+            "timing_ms": {"through_interpretation": round((understood - started) * 1000, 3),
+                          "through_response": round((perf_counter() - started) * 1000, 3)},
+        }
+    return result

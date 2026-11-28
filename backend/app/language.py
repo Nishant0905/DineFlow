@@ -247,3 +247,18 @@ def speech_text(text, language):
         return f"{whole} {single if whole == 1 else plural}" + (f" {int(part)} {paise}" if part else "")
 
     return re.sub(r"₹([0-9](?:[0-9,]*[0-9])?)(?:\.([0-9]{2}))?", amount, text)
+
+
+WORDS["add"] += "|ऐड करो|एड करो|जोड़ दो|जोड दो|add karo|add maadi|ಆಡ್ ಮಾಡಿ|ले आओ"
+WORDS["confirm"] += "|yes go ahead|yes confirm it|हाँ पक्का कर दो|हाँ ऑर्डर कर दो|ಹೌದು ಆರ್ಡರ್ ಮಾಡಿ"
+WORDS["review"] += "|review my order|ऑर्डर कर दो"
+WORDS["correction"] = "actually|so actually|no sorry|sorry|wait|i mean|on second thought|नहीं|अच्छा|बल्कि|उसकी जगह|ನಿಜವಾಗಿ|ಬದಲಿಗೆ|ಇಲ್ಲ"
+MESSAGES.update({
+    "language_switched": ("Of course. What would you like?", "ज़रूर। आप क्या लेना चाहेंगे?", "ಖಂಡಿತ. ನಿಮಗೆ ಏನು ಬೇಕು?"),
+    "uncertain_language": ("Please try a longer request in English, Hindi or Kannada.", "कृपया हिंदी, अंग्रेज़ी या कन्नड़ में थोड़ा विस्तार से बोलें।", "ದಯವಿಟ್ಟು ಕನ್ನಡ, ಹಿಂದಿ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಸ್ವಲ್ಪ ವಿವರವಾಗಿ ಹೇಳಿ."),
+    "staged": ("I have {items} ready to add. {question}", "{items} जोड़ने के लिए तैयार हैं। {question}", "{items} ಸೇರಿಸಲು ಸಿದ್ಧವಾಗಿವೆ. {question}"),
+    "items_added": ("Added {items}. Your total is {total}.", "{items} जोड़ दिए। कुल {total} है।", "{items} ಸೇರಿಸಿದೆ. ಒಟ್ಟು {total}."),
+    "no_sales": ("I don’t have enough order history to name a bestseller. Try these house specialties. {items}.", "सबसे ज़्यादा बिकने वाला व्यंजन बताने के लिए पर्याप्त ऑर्डर नहीं हैं। आप {items} आज़मा सकते हैं।", "ಹೆಚ್ಚು ಮಾರಾಟವಾದ ತಿನಿಸನ್ನು ಹೇಳಲು ಸಾಕಷ್ಟು ಆರ್ಡರ್‌ಗಳಿಲ್ಲ. {items} ಪ್ರಯತ್ನಿಸಿ."),
+})
+
+WORDS["hold_confirmation"] = "wait|not yet|don t confirm|do not confirm|अभी नहीं|रुको|मत करो|ಇನ್ನೂ ಬೇಡ|ಸ್ವಲ್ಪ ತಾಳಿ"

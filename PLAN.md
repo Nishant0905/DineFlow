@@ -1,17 +1,14 @@
-# DineFlow implementation plan
+# DineFlow release sprint
 
-1. Initialize the repository, schema and idempotent demo seed.
-2. Build and test deterministic multilingual ordering, cart versions and transactional confirmation.
-3. Connect the customer interface and implement local audio capture, conversion, transcription and speech playback.
-4. Add kitchen polling, order tracking and menu management.
-5. Build and run Compose, verify actual audio and browser flows, and document observed results.
-6. Prepare public README, demo guide, compliance checklist and submission verifier.
+Starting point: clean main at f5d0539. Use disposable containers and databases for evaluation. Preserve the running owner's instance and local model assets.
 
-## Multilingual reliability sprint
+| Priority | Issue and hypothesis | Work and acceptance | Status |
+|---|---|---|---|
+| P0 | Language is selected in the browser and passed to forced ASR. Missing metadata means stored locale. | Introduce automatic mode, native-script and lexical evidence, session hysteresis, and real acoustic routing. Test live switches and short turns with a stable cart. | Baseline inspected |
+| P0 | Confirmation is a separate state transition with a cart snapshot. | Preserve exact affirmative gating, stale-cart checks and idempotency. Verify cancelled and negated consent against database state. | Existing controls identified |
+| P1 | Clause-wide intent sees a correction as a cart operation. Exact matches suppress fuzzy recovery elsewhere. | Resolve non-overlapping entity spans, stage uncertain items, apply corrections to the pending request and read back explicit changes. Verify both reported incidents and adjacent cases. | Both incidents reproduced |
+| P1 | Regional speech is weak and latency matters. | Compare forced and automatic Base and available regional models on unchanged synthetic fixtures. Keep ARM64 and AMD64 builds bounded. | Baseline audio run started |
+| P1 | Voice and kitchen need executable release evidence. | Run backend, build, Chromium, Compose restart smoke and network-isolated inference. Keep synthetic, physical microphone and human listening evidence separate. | Pending |
+| P2 | Larger models and training have resource and licensing risk. | Check primary sources and existing checkpoints. Keep unverified derivatives out of the default image. Capture data and model decisions and human rehearsal gates. | Pending |
 
-1. Reproduce the original fixtures and isolate recognition, confidence gating and deterministic interpretation.
-2. Compare pinned multilingual models on the same audio. Keep development and frozen evaluation prompts separate.
-3. Improve grounded Hindi, Kannada and code-mixed parsing. Preserve exact final consent and keyless startup.
-4. Examine menu hints and local Indic alternatives before choosing any integration.
-5. Audit customer, kitchen and tracking layouts in Chromium. Add a hidden microphone evaluation workflow.
-6. Run regressions, verify both image architectures where possible, and commit observed evidence locally.
+Dependencies include Docker Desktop, installed Chromium, macOS synthetic voices, cached public speech weights and upstream documentation. Release risks include short-utterance language ambiguity, regional acoustic errors, unverified human intelligibility and the unauthenticated localhost staff interface.

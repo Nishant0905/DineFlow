@@ -17,7 +17,8 @@ import httpx
 from .indic import IndicConformer
 
 log = logging.getLogger("uvicorn.error")
-LANGUAGES = {"en-IN": "en", "hi-IN": "hi", "kn-IN": "kn"}
+LANGUAGES = {"en-IN": "en", "hi-IN": "hi", "kn-IN": "kn", "auto": "auto"}
+DECODE_LOCALES = {"english": "en-IN", "hindi": "hi-IN", "kannada": "kn-IN"}
 
 
 class SpeechProblem(Exception):
@@ -53,10 +54,10 @@ class LocalWhisper:
             locale: {"provider": "indic-conformer" if locale in regional else "whisper",
                      "experimental": locale != "en-IN",
                      "voice_confirmation": locale not in regional}
-            for locale in LANGUAGES if available
+            for locale in LANGUAGES if available and locale != "auto"
         }
         return {"provider": self.settings.provider, "available": available,
-                "model": self.settings.model.stem, "indic_locales": regional, "locales": locales,
+                "model": self.settings.model.stem, "automatic_detection": available, "indic_locales": regional, "locales": locales,
                 "message": self.detail if running or not self.ready else "Local speech stopped."}
 
     async def start(self):
@@ -143,6 +144,27 @@ class LocalWhisper:
             raise SpeechProblem(422, "no_speech", "No clear speech was detected. Please try again.")
         return normalized.read_bytes()
 
+    async def _whisper(self, normalized, language, *, detect_only=False):
+        try:
+            response = await self.client.post("/inference", files={
+                "file": ("audio.wav", normalized, "audio/wav"),
+                "language": (None, LANGUAGES[language]),
+                "detect_language": (None, str(detect_only).lower()),
+                "response_format": (None, "verbose_json"),
+                "temperature": (None, "0"),
+                "temperature_inc": (None, "0"),
+                "suppress_non_speech": (None, "true"),
+                "no_language_probabilities": (None, "false" if self.settings.language_diagnostics else "true"),
+            })
+            response.raise_for_status()
+            return response.json()
+        except httpx.TimeoutException as exc:
+            await self._stop_process()
+            await self.start()
+            raise SpeechProblem(504, "speech_timeout", "Transcription timed out. Try a shorter recording.") from exc
+        except (httpx.HTTPError, ValueError) as exc:
+            raise SpeechProblem(503, "speech_failed", "Local transcription failed. Please try again.") from exc
+
     @staticmethod
     def _format(audio):
         if audio.startswith(b"\x1a\x45\xdf\xa3"):
@@ -166,35 +188,26 @@ class LocalWhisper:
             with TemporaryDirectory(prefix="dineflow-audio-") as folder:
                 normalized = await self._convert(audio, folder)
                 converted = monotonic()
-                model = self.indic.model(language)
+                acoustic = None
+                if language == "auto" and self.indic.capability():
+                    detection = await self._whisper(normalized, "auto", detect_only=True)
+                    acoustic = DECODE_LOCALES.get(detection.get("language"))
+                route = acoustic or language
+                model = self.indic.model(route)
                 if model:
                     try:
-                        text = await asyncio.to_thread(self.indic.recognize, normalized, language, model)
+                        text = await asyncio.to_thread(self.indic.recognize, normalized, route, model)
                     except Exception as exc:
-                        self.indic.disabled.add(language)
-                        log.warning("Indic decoding unavailable for %s (%s). Using Whisper.", language, type(exc).__name__)
+                        self.indic.disabled.add(route)
+                        log.warning("Indic decoding unavailable for %s (%s). Using Whisper.", route, type(exc).__name__)
                     else:
-                        return analyze_indic(text, language, start)
-                try:
-                    result = await self.client.post("/inference", files={
-                        "file": ("audio.wav", normalized, "audio/wav"),
-                        "language": (None, LANGUAGES[language]),
-                        "response_format": (None, "verbose_json"),
-                        "temperature": (None, "0"),
-                        "temperature_inc": (None, "0"),
-                        "suppress_non_speech": (None, "true"),
-                        # The selected language stays fixed. A separate encoder pass for
-                        # language probabilities is useful only during diagnostics.
-                        "no_language_probabilities": (None, "false" if self.settings.language_diagnostics else "true"),
-                    })
-                    result.raise_for_status()
-                    data = result.json()
-                except httpx.TimeoutException as exc:
-                    await self._stop_process()
-                    await self.start()
-                    raise SpeechProblem(504, "speech_timeout", "Transcription timed out. Try a shorter recording.") from exc
-                except (httpx.HTTPError, ValueError) as exc:
-                    raise SpeechProblem(503, "speech_failed", "Local transcription failed. Please try again.") from exc
+                        return analyze_indic(text, route, start)
+                data = await self._whisper(normalized, route)
+                if language == "auto":
+                    language = DECODE_LOCALES.get(data.get("language"))
+                    if language is None:
+                        raise SpeechProblem(422, "uncertain_language", "I couldn't identify a supported language. Please try a longer request.")
+
         result = analyze_transcript(data, language)
         result["transcription_ms"] = round((monotonic() - start) * 1000)
         if self.settings.language_diagnostics:

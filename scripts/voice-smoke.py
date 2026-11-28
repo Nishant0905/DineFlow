@@ -39,9 +39,12 @@ UTTERANCES = {
 def request(base, path, data, multipart=False):
     headers = {"Content-Type": "application/json"}
     if multipart:
-        language, audio = data
+        language, audio, *session = data
         boundary = uuid4().hex
+        session_field = (f'--{boundary}\r\nContent-Disposition: form-data; name="session_id"\r\n\r\n{session[0]}\r\n'
+                         if session else "")
         data = (
+            session_field +
             f'--{boundary}\r\nContent-Disposition: form-data; name="language"\r\n\r\n{language}\r\n'
             f'--{boundary}\r\nContent-Disposition: form-data; name="audio"; filename="speech.wav"\r\n'
             'Content-Type: audio/wav\r\n\r\n'
@@ -80,12 +83,12 @@ def main():
                     subprocess.run(["say", "-v", voice, "-o", str(aiff), prompt], check=True)
                     subprocess.run(["afconvert", "-f", "WAVE", "-d", "LEI16", str(aiff), str(wav)], check=True)
                 start = time.monotonic()
-                result = request(args.url, "/speech/transcribe", (language, wav.read_bytes()), multipart=True)
+                result = request(args.url, "/speech/transcribe", (language, wav.read_bytes(), session), multipart=True)
                 seconds = time.monotonic() - start
                 transcript = result.get("transcript")
                 reply = request(args.url, "/conversations/message", {
                     "session_id": session, "text": transcript, "language": language, "source": "local",
-                    "confirmation_confident": result.get("confirmation_confident", False),
+                    "confirmation_receipt": result.get("confirmation_receipt"),
                 }) if transcript and not result.get("needs_review") else {}
                 print(f"{language} {seconds:.2f}s | {prompt} → {result} → {reply.get('intent', reply.get('code', 'review'))}", flush=True)
                 cart = reply.get("cart", {})

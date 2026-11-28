@@ -1,3 +1,4 @@
+export type LanguageMode = Lang | 'auto'
 export type Lang = 'en-IN' | 'hi-IN' | 'kn-IN'
 export type Localized = Record<Lang, string>
 export type Instruction = '' | 'mild' | 'extra_spicy' | 'no_onion' | 'no_sugar'
@@ -42,6 +43,7 @@ export type Order = {
   items: Line[]
 }
 export type Reply = {
+  diagnostics?: unknown
   intent: string
   language: Lang
   transcript: string
@@ -61,8 +63,12 @@ export type Capability = {
 }
 export type Transcript = {
   transcript: string
+  language?: Lang
+  provider?: string
+  diagnostics?: unknown
   needs_review: boolean
   confirmation_confident: boolean
+  confirmation_receipt?: string
   transcription_ms?: number
 }
 export const statuses: Status[] = ['NEW', 'ACCEPTED', 'PREPARING', 'READY', 'COMPLETED', 'CANCELLED']

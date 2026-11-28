@@ -7,7 +7,7 @@ from functools import lru_cache
 from pydantic import ValidationError
 
 from .language import BUDGETS, NUMBERS, WORDS
-from .schemas import ActionProposal, DishReference, RecommendationFilters
+from .schemas import ActionProposal, DishReference, MutationStep, RecommendationFilters
 from .seed import CATEGORIES
 from .semantic import SparseIntentModel
 
@@ -59,6 +59,9 @@ def qty(text):
     tokens = text.split()
     if "negative" in tokens or "minus" in tokens:
         return -1
+    for phrase, count in (("half a dozen", 6), ("a couple", 2), ("a pair", 2)):
+        if f" {phrase} " in f" {text} ":
+            return count
     for token in reversed(tokens):
         if token.isdecimal():
             return min(int(token), 1000)
@@ -91,6 +94,26 @@ def normalized_aliases(aliases):
     return frozenset(filter(None, map(normalize, aliases)))
 
 
+FUZZY_STOP = frozenset({"please", "and", "aur", "और", "ಮತ್ತು", "mattu", "so", "actually",
+                        *(word for key in ("add", "remove", "quantity", "correction") for phrase in VOCABULARY[key]
+                          for word in phrase.split())})
+
+
+def phonetic_key(text):
+    key = text.replace(" ", "")
+    if key.isascii():
+        key = re.sub(r"(.)\1+", r"\1", key)
+        key = re.sub(r"[aeiou]", "", key) if len(re.sub(r"[aeiou]", "", key)) >= 6 else key
+    else:
+        key = key.replace("ड", "द")
+    return key
+
+
+@lru_cache(maxsize=256)
+def fuzzy_keys(aliases):
+    return frozenset(key for alias in normalized_aliases(aliases) if len(key := phonetic_key(alias)) >= 6)
+
+
 def matches(text, items, fuzzy):
     hits = {}
     for item in items.values():
@@ -114,30 +137,49 @@ def matches(text, items, fuzzy):
                     options = {key for key in ids if key in items}
                     if options:
                         ambiguous_hits.setdefault((left, right), set()).update(options)
-    if selected or ambiguous_hits or not fuzzy:
+    if not fuzzy:
         return sorted(selected), ambiguous_hits
-    # Match only a near-exact multi-word dish or a long single-word alias.
     tokens = list(re.finditer(r"\S+", text))
     scores = {}
-    for item in items.values():
-        for alias in normalized_aliases(tuple(item["aliases"])):
-            words = len(alias.split())
-            if len(alias) < 6:
+    for start, token in enumerate(tokens):
+        for end in range(start, min(start + 3, len(tokens))):
+            a, b = token.start(), tokens[end].end()
+            words = text[a:b].split()
+            if any(word in QUANTITIES or word.isdecimal() or word in FUZZY_STOP for word in words):
+                break
+            if any(b > left and a < right for left, right in claimed):
+                break
+            overlapping = [(left, right) for left, right in ambiguous_hits if b > left and a < right]
+            if any(a > left or b < right or (a, b) == (left, right) for left, right in overlapping):
                 continue
-            for i in range(len(tokens) - words + 1):
-                a, b = tokens[i].start(), tokens[i + words - 1].end()
-                if text[a] != alias[0] or abs((b - a) - len(alias)) > 2:
-                    continue
-                score = SequenceMatcher(None, text[a:b], alias).ratio()
-                previous = scores.get(item["id"], (0, 0, 0))
-                if score >= .86 and score > previous[0]:
-                    scores[item["id"]] = (score, a, b)
-    if not scores:
-        return [], {}
-    key = max(scores, key=lambda k: scores[k][0])
-    score, a, b = scores[key]
-    close = {k for k, (value, _, _) in scores.items() if score - value < .07}
-    return ([(a, b, key)], {}) if len(close) == 1 else ([], {(a, b): close})
+            candidate = phonetic_key(text[a:b])
+            if len(candidate) < 6:
+                continue
+            ranked = {}
+            for item in items.values():
+                quality = max((SequenceMatcher(None, candidate, key, autojunk=False).ratio()
+                               for key in fuzzy_keys(tuple(item["aliases"]))
+                               if candidate[0] == key[0] and abs(len(candidate) - len(key)) <= 4), default=0)
+                if quality >= .82:
+                    ranked[item["id"]] = quality
+            if ranked:
+                scores[a, b] = ranked
+    for (a, b), ranked in sorted(scores.items(), key=lambda pair: (-max(pair[1].values()), pair[0])):
+        if any(b > left and a < right for left, right in claimed):
+            continue
+        best = max(ranked.values())
+        close = {key for key, score in ranked.items() if best - score < .065}
+        claimed.append((a, b))
+        for left, right in list(ambiguous_hits):
+            if a <= left and right <= b:
+                generic = ambiguous_hits.pop((left, right))
+                if len(close) > 1:
+                    close.update(generic)
+        if len(close) == 1:
+            selected.append((a, b, next(iter(close))))
+        else:
+            ambiguous_hits[a, b] = close
+    return sorted(selected), ambiguous_hits
 
 
 def intent_for(text, instruction, price_limit, category, exact):
@@ -306,8 +348,93 @@ def quantity_uncertain(text):
                                      for joiner in ("or", "या", "ಅಥವಾ") if f" {joiner} " in text))
 
 
-def propose(raw, language, items, in_cart, context, pending, provider=None):
+def corrected_add(raw, text, language, items, in_cart, context, provider):
+    initial = text.split()[0]
+    if not ordering_signal(text) and not (initial in QUANTITIES or initial.isdecimal()):
+        return None
+    separators = "|".join(map(re.escape, sorted(VOCABULARY["correction"], key=len, reverse=True)))
+    marker = re.search(rf" (?P<cue>{separators}) ", text)
+    if not marker:
+        return None
+    before, after = text[:marker.start()], text[marker.end():]
+    if re.search(r"(?:^|\s)[−-]\s*\d|\d[.,]\d", raw):
+        return ActionProposal(intent="ADD_ITEM", language=language), "quantity"
+    base, problem = propose(before, language, items, in_cart, context, None, provider, corrections=False)
+    if problem or base.intent != "ADD_ITEM" or not base.references:
+        return None
+    if len(clause_breaks(after)) or any(has(after, word) for word in ("negated_add", "review", "clear")):
+        return ActionProposal(intent="ADD_ITEM", language=language), "unknown_item"
+    hits, ambiguous = matches(after, items, False)
+    if ambiguous:
+        return ActionProposal(intent="ADD_ITEM", language=language), "unknown_item"
+    refs = list(base.references)
+    leftover = masked(after, hits)
+    correction_filler = set("dish amount make it that to no please instead rather कर दो दीजिए देना ಮಾಡಿ ಕೊಡಿ".split())
+    removal_filler = {word for phrase in VOCABULARY["remove"] for word in phrase.split()}
+    if not set(leftover.split()) <= correction_filler | removal_filler:
+        return ActionProposal(intent="ADD_ITEM", language=language), "unknown_item"
+    if has(after, "remove"):
+        if len(hits) == 1 and any(ref.item_id == hits[0][2] for ref in refs):
+            return base.model_copy(update={"references": tuple(ref for ref in refs if ref.item_id != hits[0][2])}), None
+        return ActionProposal(intent="ADD_ITEM", language=language), "unknown_item"
+    count = spoken_quantity(raw, after)
+    if len(hits) > 1 or (count is None and not hits):
+        return ActionProposal(intent="ADD_ITEM", language=language), "unknown_item"
+    if count is not None and not 1 <= count <= 20:
+        return ActionProposal(intent="ADD_ITEM", language=language), "quantity"
+    if hits:
+        key = hits[0][2]
+        targets = [i for i, ref in enumerate(refs) if ref.item_id == key]
+        if len(targets) > 1:
+            return ActionProposal(intent="ADD_ITEM", language=language), "clarify_quantity"
+        index = targets[0] if targets else len(refs) - 1
+        if not targets and base.requires_clarification:
+            return ActionProposal(intent="ADD_ITEM", language=language), "unknown_item"
+    else:
+        index = len(refs) - 1
+        key = refs[index].item_id
+        # A bare new number can be attached to the last resolved dish only if that dish was last spoken.
+        previous_hits, previous_unknown = matches(before, items, True)
+        if previous_unknown and max(previous_unknown)[0] > previous_hits[-1][0]:
+            return ActionProposal(intent="ADD_ITEM", language=language), "clarify_quantity"
+    refs[index] = DishReference(item_id=key, quantity=count or (refs[index].quantity if key == refs[index].item_id else 1))
+    return base.model_copy(update={"references": tuple(refs)}), None
+
+
+def mixed_mutations(raw, text, language, items, in_cart, context, provider):
+    """Only split at a conjunction followed by an explicit operation."""
+    cues = tuple(sorted({phrase for word in ("add", "remove", "quantity") for phrase in VOCABULARY[word]},
+                        key=len, reverse=True))
+    starts = [(cut.start(), cut.end()) for cut in clause_breaks(text)
+              if any(f"{text[cut.end():]} ".startswith(f"{cue} ") for cue in cues)]
+    if not starts:
+        return None
+    spans_to_parse = zip([0, *(end for _, end in starts)], [*(start for start, _ in starts), len(text)])
+    failure = ActionProposal(intent="ADD_ITEM", language=language)
+    if len(starts) >= 8 or re.search(r"(?:^|\s)[−-]\s*\d|\d[.,]\d", raw):
+        return failure, "quantity"
+    steps = []
+    for start, end in spans_to_parse:
+        proposal, problem = propose(text[start:end], language, items, in_cart, context, None, provider,
+                                    corrections=False, split_actions=False)
+        if (problem or proposal.intent not in MUTATIONS or proposal.requires_clarification
+                or not 1 <= len(proposal.references) <= 12):
+            return failure, problem or "unknown_item"
+        steps.append(MutationStep(operation=proposal.intent, references=proposal.references,
+                                  instruction=proposal.instruction))
+    return ActionProposal(intent=steps[0].operation, language=language, steps=tuple(steps)), None
+
+
+def propose(raw, language, items, in_cart, context, pending, provider=None, *, corrections=True, split_actions=True):
     text = normalize(raw)
+    if corrections and text and not pending and text not in VOCABULARY["confirm"]:
+        revision = corrected_add(raw, text, language, items, in_cart, context, provider)
+        if revision is not None:
+            return revision
+    if split_actions and not pending and len(text.split()) >= 5:
+        plan = mixed_mutations(raw, text, language, items, in_cart, context, provider)
+        if plan is not None:
+            return plan
     if pending and pending.get("needs_quantity") and len(text.split()) == 1:
         count = spoken_quantity(raw, text)
         if count is not None:
@@ -332,6 +459,14 @@ def propose(raw, language, items, in_cart, context, pending, provider=None):
         for token in masked(text, hits).split() if token not in {"dish", "amount"}
     )
     intent = classify(text, hits, ambiguous, bare, instruction, ceiling, category, provider)
+    if pending and not hits and not ambiguous and not has(text, "negated_add"):
+        words = set(text.split()) - {"the", "one", "please", "wala", "वाला"}
+        choices = [key for key in pending["ids"] if key in items and words and any(
+            words <= set(alias.split()) for alias in normalized_aliases(tuple(items[key]["aliases"]))
+        )]
+        if len(choices) == 1 and intent == "UNKNOWN_INTENT":
+            hits = [(0, len(text), choices[0])]
+            intent = "ADD_ITEM"
     if intent not in MUTATIONS | ITEM_QUERIES | {"UNKNOWN_INTENT"}:
         ambiguous.clear()
     if intent == "UNKNOWN_INTENT" and has(text, "another") and not has(text, "hedge") and not has(text, "negated_add"):

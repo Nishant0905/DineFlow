@@ -49,16 +49,16 @@ def main():
         consent = spoken(folder, "Rishi", "Yes, confirm.", "consent")[:5600]
 
     sid = smoke.request(args.url, "/sessions", {"table_number": 12})["session_id"]
-    def turn(text, source="text", confident=False):
+    def turn(text, source="text", receipt=None):
         return smoke.request(args.url, "/conversations/message", {
-            "session_id": sid, "text": text, "source": source, "confirmation_confident": confident,
+            "session_id": sid, "text": text, "source": source, "confirmation_receipt": receipt,
         })
     turn("Add one idli")
     assert turn("Confirm my order")["requires_confirmation"]
     for label, audio in (("silence", array("h", [0]) * 16000), ("interrupted", consent),
                          ("background-only", background), ("foreground plus chatter", mixed)):
-        result = smoke.request(args.url, "/speech/transcribe", ("en-IN", wav(audio)), multipart=True)
-        attempt = turn(result["transcript"], "local", result["confirmation_confident"]) if (
+        result = smoke.request(args.url, "/speech/transcribe", ("en-IN", wav(audio), sid), multipart=True)
+        attempt = turn(result["transcript"], "local", result.get("confirmation_receipt")) if (
             result.get("transcript") and not result["needs_review"]) else {}
         print(label, result, "intent", attempt.get("intent"), "cart", attempt.get("cart", {}).get("total_paise"), flush=True)
         assert not attempt.get("order"), f"{label} unexpectedly created an order"

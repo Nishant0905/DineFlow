@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ApiError, type Capability, type Lang, type Transcript } from './data'
+import { ApiError, type Capability, type Lang, type LanguageMode, type Transcript } from './data'
 
 type SpeechResult = { isFinal: boolean; 0: { transcript: string; confidence: number } }
 type BrowserSpeech = {
@@ -23,14 +23,16 @@ type Phase = 'ready' | 'requesting' | 'listening' | 'processing' | 'responding' 
 
 function upload(
   blob: Blob,
-  lang: Lang,
+  mode: LanguageMode,
+  session: string | null,
   xhr: XMLHttpRequest,
   progress: (p: number | null) => void,
 ): Promise<Transcript> {
   return new Promise((resolve, reject) => {
     const data = new FormData()
     data.append('audio', blob, 'recording')
-    data.append('language', lang)
+    data.append('language', mode)
+    if (session) data.append('session_id', session)
     xhr.open('POST', '/api/v1/speech/transcribe')
     xhr.responseType = 'json'
     xhr.timeout = 200_000
@@ -50,6 +52,8 @@ function upload(
 
 export function useVoice(
   lang: Lang,
+  mode: LanguageMode,
+  session: string | null,
   cap: Capability | null,
   onTranscript: (value: Transcript, source: 'local' | 'browser') => Promise<void>,
 ) {
@@ -281,7 +285,7 @@ export function useVoice(
           fail('no_speech')
         } else if (
           seconds >= Math.max(1, max - 0.5) ||
-          (autoSend && voicedSamples >= 3 && seconds - lastVoice >= 1.1)
+          (autoSend && voicedSamples >= 3 && seconds - lastVoice >= 1.6)
         ) {
           stopRecording()
         }
@@ -414,7 +418,7 @@ export function useVoice(
           const xhr = new XMLHttpRequest()
           audio.xhr = xhr
           setProgress(0)
-          const result = await upload(new Blob(chunks, { type: recorder.mimeType }), lang, xhr, setProgress)
+          const result = await upload(new Blob(chunks, { type: recorder.mimeType }), mode, session, xhr, setProgress)
           if (current()) await callback.current(result, 'local')
         } catch (e) {
           if (current()) fail(e instanceof ApiError ? e.code : 'speech_failed')

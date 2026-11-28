@@ -1,4 +1,5 @@
 import json
+import secrets
 from contextlib import asynccontextmanager
 from typing import Annotated
 from uuid import UUID, uuid4
@@ -10,12 +11,14 @@ from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .config import Settings
+from .consent import issue, verifies
 from .conversation import converse
 from .language import message
+from .locale import resolve_locale
 from .understanding import DEFAULT_PROVIDER, VOCABULARY, normalize
 from .database import connection, initialize, menu, now
 from .ordering import OrderProblem, add, cart, invalidate, order_view, set_line, update_status
-from .schemas import CartAdd, CartChange, ConversationIn, ItemId, Language, MenuChange, SessionIn, SessionLanguage, StatusChange, SynthesisIn
+from .schemas import CartAdd, CartChange, ConversationIn, ItemId, LanguageMode, MenuChange, SessionIn, SessionLanguage, StatusChange, SynthesisIn
 from .speech import LocalWhisper, SpeechProblem
 from .synthesis import LocalSynthesis
 
@@ -58,6 +61,7 @@ def require_session(db, sid):
 def create_app(settings=None, provider_factory=LocalWhisper, intent_provider=DEFAULT_PROVIDER):
     settings = settings or Settings()
     audio_limit = settings.max_mb * 1024 * 1024
+    consent_secret = secrets.token_bytes(32)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -121,8 +125,10 @@ def create_app(settings=None, provider_factory=LocalWhisper, intent_provider=DEF
             if not db.execute("SELECT 1 FROM tables WHERE restaurant_id=? AND number=?",
                               (body.restaurant_id, body.table_number)).fetchone():
                 raise HTTPException(404, "This demo table does not exist. Choose a table from 1 to 12.")
-            db.execute("""INSERT INTO customer_sessions(id,restaurant_id,table_number,language,created_at)
-                       VALUES (?,?,?,?,?)""", (sid, body.restaurant_id, body.table_number, body.language, now()))
+            db.execute("""INSERT INTO customer_sessions(id,restaurant_id,table_number,language,created_at,context)
+                       VALUES (?,?,?,?,?,?)""", (sid, body.restaurant_id, body.table_number,
+                                                "en-IN" if body.language == "auto" else body.language, now(),
+                                                json.dumps({"language_mode": body.language})))
             db.execute("INSERT INTO carts(session_id) VALUES (?)", (sid,))
             return {"session_id": sid, "table_number": body.table_number, "language": body.language, "cart": cart(db, sid)}
 
@@ -130,19 +136,30 @@ def create_app(settings=None, provider_factory=LocalWhisper, intent_provider=DEF
     def change_language(session_id: UUID, body: SessionLanguage):
         sid = str(session_id)
         with connection(settings.database, write=True) as db:
-            require_session(db, sid)
-            db.execute("UPDATE customer_sessions SET language=? WHERE id=?", (body.language, sid))
+            session = require_session(db, sid)
+            context = json.loads(session["context"])
+            context["language_mode"] = body.language
+            context.pop("spoken_override", None)
+            locale = session["language"] if body.language == "auto" else body.language
+            db.execute("UPDATE customer_sessions SET language=?,context=? WHERE id=?", (locale, json.dumps(context), sid))
         return {"language": body.language}
 
     @api.post("/speech/transcribe")
     async def transcribe(request: Request, audio: Annotated[UploadFile, File()],
-                         language: Annotated[Language | None, Form()] = None,
+                         language: Annotated[LanguageMode | None, Form()] = None,
                          session_id: Annotated[UUID | None, Form()] = None):
         try:
-            if language is None and session_id is not None:
+            previous = "en-IN"
+            challenge = None
+            if session_id is not None:
                 with connection(settings.database) as db:
-                    language = require_session(db, str(session_id))["language"]
-            language = language or "en-IN"
+                    session = require_session(db, str(session_id))
+                    previous = session["language"]
+                    context = json.loads(session["context"])
+                    language = language or context.get("language_mode", previous)
+                    if cart(db, str(session_id))["requires_confirmation"]:
+                        challenge = context.get("review_challenge")
+            language = language or "auto"
             contents = await audio.read(audio_limit + 1)
         finally:
             await audio.close()
@@ -151,10 +168,15 @@ def create_app(settings=None, provider_factory=LocalWhisper, intent_provider=DEF
                 raise SpeechProblem(413, "too_large", "This recording exceeds the upload limit.")
             if not contents:
                 raise SpeechProblem(422, "no_speech", "The recording was empty.")
-            return await request.app.state.speech.transcribe(contents, language)
+            result = await request.app.state.speech.transcribe(contents, language)
+            token = issue(consent_secret, str(session_id), challenge, result)
+            if token:
+                result["confirmation_receipt"] = token
+            return result
         except SpeechProblem as exc:
-            if language != "en-IN":
-                raise SpeechProblem(exc.status, exc.code, message(language, exc.code)) from exc
+            locale = previous if language == "auto" else language
+            if locale != "en-IN":
+                raise SpeechProblem(exc.status, exc.code, message(locale, exc.code)) from exc
             raise
 
     @api.post("/speech/synthesize")
@@ -169,11 +191,35 @@ def create_app(settings=None, provider_factory=LocalWhisper, intent_provider=DEF
         sid = str(body.session_id)
         with connection(settings.database, write=True) as db:
             session = require_session(db, sid)
-            language = body.language or session["language"]
-            if (body.source != "text" and (body.source == "browser" or not body.confirmation_confident)
-                    and normalize(body.text) in VOCABULARY["confirm"]):
+            context = json.loads(session["context"])
+            mode = body.language or context.get("language_mode", session["language"])
+            reason, mixed = "override", False
+            if mode == "auto":
+                language, reason, mixed = resolve_locale(body.text, session["language"], body.spoken_language)
+                if reason == "explicit_request":
+                    context["spoken_override"] = language
+                elif reason in {"native_script", "lexical"}:
+                    context.pop("spoken_override", None)
+                elif context.get("spoken_override"):
+                    language, reason = context["spoken_override"], "spoken_preference"
+            else:
+                language = mode
+            if (body.source != "text" and normalize(body.text) in VOCABULARY["confirm"] and (
+                    body.source != "local" or not verifies(consent_secret, sid, context.get("review_challenge"),
+                                                          body.text, body.confirmation_receipt))):
                 raise SpeechProblem(422, "uncertain_confirmation", message(language, "uncertain_confirmation"))
-            return converse(db, session, body.text, language, intent_provider)
+            if body.request_id:
+                receipts = context.setdefault("recent_requests", [])
+                request_id = str(body.request_id)
+                if request_id in receipts:
+                    raise HTTPException(409, "This request was already applied. Refresh your cart.")
+                context["recent_requests"] = [*receipts[-31:], request_id]
+            result = converse(db, session, body.text, language, intent_provider, context=context,
+                              locale_reason=reason, diagnostics=body.diagnostics)
+            if body.diagnostics:
+                result["diagnostics"]["locale"] = {"mode": mode, "reason": reason, "mixed": mixed,
+                                                   "acoustic_decode": body.spoken_language}
+            return result
 
     @api.get("/sessions/{session_id}/cart")
     def get_cart(session_id: UUID):

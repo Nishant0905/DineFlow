@@ -27,6 +27,7 @@ import {
   type Cart,
   type Item,
   type Lang,
+  type LanguageMode,
   type Menu,
   type Order,
   type Reply,
@@ -47,12 +48,14 @@ const formatError = (error: unknown, lang: Lang) =>
         : t(lang, 'generic')
     : t(lang, 'generic')
 
-export default function Customer({ lang }: { lang: Lang }) {
+type LocaleProps = { lang: Lang; mode: LanguageMode; onResolved: (language: Lang) => void }
+
+export default function Customer({ lang, mode, onResolved }: LocaleProps) {
   const [params] = useSearchParams()
   const code = params.get('table') ?? '4'
   const valid = /^(?:[1-9]|1[0-2])$/.test(code)
   return valid ? (
-    <TableOrder key={code} table={Number(code)} lang={lang} diagnostics={params.get('voice-test') === '1'} />
+    <TableOrder key={code} table={Number(code)} lang={lang} mode={mode} onResolved={onResolved} diagnostics={params.get('voice-test') === '1'} />
   ) : (
     <main className="shell standalone">
       <p role="alert">{t(lang, 'invalidTable')}</p>
@@ -63,7 +66,7 @@ export default function Customer({ lang }: { lang: Lang }) {
   )
 }
 
-function TableOrder({ table, lang, diagnostics }: { table: number; lang: Lang; diagnostics: boolean }) {
+function TableOrder({ table, lang, mode, onResolved, diagnostics }: LocaleProps & { table: number; diagnostics: boolean }) {
   const [handsFree, setHandsFree] = useState(false)
   const [attempt, setAttempt] = useState<VoiceAttempt | null>(null)
   const [menu, setMenu] = useState<Menu | null>(null)
@@ -83,9 +86,8 @@ function TableOrder({ table, lang, diagnostics }: { table: number; lang: Lang; d
   const action = useRef(false)
   const input = useRef<HTMLInputElement>(null)
   const key = `dineflow-table-${table}`
-  const syncedLocale = useRef<{ session: string; lang: Lang } | null>(null)
-  const selectedLanguage = useRef(lang)
-  selectedLanguage.current = lang
+  const selectedMode = useRef(mode)
+  selectedMode.current = mode
   const localizedReplies = replies.filter((reply) => reply.language === lang)
   const latest = localizedReplies.at(-1)
   const words = (key: Parameters<typeof t>[1]) => t(lang, key)
@@ -97,13 +99,14 @@ function TableOrder({ table, lang, diagnostics }: { table: number; lang: Lang; d
         const existing = sessionStorage.getItem(key)
         if (existing) {
           try {
-            const recovered = await api<Cart & { order: Order | null; table_number: number }>(
+            const recovered = await api<Cart & { order: Order | null; table_number: number; language: Lang }>(
               `/sessions/${existing}/cart`,
             )
             if (recovered.table_number === table) {
               if (alive) {
                 setCart(recovered)
                 setOrder(recovered.order)
+                if (selectedMode.current === 'auto') onResolved(recovered.language)
                 setSession(existing)
               }
               return
@@ -114,7 +117,7 @@ function TableOrder({ table, lang, diagnostics }: { table: number; lang: Lang; d
         }
         const created = await api<{ session_id: string; cart: Cart }>(
           '/sessions',
-          json('POST', { table_number: table, language: lang }),
+          json('POST', { table_number: table, language: mode }),
         )
         if (alive) {
           sessionStorage.setItem(key, created.session_id)
@@ -155,14 +158,6 @@ function TableOrder({ table, lang, diagnostics }: { table: number; lang: Lang; d
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, table, init])
 
-  useEffect(() => {
-    if (!session || busy || (syncedLocale.current?.session === session && syncedLocale.current.lang === lang)) return
-    // Persist an explicit language selection even before the next conversation turn.
-    void api(`/sessions/${session}/language`, json('PATCH', { language: lang }))
-      .then(() => { syncedLocale.current = { session, lang } })
-      .catch(() => {})
-  }, [session, lang, busy])
-
   const orderId = order?.id
   useEffect(() => {
     if (!orderId) return
@@ -180,7 +175,7 @@ function TableOrder({ table, lang, diagnostics }: { table: number; lang: Lang; d
     }
   }, [orderId])
 
-  async function send(text: string, source: 'local' | 'browser' | 'text' = 'text', confirmed = false) {
+  async function send(text: string, source: 'local' | 'browser' | 'text' = 'text', confirmed = false, spokenLanguage?: Lang, receipt?: string) {
     if (action.current || !session || !text.trim()) return
     action.current = true
     setBusy(true)
@@ -191,13 +186,17 @@ function TableOrder({ table, lang, diagnostics }: { table: number; lang: Lang; d
         json('POST', {
           session_id: session,
           text: text.trim(),
-          language: lang,
+          language: mode,
+          spoken_language: spokenLanguage,
+          diagnostics,
           source,
           confirmation_confident: confirmed,
+          confirmation_receipt: receipt,
+          request_id: crypto.randomUUID(),
         }),
       )
       setCart(result.cart)
-      syncedLocale.current = { session, lang: result.language }
+      if (selectedMode.current === 'auto') onResolved(result.language)
       if (diagnostics && source !== 'text')
         setAttempt(
           (previous) =>
@@ -206,13 +205,16 @@ function TableOrder({ table, lang, diagnostics }: { table: number; lang: Lang; d
               actualIntent: result.intent,
               clarification: result.requires_clarification,
               cart: auditCart(result.cart),
+              interpretation: result.diagnostics,
+              replyLanguage: result.language,
+              confirmation: result.cart.requires_confirmation,
             },
         )
       if (result.order) setOrder(result.order)
       setReplies((old) => [...old.slice(-19), result])
       setReview('')
       setDraft('')
-      if (selectedLanguage.current === result.language) {
+      if (selectedMode.current === 'auto' || selectedMode.current === result.language) {
         voice.speak(result.speech_text ?? result.assistant_message, result.language)
       }
     } catch (e) {
@@ -246,7 +248,7 @@ function TableOrder({ table, lang, diagnostics }: { table: number; lang: Lang; d
     requestAnimationFrame(() => input.current?.focus())
   }
 
-  const voice = useVoice(lang, cap, async (value: Transcript, source) => {
+  const voice = useVoice(lang, mode, session, cap, async (value: Transcript, source) => {
     if (diagnostics)
       setAttempt({
         transcript: value.transcript,
@@ -255,13 +257,17 @@ function TableOrder({ table, lang, diagnostics }: { table: number; lang: Lang; d
         clarification: false,
         cart: auditCart(cart),
         reviewRequired: value.needs_review,
+        provider: value.provider,
+        decodedLanguage: value.language,
+        speech: value.diagnostics,
+        cartBefore: auditCart(cart),
       })
     if (value.needs_review) {
       showDraft(value.transcript)
       voice.complete()
       return
     }
-    await send(value.transcript, source, value.confirmation_confident)
+    await send(value.transcript, source, value.confirmation_confident, value.language, value.confirmation_receipt)
   })
 
   useEffect(() => {
@@ -269,7 +275,7 @@ function TableOrder({ table, lang, diagnostics }: { table: number; lang: Lang; d
     setHandsFree(false)
     setReview('')
     setDraft('')
-  }, [lang, voice.cancel])
+  }, [mode, voice.cancel])
   useEffect(() => {
     if (voice.error) {
       setHandsFree(false)
@@ -439,7 +445,7 @@ function TableOrder({ table, lang, diagnostics }: { table: number; lang: Lang; d
                 {words('localProcessingHint')}
               </p>
             ) : (
-              <p>{words(handsFree ? 'handsFreeHint' : 'tap')}</p>
+              <p>{words(handsFree ? 'handsFreeHint' : mode === 'auto' ? 'automaticVoiceHint' : 'tap')}</p>
             )}
             {handsFree && (
               <button

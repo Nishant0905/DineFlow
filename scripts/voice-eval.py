@@ -45,12 +45,13 @@ def signature(data):
 
 
 def requests(url, locale):
-    def session():
-        return smoke.request(url, "/sessions", {"table_number": 12, "language": locale})["session_id"]
+    def session(mode=locale):
+        return smoke.request(url, "/sessions", {"table_number": 12, "language": mode})["session_id"]
 
-    def message(sid, text, *, source="text", confident=False):
+    def message(sid, text, *, source="text", confident=False, receipt=None, spoken=None, automatic=False):
         return smoke.request(url, "/conversations/message", {
-            "session_id": sid, "text": text, "language": locale,
+            "session_id": sid, "text": text, "language": "auto" if automatic else locale,
+            "spoken_language": spoken, "confirmation_receipt": receipt,
             "source": source, "confirmation_confident": confident,
         })
 
@@ -83,21 +84,22 @@ def cases(split, locale):
             for i, (prompt, expected) in enumerate(smoke.UTTERANCES[locale][1])]
 
 
-def evaluate(url, locale, split, folder):
+def evaluate(url, locale, split, folder, automatic=False):
     session, message = requests(url, locale)
-    reference, candidate = session(), session()
+    reference, candidate = session(), session("auto" if automatic else locale)
     rows = []
     before = None
     for key, target, canonical, prompt in cases(split, locale):
         path = folder / f"{split}-{locale}-{key}.wav"
         audio = fixture(path, smoke.UTTERANCES[locale][0], prompt)
         start = time.monotonic()
-        stt = smoke.request(url, "/speech/transcribe", (locale, path.read_bytes()), multipart=True)
+        stt = smoke.request(url, "/speech/transcribe", ("auto" if automatic else locale, path.read_bytes(), candidate), multipart=True)
         transcribed = time.monotonic()
         ms = round((transcribed - start) * 1000)
         transcript = stt.get("transcript")
         result = message(candidate, transcript, source="local",
-                         confident=stt.get("confirmation_confident", False)) if transcript and not stt["needs_review"] else {}
+                         confident=stt.get("confirmation_confident", False), receipt=stt.get("confirmation_receipt"),
+                         spoken=stt.get("language") if automatic else None, automatic=automatic) if transcript and not stt["needs_review"] else {}
         responded = time.monotonic()
         expected = message(reference, canonical)
         if transcript:
@@ -122,11 +124,12 @@ def evaluate(url, locale, split, folder):
             passed &= bool(items) and all(not i["vegetarian"] for i in items)
         row = {"locale": locale, "case": key, "canonical": canonical, "expected_transcript": prompt,
                "actual_transcript": transcript, "expected_intent": target, "interpreted_intent": parsed.get("intent"),
-               "actual_intent": result.get("intent"), "expected_cart": want, "cart_if_transcript_accepted": signature(parsed),
+               "actual_intent": result.get("intent"), "reply_language": result.get("language"),
+               "expected_language_mode": "auto" if automatic else locale, "expected_cart": want, "cart_if_transcript_accepted": signature(parsed),
                "actual_cart": got, "audio": audio, "latency_ms": ms, "passed": bool(passed),
                "reply_ms": round((responded - transcribed) * 1000, 2) if result else None,
                "voice_response_ms": round((responded - start) * 1000, 2) if result else None,
-               "speech": {k: v for k, v in stt.items() if k != "transcript"},
+               "speech": {k: v for k, v in stt.items() if k not in {"transcript", "confirmation_receipt"}},
                "reference_words": len(tokens(prompt)), "word_edits": edit_distance(tokens(prompt), tokens(transcript or ""))}
         if expected.get("intent") != target:
             raise ValueError(f"Invalid oracle for {key}: {expected.get('intent')}, expected {target}")
@@ -142,11 +145,12 @@ def main():
     parser.add_argument("--fixtures", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--language", choices=smoke.UTTERANCES, action="append")
+    parser.add_argument("--auto", action="store_true", help="Exercise actual automatic speech and reply routing")
     opts = parser.parse_args()
     opts.fixtures.mkdir(parents=True, exist_ok=True)
     rows = []
     for locale in opts.language or smoke.UTTERANCES:
-        rows.extend(evaluate(opts.url, locale, opts.split, opts.fixtures))
+        rows.extend(evaluate(opts.url, locale, opts.split, opts.fixtures, opts.auto))
         opts.output.write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n")
     print(f"{sum(r['passed'] for r in rows)}/{len(rows)} tasks, median {statistics.median(r['latency_ms'] for r in rows):.0f} ms")
 

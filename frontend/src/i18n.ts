@@ -38,6 +38,17 @@ const copy = {
   manage: ['Manage', 'प्रबंधन', 'ನಿರ್ವಹಣೆ'],
   about: ['About', 'परिचय', 'ಪರಿಚಯ'],
   language: ['Language', 'भाषा', 'ಭಾಷೆ'],
+  automatic: ['Automatic', 'अपने आप', 'ಸ್ವಯಂಚಾಲಿತ'],
+  automaticVoiceHint: [
+    'Speak naturally in English, Hindi or Kannada. Tap the mic again to send.',
+    'हिंदी, अंग्रेज़ी या कन्नड़ में सहजता से बोलें। भेजने के लिए माइक फिर दबाएँ।',
+    'ಕನ್ನಡ, ಇಂಗ್ಲಿಷ್ ಅಥವಾ ಹಿಂದಿಯಲ್ಲಿ ಸಹಜವಾಗಿ ಮಾತನಾಡಿ. ಕಳುಹಿಸಲು ಮೈಕ್ ಮತ್ತೆ ಒತ್ತಿ.',
+  ],
+  uncertain_language: [
+    'Try a longer request in English, Hindi or Kannada.',
+    'हिंदी, अंग्रेज़ी या कन्नड़ में थोड़ा विस्तार से बोलें।',
+    'ಕನ್ನಡ, ಹಿಂದಿ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಸ್ವಲ್ಪ ವಿವರವಾಗಿ ಹೇಳಿ.',
+  ],
   assistant: ['Voice assistant', 'वॉइस असिस्टेंट', 'ಧ್ವನಿ ಸಹಾಯಕ'],
   assistantIntro: [
     'Ask about the menu, customise a dish, or place your order in your language.',

@@ -1187,3 +1187,5 @@ summary {
   border-radius: 5px;
   padding: 1px 6px;
 }
+
+.diagnostic-data { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }

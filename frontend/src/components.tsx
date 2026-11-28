@@ -1,9 +1,9 @@
 import { AudioLines, ChevronDown, Globe2, LayoutGrid, Plus, UtensilsCrossed } from 'lucide-react'
 import { Link, NavLink } from 'react-router-dom'
-import { type Item, type Lang, type Status, money } from './data'
+import { type Item, type Lang, type LanguageMode, type Status, money } from './data'
 import { languages, t } from './i18n'
 
-export function Header({ lang, changeLanguage }: { lang: Lang; changeLanguage: (lang: Lang) => void }) {
+export function Header({ lang, mode, changeLanguage }: { lang: Lang; mode: LanguageMode; changeLanguage: (mode: LanguageMode) => void }) {
   return (
     <header className="topbar">
       <div className="shell header-row">
@@ -27,7 +27,8 @@ export function Header({ lang, changeLanguage }: { lang: Lang; changeLanguage: (
         <label className="language">
           <Globe2 size={17} />
           <span className="sr-only">{t(lang, 'language')}</span>
-          <select value={lang} onChange={(event) => changeLanguage(event.target.value as Lang)}>
+          <select value={mode} onChange={(event) => changeLanguage(event.target.value as LanguageMode)}>
+            <option value="auto">{t(lang, 'automatic')}</option>
             {Object.entries(languages).map(([code, name]) => (
               <option key={code} value={code}>
                 {name}
