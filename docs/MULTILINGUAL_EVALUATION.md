@@ -58,7 +58,7 @@ The default lost one formerly accepted Hindi held-out turn. Whisper produced an 
 - **69 backend tests and 9 Chromium tests passed** with a synthetic microphone fixture. TypeScript and the production build passed. Covered scenarios include independent and repeated consent, invalid quantities and transitions, price and stock changes, missing synthesis voices, permission denial, and experimental capture with controlled playback.
 - Linux ARM64 passed keyless Compose startup, the English speech sequence, kitchen status and persistence across restart. The AMD64 image passed HTTP smoke and English audio under Apple Silicon emulation. Native x86, other browsers, physical devices and microphone/playback remain unverified.
 - In the synthetic noise check, silence returned no_speech. Interrupted “Yes” and background-only chatter left the pending cart intact. “Add one filter coffee” over synthetic chatter produced an editable draft. No attempt created an order.
-- Captures show actual app state. Order screenshots used a disposable database. [Desktop](screenshots/customer-desktop.jpg) · [Tablet](screenshots/customer-tablet.jpg) · [Mobile](screenshots/customer-mobile.jpg) · [Kitchen](screenshots/kitchen.jpg) · [Tracking](screenshots/order-status.jpg)
+- Captures show actual app state. Order screenshots used a disposable database.
 
 ### Evidence and rehearsal
 

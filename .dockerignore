@@ -18,3 +18,23 @@ models
 training/runs
 *.safetensors
 *.ckpt
+
+# Local credentials, recordings and model exports
+*.p12
+*.pfx
+*.aac
+*.caf
+*.flac
+*.mp4
+*.ogg
+*.opus
+*.wav.*
+*.onnx
+*.gguf
+*.pt
+*.pth
+*.tflite
+*.partial
+*.pem
+*.key
+*.mp3

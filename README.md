@@ -1,18 +1,20 @@
 # DineFlow
 
-**Speak. Order. Enjoy.** · Team Tempest · Round 2 working prototype
+**Team Tempest · Round 2 working prototype**
 
-**Hackathon theme** · Livelihoods and small business
+Printed menus and QR-only ordering can make it harder for customers to order in their preferred language. DineFlow gives Indian restaurants and cafés a voice-first menu with a keyboard fallback. Customers can ask for recommendations, customize dishes and review their total. The kitchen receives confirmed orders in a live queue.
 
-DineFlow gives customers at Indian restaurants, cafés and small eateries a voice-first way to browse the menu, customise dishes and place an order in English, Hindi or Kannada. Restaurant staff receive confirmed orders on a kitchen dashboard.
+![DineFlow customer view with the microphone, menu and cart](docs/screenshots/round2/customer-desktop.jpg)
+
+[Mobile customer view](docs/screenshots/round2/customer-mobile.jpg) · [Kitchen queue](docs/screenshots/round2/kitchen.jpg)
 
 ## Docker quick start
 
 Install Docker Desktop or Docker Engine with the Compose plugin. Allow internet access on the first build for dependencies and pinned public Whisper Base, Hindi IndicConformer and Kannada IndicConformer weights. The regional downloads add about 376 MiB. Subsequent speech processing uses the packaged models locally. On Docker Desktop, 4 virtual CPUs and 4 GB of memory are a practical starting allocation.
 
 ```sh
-git clone <repository-url>
-cd <repository-directory>
+git clone https://github.com/Reese-Pallath/DineFlow.git
+cd DineFlow
 docker compose up
 ```
 
@@ -22,16 +24,12 @@ Open [DineFlow](http://localhost:3000). The build includes local speech recognit
 | --- | --- |
 | Customer | [localhost:3000](http://localhost:3000) |
 | Kitchen | [localhost:3000/kitchen](http://localhost:3000/kitchen) |
-| Management | [localhost:3000/admin](http://localhost:3000/admin) |
+| Admin | [localhost:3000/admin](http://localhost:3000/admin) |
 | Diagnostics | [localhost:3000/?voice-test=1](http://localhost:3000/?voice-test=1) |
 | About | [localhost:3000/about](http://localhost:3000/about) |
 | API reference | [Swagger UI](http://localhost:3000/docs) · [OpenAPI JSON](http://localhost:3000/openapi.json) |
 
 To stop safely press Ctrl+C, or run `docker compose stop` from a second terminal. `docker compose down` removes the containers and keeps the database volume. Adding `-v` deletes persisted demo data.
-
-## Who it helps
-
-Printed menus, QR codes and busy dining rooms can make ordering difficult for people who prefer regional languages, have limited literacy or find conventional interfaces difficult to use. Voice interaction with visible transcripts and a keyboard fallback gives customers more ways to order. A live kitchen queue helps small restaurants keep track of orders with limited staff.
 
 ## Try the ordering flow
 
@@ -96,12 +94,24 @@ Evaluate speech with consenting bilingual speakers in noisy environments, expand
 
 [Three-minute demo guide](docs/DEMO_GUIDE.md) · [Dependencies and risks](docs/DEPENDENCIES_AND_RISKS.md) · [Round 2 compliance](docs/HACKATHON_COMPLIANCE.md)
 
-## Speech coverage and release evidence
+## Measured performance
 
-The same customer page, microphone and cart support Automatic language turns in English, Hindi and Kannada. A synthetic English → Hindi → English → Hindi → Kannada session reached the kitchen with a later English voice confirmation. Broader Hindi and Kannada recognition remains experimental, particularly for code-mixing and short affirmative turns. Use the explicit on-screen confirmation if regional voice confirmation is rejected. Rehearse the exact microphone and speaker setup before recording.
+The Round 2 benchmark used 60 synthetic clips on an Apple M3 Pro with Linux ARM64 Docker and four Whisper threads. Automatic mode had an overall median transcription time of **2.06 s**. Each language used a continuous ordering scenario, so an early miss could affect later exact-task scores.
+
+| Language | Median transcription | Exact tasks in Automatic mode |
+| --- | ---: | ---: |
+| English | 2.43 s | 8/20 |
+| Hindi | 1.32 s | 11/20 |
+| Kannada | 1.45 s | 1/20 |
+
+The same customer page, microphone and cart support Automatic language turns in English, Hindi and Kannada. A synthetic English → Hindi → English → Hindi → Kannada session reached the kitchen with a later English voice confirmation. Broader Hindi and Kannada recognition remains experimental, particularly for code-mixing and short affirmative turns. Use the explicit on-screen confirmation if regional voice confirmation is rejected. The team's final physical rehearsal passed 9 of 10 steps. Code-switched and noisy speech remain unreliable. The synthetic results describe those fixtures. Restaurant accuracy, human listening quality and native x86 performance remain unmeasured.
 
 [Release evidence](docs/RELEASE_REPORT.md) · [Language routing](docs/LANGUAGE_DETECTION.md) · [Physical rehearsal](docs/MANUAL_VOICE_TESTING.md) · [Pitch evidence](docs/PITCH_EVIDENCE.md)
 
 Use **Start a fresh demo session** in [diagnostics](http://localhost:3000/?voice-test=1) to start with an empty cart in Automatic mode and preserve historical orders. Diagnostics can export transcripts and cart outcomes. Use them with demo speech because exported transcripts may contain anything the speaker said.
 
-The `dineflow-round2-baseline` Git tag preserves the starting release. To use Whisper only with the current application, run `DINEFLOW_BUILD_TARGET=runtime docker compose up --build`. See [.env.example](.env.example) for overrides.
+To use Whisper only with the current application, run `DINEFLOW_BUILD_TARGET=runtime docker compose up --build`. See [.env.example](.env.example) for overrides.
+
+## Third-party credits
+
+See the dependency, model, visual asset and dataset credits. [Third-party notices](docs/THIRD_PARTY_NOTICES.md)

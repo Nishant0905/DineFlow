@@ -1,6 +1,6 @@
 # Round 2 release verification
 
-**Limited demo ready.** A synthetic English-only ordering workflow and an Automatic session switching English → Hindi → English → Hindi → Kannada reached the kitchen with English voice confirmation. Both microphone fixture integration and order persistence were exercised in Chromium. Broader audio performance remains below the requested thresholds. Hindi and Kannada final spoken consent remain experimental. A physical microphone and human listening rehearsal are required before recording.
+**Limited demo ready.** A synthetic English-only ordering workflow and an Automatic session switching English → Hindi → English → Hindi → Kannada reached the kitchen with English voice confirmation. Both microphone fixture integration and order persistence were exercised in Chromium. Broader audio performance remains below the requested thresholds. Hindi and Kannada final spoken consent remain experimental. The team reported that the final physical rehearsal passed 9 of 10 steps. The failed step was not identified in the supplied result.
 
 The release uses one customer page, microphone control, table, cart and session on port 3000. Automatic is the default. The kitchen and management views use the same service and database. No language-specific server, profile, port or manual language selection is required.
 
@@ -88,8 +88,9 @@ Network-isolated readiness took 0.83 s from the first health attempt in the samp
 - Eight executed negative or noisy audio probes produced **zero unauthorized persisted orders**. SQLite and Compose smoke tests observed **zero duplicate orders** in executed idempotency cases. Stale review, exact consent, price/availability changes, session ownership and restart persistence were exercised.
 - Network-isolated ARM64 transcribed English WAV/AAC/Ogg plus Hindi and Kannada WAV, generated English/Hindi/Kannada WAVs, and observed no leftover per-upload audio folders. Chromium also observed actual WAV start/end events in English, Hindi, English, Kannada and Hindi. Intelligibility ratings remain pending.
 - A clean Git archive without local models or .env built and started with an empty kitchen. Compose config, build, startup and restart smoke passed on native-architecture ARM64 and emulated AMD64 without a .env file or private credentials. Native x86 was not tested. Published port 3000 uses the default localhost binding. The existing canonical named volume retained both pre-existing orders. TypeScript/Vite production build passed. npm audit reported zero advisories at execution.
-- Browser screenshots covered 320, 390, 768 and 1440 px widths, listening, multilingual replies, clarification, order review, placed order and kitchen. No horizontal overflow was measured at those widths. Cart controls and localized layout were inspected. [Desktop](screenshots/round2/customer-desktop.jpg) · [Mobile](screenshots/round2/customer-mobile.jpg) · [Hindi cart](screenshots/round2/hindi-cart.jpg) · [Kannada total](screenshots/round2/kannada-total.jpg) · [Clarified cart](screenshots/round2/clarified-cart.jpg) · [Kitchen](screenshots/round2/kitchen.jpg)
-- Baseline commit `adaf29638bb5d174523ffc3efd48f3c01383bcff` is retained as `dineflow-round2-baseline`. No publication or deployment was performed.
+- Browser screenshots covered 320, 390, 768 and 1440 px widths, listening, multilingual replies, clarification, order review, placed order and kitchen. No horizontal overflow was measured at those widths. Cart controls and localized layout were inspected.
+- Publication screenshots use the replacement hero and fictional orders. [Customer](screenshots/round2/customer-desktop.jpg) · [Mobile](screenshots/round2/customer-mobile.jpg) · [Kitchen](screenshots/round2/kitchen.jpg)
+- The original local checkout retains baseline commit `adaf29638bb5d174523ffc3efd48f3c01383bcff` as `dineflow-round2-baseline`.
 
 ## Launch and rehearse
 
@@ -106,6 +107,7 @@ Open [customer](http://localhost:3000/), [Kitchen](http://localhost:3000/kitchen
 - [x] Verified English voice review and consent, kitchen delivery and status, SQLite persistence, stale review rejection and idempotency.
 - [x] Ran backend and Chromium regression, frozen audio and text evaluations, voice safety, playback and offline Compose checks. Inspected responsive layouts.
 - [x] Updated setup, demo, rehearsal, pitch and release evidence. Committed locally. The service remains running on localhost.
-- [ ] Verify the physical microphone and audible English, Hindi and Kannada on the recording device. Human pronunciation, native-listener ratings and realistic restaurant noise remain open.
+- [x] Run the physical rehearsal. Team-reported result: 9/10 steps passed.
+- [ ] Measure human pronunciation and native-listener ratings in realistic restaurant noise.
 - [ ] Reach broad multilingual task-completion targets and repeatable Hindi and Kannada spoken final consent.
 - [ ] Verify native x86 and physical mobile/browser combinations.
