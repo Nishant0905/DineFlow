@@ -24,3 +24,4 @@ class Settings:
     max_seconds: int = number("MAX_AUDIO_SECONDS", 30, 3, 60)
     max_mb: int = number("MAX_AUDIO_MB", 10, 1, 20)
     timeout: int = number("STT_TIMEOUT", 60, 10, 180)
+    cors_origins: tuple[str, ...] = tuple(origin.strip().rstrip("/") for origin in os.getenv("CORS_ORIGINS", "").split(",") if origin.strip())

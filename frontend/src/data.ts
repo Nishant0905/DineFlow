@@ -1,3 +1,5 @@
+/// <reference types="vite/client" />
+
 export type LanguageMode = Lang | 'auto'
 export type Lang = 'en-IN' | 'hi-IN' | 'kn-IN'
 export type Localized = Record<Lang, string>
@@ -72,6 +74,7 @@ export type Transcript = {
   transcription_ms?: number
 }
 export const statuses: Status[] = ['NEW', 'ACCEPTED', 'PREPARING', 'READY', 'COMPLETED', 'CANCELLED']
+export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '')
 export const transitions: Record<Status, Status[]> = {
   NEW: ['ACCEPTED', 'CANCELLED'],
   ACCEPTED: ['PREPARING', 'CANCELLED'],
@@ -99,7 +102,7 @@ export class ApiError extends Error {
 export async function api<T>(url: string, options?: RequestInit): Promise<T> {
   let response: Response
   try {
-    response = await fetch('/api/v1' + url, {
+    response = await fetch(API_BASE_URL + '/api/v1' + url, {
       ...options,
       signal: options?.signal ?? AbortSignal.timeout(12000),
       headers: { ...(options?.body ? { 'Content-Type': 'application/json' } : {}), ...options?.headers },

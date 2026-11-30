@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: dineflow-demo-api
+    runtime: docker
+    plan: free
+    branch: deploy/hackathon-live
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      # This profile leaves IndicConformer out of the 512 MiB runtime.
+      # Whisper Base remains multilingual and handles English, Hindi and Kannada.
+      - key: DINEFLOW_RUNTIME_BASE
+        value: runtime
+      - key: STT_PROVIDER
+        value: local
+      - key: WHISPER_THREADS
+        value: "1"
+      - key: STT_TIMEOUT
+        value: "180"
+      - key: WHISPER_LANGUAGE_DIAGNOSTICS
+        value: "0"
+      - key: CORS_ORIGINS
+        sync: false

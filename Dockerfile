@@ -1,4 +1,5 @@
 ARG WHISPER_MODEL_VARIANT=base
+ARG DINEFLOW_RUNTIME_BASE=runtime-indic-bundled
 
 FROM --platform=$BUILDPLATFORM node:22.22.0-bookworm-slim AS frontend
 WORKDIR /src
@@ -40,8 +41,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends espeak-ng && rm
 ARG WHISPER_MODEL_VARIANT
 ENV WHISPER_MODEL_PATH=/models/ggml-${WHISPER_MODEL_VARIANT}.bin
 EXPOSE 3000
-HEALTHCHECK --interval=10s --timeout=4s --start-period=35s --retries=3 CMD ["python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:3000/health', timeout=3).close()"]
-CMD ["uvicorn","app.main:app","--host","0.0.0.0","--port","3000","--no-access-log"]
+HEALTHCHECK --interval=10s --timeout=4s --start-period=35s --retries=3 CMD ["python","-c","import os,urllib.request; urllib.request.urlopen('http://127.0.0.1:' + os.getenv('PORT', '3000') + '/health', timeout=3).close()"]
+CMD ["sh","-c","exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-3000} --no-access-log"]
 
 FROM runtime-core AS runtime
 COPY --from=frontend /src/dist /app/frontend
@@ -54,6 +55,8 @@ COPY --from=frontend /src/dist /app/frontend
 COPY backend/app /app/app
 USER dineflow
 
-FROM runtime-indic AS default
+FROM runtime-indic AS runtime-indic-bundled
 COPY --from=model-indic /indic-models /indic-models
 ENV INDIC_MODEL_DIR=/indic-models
+
+FROM ${DINEFLOW_RUNTIME_BASE} AS default

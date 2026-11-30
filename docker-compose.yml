@@ -7,10 +7,12 @@ services:
       target: ${DINEFLOW_BUILD_TARGET:-default}
       args:
         WHISPER_MODEL_VARIANT: ${WHISPER_MODEL_VARIANT:-base}
+        DINEFLOW_RUNTIME_BASE: ${DINEFLOW_RUNTIME_BASE:-runtime-indic-bundled}
     init: true
     ports:
       - "127.0.0.1:${DINEFLOW_PORT:-3000}:3000"
     environment:
+      PORT: 3000
       STT_PROVIDER: ${STT_PROVIDER:-local}
       WHISPER_THREADS: ${WHISPER_THREADS:-4}
       MAX_AUDIO_SECONDS: ${MAX_AUDIO_SECONDS:-30}

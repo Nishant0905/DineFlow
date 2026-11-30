@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ApiError, type Capability, type Lang, type LanguageMode, type Transcript } from './data'
+import { API_BASE_URL, ApiError, type Capability, type Lang, type LanguageMode, type Transcript } from './data'
 
 type SpeechResult = { isFinal: boolean; 0: { transcript: string; confidence: number } }
 type BrowserSpeech = {
@@ -40,7 +40,7 @@ function upload(
     data.append('language', mode)
     if (session) data.append('session_id', session)
     if (diagnostics) data.append('diagnostics', 'true')
-    xhr.open('POST', '/api/v1/speech/transcribe')
+    xhr.open('POST', API_BASE_URL + '/api/v1/speech/transcribe')
     xhr.responseType = 'json'
     xhr.timeout = 200_000
     xhr.upload.onprogress = (event) =>
@@ -183,7 +183,7 @@ export function useVoice(
       const request = new AbortController()
       audio.playbackRequest = request
       try {
-        const response = await fetch('/api/v1/speech/synthesize', {
+        const response = await fetch(API_BASE_URL + '/api/v1/speech/synthesize', {
           method: 'POST',
           signal: AbortSignal.any([request.signal, AbortSignal.timeout(5000)]),
           headers: { 'Content-Type': 'application/json' },

@@ -7,6 +7,7 @@ from uuid import UUID, uuid4
 from fastapi import APIRouter, FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse, Response
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -75,6 +76,10 @@ def create_app(settings=None, provider_factory=LocalWhisper, intent_provider=DEF
             await app.state.speech.close()
 
     app = FastAPI(title="DineFlow API", version="0.2.0", lifespan=lifespan)
+    if settings.cors_origins:
+        app.add_middleware(CORSMiddleware, allow_origins=list(settings.cors_origins),
+                           allow_methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+                           allow_headers=["Content-Type"])
     app.add_middleware(RequestLimit, audio_limit=audio_limit)
     api = APIRouter(prefix="/api/v1")
 
