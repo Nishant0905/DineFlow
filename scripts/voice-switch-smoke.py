@@ -7,6 +7,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.request import Request, urlopen
 
+import staffauth
+
 spec = importlib.util.spec_from_file_location("voice_eval", Path(__file__).with_name("voice-eval.py"))
 evaluation = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(evaluation)
@@ -29,7 +31,8 @@ turns = (
 
 def staff_request(base, path, status=None):
     data = json.dumps({"status": status}).encode() if status else None
-    request = Request(base + "/api/v1/orders" + path, data, {"Content-Type": "application/json"},
+    request = Request(base + "/api/v1/orders" + path, data,
+                      {"Content-Type": "application/json", **staffauth.headers(base)},
                       method="PATCH" if status else "GET")
     with urlopen(request, timeout=10) as response:
         return json.load(response)
@@ -46,9 +49,25 @@ def run(base, folder):
         speech = post(base, "/speech/transcribe", ("auto", path.read_bytes(), sid), multipart=True)
         report = {key: value for key, value in speech.items() if key != "confirmation_receipt"}
         print(json.dumps({"turn": index, "request": prompt, "speech": report}, ensure_ascii=False), flush=True)
-        assert not speech.get("needs_review") and speech.get("language") == locale, report
+        if intent == "CONFIRM_ORDER":
+            # Default SPOKEN_DISPATCH=button: a spoken "yes" never places the order by itself (it is refused with
+            # an explanation, before or after the consent check). The customer then taps "Yes, confirm".
+            heard_ok = "transcript" in speech and not speech.get("code")
+            if heard_ok:
+                said = post(base, "/conversations/message", {
+                    "session_id": sid, "text": speech["transcript"], "source": "local",
+                    "spoken_language": speech["language"], "confirmation_receipt": speech.get("confirmation_receipt")})
+                assert said.get("code") in {"consent_needs_button", "uncertain_confirmation"} and not said.get("order"), said
+            else:
+                assert speech.get("code") == "consent_overlap", speech
+            assert {row["id"] for row in staff_request(base, "")} == original_orders  # Nothing placed by voice.
+            print(json.dumps({"turn": index, "spoken_consent": speech.get("code") or said.get("code"),
+                              "then": "button"}), flush=True)
+            speech = {"transcript": "Yes, confirm", "language": locale, "button": True}
+        else:
+            assert not speech.get("needs_review") and speech.get("language") == locale, report
         reply = post(base, "/conversations/message", {
-            "session_id": sid, "text": speech["transcript"], "source": "local",
+            "session_id": sid, "text": speech["transcript"], "source": "text" if speech.get("button") else "local",
             "spoken_language": speech["language"], "confirmation_receipt": speech.get("confirmation_receipt"),
         })
         assert reply.get("intent") == intent and reply.get("language") == locale, reply
@@ -58,7 +77,7 @@ def run(base, folder):
         if intent == "REQUEST_CONFIRMATION":
             assert {row["id"] for row in staff_request(base, "")} == original_orders
         if intent == "CONFIRM_ORDER":
-            assert speech.get("confirmation_receipt") and cart["order"] == customized, cart
+            assert cart["order"] == customized, cart
             order_id = reply["order"]["id"]
             assert {row["id"] for row in staff_request(base, "")} - original_orders == {order_id}
             ticket = staff_request(base, f"/{order_id}")

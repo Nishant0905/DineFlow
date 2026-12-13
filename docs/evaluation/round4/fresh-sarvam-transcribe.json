@@ -1,0 +1,471 @@
+[
+ {
+  "id": "e1",
+  "group": "indian-english",
+  "prompt": "Can you give me three idli and one medu vada please?",
+  "transcript": "Can you give me three idli and one medu vada please?",
+  "language": "en-IN",
+  "needs_review": false,
+  "provider": "sarvam",
+  "error": null,
+  "second_opinion": null,
+  "cart": [
+   [
+    "idli",
+    3,
+    ""
+   ],
+   [
+    "medu-vada",
+    1,
+    ""
+   ]
+  ],
+  "reply": "I've added 3 × Idli (2 pieces), 1 × Medu Vada. Your total is now ₹225.",
+  "passed": true,
+  "unintended_change": false,
+  "expected": [
+   [
+    "idli",
+    3,
+    ""
+   ],
+   [
+    "medu-vada",
+    1,
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "e2",
+  "group": "imperfect-english",
+  "prompt": "Two plate veg biryani, one lime soda also.",
+  "transcript": "Two plate veg biryani, one lime soda also.",
+  "language": "en-IN",
+  "needs_review": false,
+  "provider": "sarvam",
+  "error": null,
+  "second_opinion": null,
+  "cart": [],
+  "reply": "Would you like Paneer Tikka or Gobi Manchurian for lunch?",
+  "passed": false,
+  "unintended_change": false,
+  "expected": [
+   [
+    "lime-soda",
+    1,
+    ""
+   ],
+   [
+    "veg-biryani",
+    2,
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "e3",
+  "group": "negative",
+  "prompt": "No coffee for me, just one masala chai.",
+  "transcript": "No coffee for me, just one masala chai.",
+  "language": "en-IN",
+  "needs_review": false,
+  "provider": "sarvam",
+  "error": null,
+  "second_opinion": null,
+  "cart": [],
+  "reply": "Sorry, I didn't catch the dish. Could you say just the dish name?",
+  "passed": false,
+  "unintended_change": false,
+  "expected": [
+   [
+    "masala-chai",
+    1,
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "e4",
+  "group": "correction",
+  "prompt": "Actually I meant plain dosa, not masala.",
+  "transcript": "Actually I meant plain dosa, not masala.",
+  "language": "en-IN",
+  "needs_review": false,
+  "provider": "sarvam",
+  "error": null,
+  "second_opinion": null,
+  "cart": [
+   [
+    "plain-dosa",
+    1,
+    ""
+   ]
+  ],
+  "reply": "Sure, I've changed the Masala Dosa to 1 × Plain Dosa. Your total is now ₹90.",
+  "passed": true,
+  "unintended_change": false,
+  "expected": [
+   [
+    "plain-dosa",
+    1,
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "e5",
+  "group": "preparation",
+  "prompt": "Make both the coffees without sugar.",
+  "transcript": "Make both the coffees without sugar.",
+  "language": "en-IN",
+  "needs_review": false,
+  "provider": "sarvam",
+  "error": null,
+  "second_opinion": null,
+  "cart": [
+   [
+    "filter-coffee",
+    2,
+    "no_sugar"
+   ]
+  ],
+  "reply": "Done, I've made that change to Filter Coffee. Your total is now ₹100.",
+  "passed": true,
+  "unintended_change": false,
+  "expected": [
+   [
+    "filter-coffee",
+    2,
+    "no_sugar"
+   ]
+  ]
+ },
+ {
+  "id": "e6",
+  "group": "imperfect-english",
+  "prompt": "One more butter naan give.",
+  "transcript": "One more butter naan gift.",
+  "language": "en-IN",
+  "needs_review": false,
+  "provider": "sarvam",
+  "error": null,
+  "second_opinion": null,
+  "cart": [
+   [
+    "butter-naan",
+    2,
+    ""
+   ]
+  ],
+  "reply": "Done — added 1 × Butter Naan. Your total is now ₹90.",
+  "passed": true,
+  "unintended_change": false,
+  "expected": [
+   [
+    "butter-naan",
+    2,
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "h1",
+  "group": "hindi-english",
+  "prompt": "मुझे three idli और एक medu vada दे दो।",
+  "transcript": "मुझे 3 इडली और 1 मेदु वडा दे दो।",
+  "language": "hi-IN",
+  "needs_review": false,
+  "provider": "sarvam",
+  "error": null,
+  "second_opinion": null,
+  "cart": [
+   [
+    "idli",
+    3,
+    ""
+   ],
+   [
+    "medu-vada",
+    1,
+    ""
+   ]
+  ],
+  "reply": "3 × इडली, 1 × मेदु वडा जोड़ दिए। कुल ₹225 है।",
+  "passed": true,
+  "unintended_change": false,
+  "expected": [
+   [
+    "idli",
+    3,
+    ""
+   ],
+   [
+    "medu-vada",
+    1,
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "h2",
+  "group": "negative",
+  "prompt": "masala chai नहीं चाहिए, एक lime soda दे दो।",
+  "transcript": "मसाला चाय नहीं चाहिए, एक लाइम सोड दे दो।",
+  "language": "hi-IN",
+  "needs_review": false,
+  "provider": "sarvam",
+  "error": null,
+  "second_opinion": null,
+  "cart": [],
+  "reply": "ठीक है, मसाला चाय नहीं।",
+  "passed": false,
+  "unintended_change": false,
+  "expected": [
+   [
+    "lime-soda",
+    1,
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "h3",
+  "group": "preparation",
+  "prompt": "paneer tikka कम spicy बना देना।",
+  "transcript": "पनीर टिक्का कम स्पेसी बना देना।",
+  "language": "hi-IN",
+  "needs_review": false,
+  "provider": "sarvam",
+  "error": null,
+  "second_opinion": null,
+  "cart": [
+   [
+    "paneer-tikka",
+    2,
+    ""
+   ]
+  ],
+  "reply": "1 × पनीर टिक्का जोड़ दिए। कुल ₹360 है।",
+  "passed": false,
+  "unintended_change": true,
+  "expected": [
+   [
+    "paneer-tikka",
+    1,
+    "mild"
+   ]
+  ]
+ },
+ {
+  "id": "h4",
+  "group": "correction",
+  "prompt": "masala dosa की जगह rava dosa कर दो।",
+  "transcript": "मसाला दोसा की जगह रायव दोसा कर दो।",
+  "language": "hi-IN",
+  "needs_review": false,
+  "provider": "sarvam",
+  "error": null,
+  "second_opinion": null,
+  "cart": [
+   [
+    "masala-dosa",
+    1,
+    ""
+   ]
+  ],
+  "reply": "ठीक है, ऑर्डर पहले जैसा ही है। कुल ₹120 है।",
+  "passed": false,
+  "unintended_change": false,
+  "expected": [
+   [
+    "rava-dosa",
+    1,
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "k1",
+  "group": "kannada-english",
+  "prompt": "ನನಗೆ three idli ಮತ್ತು ಒಂದು medu vada ಬೇಕು.",
+  "transcript": "ನನಗೆ 3 ಇಡ್ಲಿ ಮತ್ತು 1 ಮೆದು ವಡ ಬೇಕು.",
+  "language": "kn-IN",
+  "needs_review": false,
+  "provider": "sarvam",
+  "error": null,
+  "second_opinion": null,
+  "cart": [
+   [
+    "idli",
+    3,
+    ""
+   ],
+   [
+    "medu-vada",
+    1,
+    ""
+   ]
+  ],
+  "reply": "3 × ಇಡ್ಲಿ, 1 × ಮೆದು ವಡೆ ಸೇರಿಸಿದೆ. ಒಟ್ಟು ₹225.",
+  "passed": true,
+  "unintended_change": false,
+  "expected": [
+   [
+    "idli",
+    3,
+    ""
+   ],
+   [
+    "medu-vada",
+    1,
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "k2",
+  "group": "negative",
+  "prompt": "coffee ಬೇಡ, ಒಂದು masala chai ಕೊಡಿ.",
+  "transcript": "ಕಾಫಿ ಬೇಡ, ಒಂದು ಮ್ಯಾಸಾಲೊ ಚೇ ಕೊಡಿ.",
+  "language": "kn-IN",
+  "needs_review": false,
+  "provider": "sarvam",
+  "error": null,
+  "second_opinion": null,
+  "cart": [],
+  "reply": "ಸರಿ, ಫಿಲ್ಟರ್ ಕಾಫಿ ಬೇಡ.",
+  "passed": false,
+  "unintended_change": false,
+  "expected": [
+   [
+    "masala-chai",
+    1,
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "k3",
+  "group": "preparation",
+  "prompt": "ಎರಡು coffee sugar ಇಲ್ಲದೆ ಮಾಡಿ.",
+  "transcript": "2 ಕಾಫಿ ಶುಗರ್ ಇಲ್ಲದೆ ಮಾಡಿ.",
+  "language": "kn-IN",
+  "needs_review": false,
+  "provider": "sarvam",
+  "error": null,
+  "second_opinion": null,
+  "cart": [
+   [
+    "filter-coffee",
+    2,
+    ""
+   ]
+  ],
+  "reply": "2 × ಫಿಲ್ಟರ್ ಕಾಫಿ ಮಾಡಲಾ?",
+  "passed": false,
+  "unintended_change": false,
+  "expected": [
+   [
+    "filter-coffee",
+    2,
+    "no_sugar"
+   ]
+  ]
+ },
+ {
+  "id": "k4",
+  "group": "quantity",
+  "prompt": "gulab jamun ಎರಡು ಮಾಡಿ.",
+  "transcript": "ಬೋಯೋಲುಬ್ ಜಾಮೂನ್ 2 ಮಾಡಿ.",
+  "language": "kn-IN",
+  "needs_review": false,
+  "provider": "sarvam",
+  "error": null,
+  "second_opinion": null,
+  "cart": [
+   [
+    "gulab-jamun",
+    1,
+    ""
+   ]
+  ],
+  "reply": "2 × ಗುಲಾಬ್ ಜಾಮೂನ್ ಸೇರಿಸಲಾ?",
+  "passed": false,
+  "unintended_change": false,
+  "expected": [
+   [
+    "gulab-jamun",
+    2,
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "t1",
+  "group": "tamil",
+  "prompt": "இரண்டு மசாலா தோசை வேண்டும்.",
+  "transcript": null,
+  "language": null,
+  "needs_review": null,
+  "provider": null,
+  "error": "uncertain_language",
+  "second_opinion": null
+ },
+ {
+  "id": "t2",
+  "group": "tamil",
+  "prompt": "காபி வேண்டாம், ஒரு டீ கொடுங்கள்.",
+  "transcript": null,
+  "language": null,
+  "needs_review": null,
+  "provider": null,
+  "error": "uncertain_language",
+  "second_opinion": null
+ },
+ {
+  "id": "t3",
+  "group": "tamil",
+  "prompt": "என்ன சாப்பிட இருக்கிறது?",
+  "transcript": null,
+  "language": null,
+  "needs_review": null,
+  "provider": null,
+  "error": "uncertain_language",
+  "second_opinion": null
+ },
+ {
+  "id": "g1",
+  "group": "telugu",
+  "prompt": "రెండు ఇడ్లీ కావాలి.",
+  "transcript": null,
+  "language": null,
+  "needs_review": null,
+  "provider": null,
+  "error": "uncertain_language",
+  "second_opinion": null
+ },
+ {
+  "id": "g2",
+  "group": "telugu",
+  "prompt": "కాఫీ వద్దు, ఒక టీ ఇవ్వండి.",
+  "transcript": null,
+  "language": null,
+  "needs_review": null,
+  "provider": null,
+  "error": "uncertain_language",
+  "second_opinion": null
+ },
+ {
+  "id": "g3",
+  "group": "telugu",
+  "prompt": "ఏమి తినడానికి ఉంది?",
+  "transcript": null,
+  "language": null,
+  "needs_review": null,
+  "provider": null,
+  "error": "uncertain_language",
+  "second_opinion": null
+ }
+]

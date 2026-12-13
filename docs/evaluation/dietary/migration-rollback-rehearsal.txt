@@ -1,0 +1,20 @@
+== candidate creates
+allergy order: DF-0004
+completed noted order: DF-0005 no_yogurt|no_dairy|intolerance:lactose
+open cart: ['no_sugar', 'ask:extra_sugar']
+== down (expect refusal)
+Refused: finish or cancel these open orders first (allergy verification or dietary notes that f479c6a cannot show): DF-0004
+exit 1
+== verify pending, then down
+verified and completed DF-0004
+open orders with allergy checks: 0; open orders with newer notes: 0; order lines to set aside: 2; open cart lines to simplify: 1
+2 order line note(s) set aside; 1 open cart(s) simplified and to be reviewed again
+integrity ok fk []
+== f479c6a on rolled-back db
+menu 18 dishes; orders listed 5; new order DF-0006; notes shown: ['']
+kitchen page 503 admin menu 200
+== up, candidate again
+2 order line note(s) restored
+menu 18 dishes; orders listed 6; new order DF-0007; notes shown: ['', 'ask:no_peanuts|allergy:peanuts|allergy_check:peanuts', 'mild', 'no_yogurt|no_dairy|intolerance:lactose']
+kitchen page 503 admin menu 200
+integrity ok fk []

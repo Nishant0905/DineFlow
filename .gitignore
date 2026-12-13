@@ -41,3 +41,6 @@ playwright-report/
 *.pth
 *.tflite
 *.partial
+
+# Local English voice comparison page (WAV samples; regenerate with scripts/tts-sample.py). Never committed.
+voice-comparison/

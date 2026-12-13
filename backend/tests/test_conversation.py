@@ -42,6 +42,8 @@ def test_combined_filters_and_recommendation_reference(send):
     ("Ondu veg biryani kodi", "kn-IN", [("veg-biryani", 1)]),
     ("Add one filttr coffee", "en-IN", [("filter-coffee", 1)]),
     ("Veg Biryani", "en-IN", [("veg-biryani", 1)]),
+    ("I would like a masala dosa", "en-IN", [("masala-dosa", 1)]),
+    ("I would like two idlis", "en-IN", [("idli", 2)]),
 ])
 def test_add(send, text, lang, expected):
     result = send(text, lang)
@@ -57,8 +59,27 @@ def test_change_customization_remove_and_totals(send):
         ("masala-dosa", 1, ""), ("filter-coffee", 1, ""), ("masala-dosa", 1, "mild")]
     assert send("Change coffee quantity to 3")["cart"]["total_paise"] == 39000
     assert send("Remove coffee")["cart"]["total_paise"] == 24000
-    assert send("What is my total?")["assistant_message"] == "Your total is ₹240."
+    assert send("What is my total?")["assistant_message"] == "That comes to ₹240."
     assert send("clear my cart")["cart"]["items"] == []
+
+
+def test_unavailable_item_gets_a_natural_decline(client, send):
+    send("Give me one filter coffee")
+    client.patch("/api/v1/admin/menu/filter-coffee", json={"available": False})
+    assert send("Change coffee quantity to 2")["assistant_message"] == "Sorry, we don't have that today."
+
+
+def test_natural_reply_phrasing_names_the_actual_result(send):
+    added = send("Give me two masala dosas and one filter coffee")
+    assert added["assistant_message"] == "I've added 2 × Masala Dosa, 1 × Filter Coffee. Your total is now ₹290."
+    changed = send("Change coffee quantity to 3")
+    assert changed["assistant_message"] == "Sure, I've changed the quantity of Filter Coffee to 3. Your total is now ₹390."
+    modified = send("Make one dosa less spicy")
+    assert modified["assistant_message"] == "Done, I've made that change to Masala Dosa. Your total is now ₹390."
+    reduced = send("Remove one coffee")
+    assert reduced["assistant_message"].startswith("Sure, I've changed the quantity of Filter Coffee to 2.")
+    removed = send("Remove coffee")
+    assert removed["assistant_message"] == "I've removed Filter Coffee from your order. Your total is now ₹240."
 
 
 def test_previous_dish_reference_and_multiple_items(send):
@@ -86,6 +107,33 @@ def test_unavailable_and_atomic_add(client, send):
     assert client.patch("/api/v1/admin/menu/filter-coffee", json={"available": False}).status_code == 200
     assert not send("Give me idli and filter coffee")["cart"]["items"]
     assert "Unavailable" in send("Is filter coffee available?")["assistant_message"]
+
+
+def test_unavailable_item_offers_a_genuinely_available_alternative(client, send):
+    assert client.patch("/api/v1/admin/menu/paneer-butter-masala", json={"available": False}).status_code == 200
+    reply = send("Give me paneer butter masala")
+    assert not reply["cart"]["items"]
+    assert "Paneer Tikka" in reply["assistant_message"]
+
+
+def test_unavailable_item_alternative_prefers_the_cheapest_same_primary_ingredient_match(client, send):
+    assert client.patch("/api/v1/admin/menu/veg-biryani", json={"available": False}).status_code == 200
+    reply = send("Give me veg biryani")
+    assert not reply["cart"]["items"]
+    # Idli, Masala Dosa, Plain Dosa and Chicken Biryani all list "rice" first, same as Veg
+    # Biryani; the cheapest of them, Idli, is offered.
+    assert "Idli" in reply["assistant_message"]
+
+
+def test_unavailable_item_with_no_available_alternative_at_all_stays_plain(client, send):
+    others = ("idli", "medu-vada", "plain-dosa", "rava-dosa", "paneer-tikka", "gobi-manchurian",
+             "chicken-tikka", "veg-biryani", "chicken-biryani", "paneer-butter-masala", "dal-tadka",
+             "butter-naan", "filter-coffee", "masala-chai", "lime-soda", "gulab-jamun", "kesari-bath")
+    for item_id in (*others, "masala-dosa"):
+        assert client.patch(f"/api/v1/admin/menu/{item_id}", json={"available": False}).status_code == 200
+    reply = send("Give me masala dosa")
+    assert not reply["cart"]["items"]
+    assert reply["assistant_message"] == "Sorry, we don't have that today."
 
 
 def test_allergy_uses_known_data(send):
@@ -224,11 +272,13 @@ def test_followups_are_grounded_and_keep_diet_budget_and_spice(send):
     assert all(i["vegetarian"] and i["price_paise"] < 20000 and "mild" in i["customizations"]
                for i in initial["recommended_items"])
     cheaper = send("Anything cheaper?")
-    assert len(cheaper["recommended_items"]) >= 2
-    assert all(i["price_paise"] < initial["recommended_items"][0]["price_paise"]
-               for i in cheaper["recommended_items"])
-    expected = cheaper["recommended_items"][1]["id"]
-    selected = send("I'll take the second one")
+    assert cheaper["recommended_items"]
+    assert all(i["price_paise"] < initial["recommended_items"][0]["price_paise"] and i["vegetarian"]
+               and "mild" in i["customizations"] for i in cheaper["recommended_items"])
+    # Round 3 suggests one or two dishes by default, so the follow-up may list a single cheaper dish.
+    index = min(1, len(cheaper["recommended_items"]) - 1)
+    expected = cheaper["recommended_items"][index]["id"]
+    selected = send(f"I'll take the {('first', 'second')[index]} one")
     assert selected["cart"]["items"][0]["item_id"] == expected
     assert send("Actually, make that three.")["cart"]["items"][0]["quantity"] == 3
     assert send("Add another one.")["cart"]["items"][0]["quantity"] == 4
@@ -278,12 +328,14 @@ def test_an_intent_provider_cannot_propose_consent_or_unlisted_actions(client, s
     from fastapi.testclient import TestClient
 
     from app.main import create_app
+    from conftest import authorize
 
     class Provider:
         def predict(self, text):
             return "CONFIRM_ORDER"
 
     with TestClient(create_app(settings, intent_provider=Provider())) as guarded:
+        authorize(guarded, settings)
         sid = guarded.post("/api/v1/sessions", json={}).json()["session_id"]
 
         def send(text):
@@ -310,7 +362,8 @@ def test_alternative_quantities_require_a_new_answer_before_mutation(send):
 
 
 def test_recommendation_references_do_not_cross_sessions(client, send):
-    assert len(send("What's your specialty?")["recommended_items"]) == 3
+    # Round 3 response policy: one or two suggestions by default, not three (docs/RECOMMENDATIONS.md).
+    assert 1 <= len(send("What's your specialty?")["recommended_items"]) <= 2
     other = client.post("/api/v1/sessions", json={}).json()["session_id"]
     result = client.post("/api/v1/conversations/message", json={
         "session_id": other, "text": "I'll take the second one",

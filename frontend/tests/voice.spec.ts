@@ -43,6 +43,8 @@ test('microphone diagnostics and hands-free are hidden until opted in', async ({
 
 test('experimental capture resumes after playback and stops on explicit cancel', async ({ page }) => {
   test.skip(!audio, 'Set DINEFLOW_TEST_AUDIO to a spoken WAV with a quiet tail.')
+  // The server voice is primary; refusing it here makes the (mocked, controllable) browser fallback speak.
+  await page.route('**/speech/synthesize', (route) => route.fulfill({ status: 503 }))
   await page.addInitScript(() => {
     localStorage.removeItem('dineflow-mute')
     speechSynthesis.getVoices = () => [{ lang: 'en-IN', localService: true }] as SpeechSynthesisVoice[]

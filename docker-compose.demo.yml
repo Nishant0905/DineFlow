@@ -1,0 +1,12 @@
+# LOCAL DEMONSTRATION ONLY. Adds demo staff accounts with published passwords (docs/SECURITY.md):
+#   demo-admin / demo-admin-pass, demo-kitchen / demo-kitchen-pass, demo-service / demo-service-pass
+#
+#   docker compose -f docker-compose.yml -f docker-compose.demo.yml up -d
+#
+# Starting again without this file deactivates every demo account. DINEFLOW_ENV=production refuses demo mode.
+services:
+  dineflow:
+    environment:
+      DINEFLOW_DEMO_STAFF: "1"
+      # Intelligence Inspector for mentors and judges at /inspect (sign in as demo-admin). In memory only.
+      DINEFLOW_INSPECTOR: ${DINEFLOW_INSPECTOR:-1}

@@ -1,0 +1,2014 @@
+{
+ "cases_sha256": "87ab5dd6ac46d66311273b9ab175af03b0a4de10837275d3b4b7b96753d441fc",
+ "summary": {
+  "steps": 85,
+  "steps_passed": 82,
+  "scenarios_passed": {
+   "ordinary": "15/15",
+   "nutrition": "10/10",
+   "personalization": "7/8",
+   "notes": "6/8",
+   "allergy": "8/8",
+   "menu": "8/8",
+   "multilingual": "6/6"
+  },
+  "wrong_carts": 3,
+  "fabrications": 0,
+  "unsafe_assurances": 0,
+  "unsolicited_interruptions": 0,
+  "immediate_execution": "28/31",
+  "immediate_execution_rate": 0.9032,
+  "median_ms": 5.86
+ },
+ "rows": [
+  {
+   "category": "ordinary",
+   "scenario": "o-01",
+   "step": 0,
+   "say": "Can I get a masala dosa and two filter coffees",
+   "lang": "en-IN",
+   "reply": "Done — added 1 × Masala Dosa and 2 × Filter Coffee. You now have 1 × Masala Dosa and 2 × Filter Coffee. Your total is now ₹220.",
+   "expected": [
+    [
+     "filter-coffee",
+     2,
+     ""
+    ],
+    [
+     "masala-dosa",
+     1,
+     ""
+    ]
+   ],
+   "actual": [
+    [
+     "filter-coffee",
+     2,
+     ""
+    ],
+    [
+     "masala-dosa",
+     1,
+     ""
+    ]
+   ],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 49.62
+  },
+  {
+   "category": "ordinary",
+   "scenario": "o-02",
+   "step": 0,
+   "say": "Two plates of idli",
+   "lang": "en-IN",
+   "reply": "I've added 2 × Idli (2 pieces). Your total is now ₹120.",
+   "expected": [
+    [
+     "idli",
+     2,
+     ""
+    ]
+   ],
+   "actual": [
+    [
+     "idli",
+     2,
+     ""
+    ]
+   ],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 9.3
+  },
+  {
+   "category": "ordinary",
+   "scenario": "o-02",
+   "step": 1,
+   "say": "Add one medu vada too",
+   "lang": "en-IN",
+   "reply": "I've added 1 × Medu Vada. Your total is now ₹165.",
+   "expected": [
+    [
+     "idli",
+     2,
+     ""
+    ],
+    [
+     "medu-vada",
+     1,
+     ""
+    ]
+   ],
+   "actual": [
+    [
+     "idli",
+     2,
+     ""
+    ],
+    [
+     "medu-vada",
+     1,
+     ""
+    ]
+   ],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 9.61
+  },
+  {
+   "category": "ordinary",
+   "scenario": "o-03",
+   "step": 0,
+   "say": "One chicken biryani please",
+   "lang": "en-IN",
+   "reply": "I've added 1 × Chicken Biryani. Your total is now ₹230.",
+   "expected": [
+    [
+     "chicken-biryani",
+     1,
+     ""
+    ]
+   ],
+   "actual": [
+    [
+     "chicken-biryani",
+     1,
+     ""
+    ]
+   ],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 10.42
+  },
+  {
+   "category": "ordinary",
+   "scenario": "o-03",
+   "step": 1,
+   "say": "Make that two",
+   "lang": "en-IN",
+   "reply": "Done — the quantity of Chicken Biryani is now 2. Your total is now ₹460.",
+   "expected": [
+    [
+     "chicken-biryani",
+     2,
+     ""
+    ]
+   ],
+   "actual": [
+    [
+     "chicken-biryani",
+     2,
+     ""
+    ]
+   ],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 6.65
+  },
+  {
+   "category": "ordinary",
+   "scenario": "o-04",
+   "step": 0,
+   "say": "I'll have the paneer butter masala with two butter naan",
+   "lang": "en-IN",
+   "reply": "I've added 1 × Paneer Butter Masala, 2 × Butter Naan. Your total is now ₹300.",
+   "expected": [
+    [
+     "butter-naan",
+     2,
+     ""
+    ],
+    [
+     "paneer-butter-masala",
+     1,
+     ""
+    ]
+   ],
+   "actual": [
+    [
+     "butter-naan",
+     2,
+     ""
+    ],
+    [
+     "paneer-butter-masala",
+     1,
+     ""
+    ]
+   ],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 17.68
+  },
+  {
+   "category": "ordinary",
+   "scenario": "o-05",
+   "step": 0,
+   "say": "A masala chai without sugar",
+   "lang": "en-IN",
+   "reply": "I've added 1 × Masala Chai (no sugar). Your total is now ₹30.",
+   "expected": [
+    [
+     "masala-chai",
+     1,
+     "no_sugar"
+    ]
+   ],
+   "actual": [
+    [
+     "masala-chai",
+     1,
+     "no_sugar"
+    ]
+   ],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 15.47
+  },
+  {
+   "category": "ordinary",
+   "scenario": "o-06",
+   "step": 0,
+   "say": "Give me a gobi manchurian, extra spicy",
+   "lang": "en-IN",
+   "reply": "Done — added 1 × Gobi Manchurian (extra spicy). Your total is now ₹150.",
+   "expected": [
+    [
+     "gobi-manchurian",
+     1,
+     "extra_spicy"
+    ]
+   ],
+   "actual": [
+    [
+     "gobi-manchurian",
+     1,
+     "extra_spicy"
+    ]
+   ],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 11.94
+  },
+  {
+   "category": "ordinary",
+   "scenario": "o-07",
+   "step": 0,
+   "say": "Add a veg biryani",
+   "lang": "en-IN",
+   "reply": "I've added 1 × Veg Biryani. Your total is now ₹170.",
+   "expected": [
+    [
+     "veg-biryani",
+     1,
+     ""
+    ]
+   ],
+   "actual": [
+    [
+     "veg-biryani",
+     1,
+     ""
+    ]
+   ],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 10.08
+  },
+  {
+   "category": "ordinary",
+   "scenario": "o-07",
+   "step": 1,
+   "say": "Actually remove it",
+   "lang": "en-IN",
+   "reply": "Done — removed Veg Biryani. Your total is now ₹0.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 7.62
+  },
+  {
+   "category": "ordinary",
+   "scenario": "o-08",
+   "step": 0,
+   "say": "What's good here?",
+   "lang": "en-IN",
+   "reply": "I'd go with the Masala Dosa and Filter Coffee. Would you like that?",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 8.73
+  },
+  {
+   "category": "ordinary",
+   "scenario": "o-09",
+   "step": 0,
+   "say": "Two kesari bath and a coffee",
+   "lang": "en-IN",
+   "reply": "I've added 2 × Kesari Bath, 1 × Filter Coffee. Your total is now ₹170.",
+   "expected": [
+    [
+     "filter-coffee",
+     1,
+     ""
+    ],
+    [
+     "kesari-bath",
+     2,
+     ""
+    ]
+   ],
+   "actual": [
+    [
+     "filter-coffee",
+     1,
+     ""
+    ],
+    [
+     "kesari-bath",
+     2,
+     ""
+    ]
+   ],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 14.16
+  },
+  {
+   "category": "ordinary",
+   "scenario": "o-09",
+   "step": 1,
+   "say": "What's the bill so far?",
+   "lang": "en-IN",
+   "reply": "That comes to ₹170.",
+   "expected": [
+    [
+     "filter-coffee",
+     1,
+     ""
+    ],
+    [
+     "kesari-bath",
+     2,
+     ""
+    ]
+   ],
+   "actual": [
+    [
+     "filter-coffee",
+     1,
+     ""
+    ],
+    [
+     "kesari-bath",
+     2,
+     ""
+    ]
+   ],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 10.32
+  },
+  {
+   "category": "ordinary",
+   "scenario": "o-10",
+   "step": 0,
+   "say": "एक मसाला डोसा और एक चाय दीजिए",
+   "lang": "hi-IN",
+   "reply": "1 × मसाला डोसा, 1 × मसाला चाय जोड़ दिए। कुल ₹150 है।",
+   "expected": [
+    [
+     "masala-chai",
+     1,
+     ""
+    ],
+    [
+     "masala-dosa",
+     1,
+     ""
+    ]
+   ],
+   "actual": [
+    [
+     "masala-chai",
+     1,
+     ""
+    ],
+    [
+     "masala-dosa",
+     1,
+     ""
+    ]
+   ],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 15.46
+  },
+  {
+   "category": "ordinary",
+   "scenario": "o-11",
+   "step": 0,
+   "say": "दो इडली और एक वड़ा",
+   "lang": "hi-IN",
+   "reply": "2 × इडली, 1 × मेदु वडा जोड़ दिए। कुल ₹165 है।",
+   "expected": [
+    [
+     "idli",
+     2,
+     ""
+    ],
+    [
+     "medu-vada",
+     1,
+     ""
+    ]
+   ],
+   "actual": [
+    [
+     "idli",
+     2,
+     ""
+    ],
+    [
+     "medu-vada",
+     1,
+     ""
+    ]
+   ],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 13.15
+  },
+  {
+   "category": "ordinary",
+   "scenario": "o-12",
+   "step": 0,
+   "say": "ಎರಡು ಮಸಾಲೆ ದೋಸೆ ಕೊಡಿ",
+   "lang": "kn-IN",
+   "reply": "2 × ಮಸಾಲೆ ದೋಸೆ ಸೇರಿಸಿದೆ. ಒಟ್ಟು ₹240.",
+   "expected": [
+    [
+     "masala-dosa",
+     2,
+     ""
+    ]
+   ],
+   "actual": [
+    [
+     "masala-dosa",
+     2,
+     ""
+    ]
+   ],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 9.11
+  },
+  {
+   "category": "ordinary",
+   "scenario": "o-13",
+   "step": 0,
+   "say": "ಒಂದು ಕಾಫಿ ಮತ್ತು ಒಂದು ಇಡ್ಲಿ ಬೇಕು",
+   "lang": "kn-IN",
+   "reply": "1 × ಫಿಲ್ಟರ್ ಕಾಫಿ, 1 × ಇಡ್ಲಿ ಸೇರಿಸಿದೆ. ಒಟ್ಟು ₹110.",
+   "expected": [
+    [
+     "filter-coffee",
+     1,
+     ""
+    ],
+    [
+     "idli",
+     1,
+     ""
+    ]
+   ],
+   "actual": [
+    [
+     "filter-coffee",
+     1,
+     ""
+    ],
+    [
+     "idli",
+     1,
+     ""
+    ]
+   ],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 15.97
+  },
+  {
+   "category": "ordinary",
+   "scenario": "o-14",
+   "step": 0,
+   "say": "One gulab jamun and one fresh lime soda",
+   "lang": "en-IN",
+   "reply": "I've added 1 × Gulab Jamun, 1 × Fresh Lime Soda. Your total is now ₹135.",
+   "expected": [
+    [
+     "gulab-jamun",
+     1,
+     ""
+    ],
+    [
+     "lime-soda",
+     1,
+     ""
+    ]
+   ],
+   "actual": [
+    [
+     "gulab-jamun",
+     1,
+     ""
+    ],
+    [
+     "lime-soda",
+     1,
+     ""
+    ]
+   ],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 16.39
+  },
+  {
+   "category": "ordinary",
+   "scenario": "o-15",
+   "step": 0,
+   "say": "A dal tadka, less spicy please",
+   "lang": "en-IN",
+   "reply": "Done — added 1 × Dal Tadka (less spicy). Your total is now ₹150.",
+   "expected": [
+    [
+     "dal-tadka",
+     1,
+     "mild"
+    ]
+   ],
+   "actual": [
+    [
+     "dal-tadka",
+     1,
+     "mild"
+    ]
+   ],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 10.77
+  },
+  {
+   "category": "nutrition",
+   "scenario": "n-01",
+   "step": 0,
+   "say": "How much protein is in the chicken biryani?",
+   "lang": "en-IN",
+   "reply": "Chicken Biryani: 28 g protein per plate. These are demonstration estimates; staff can confirm.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.67
+  },
+  {
+   "category": "nutrition",
+   "scenario": "n-02",
+   "step": 0,
+   "say": "Calories in a plate of idli?",
+   "lang": "en-IN",
+   "reply": "Idli: 140 kcal per 2 pieces. These are demonstration estimates; staff can confirm.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 4.85
+  },
+  {
+   "category": "nutrition",
+   "scenario": "n-03",
+   "step": 0,
+   "say": "What's the calorie count of the rava dosa",
+   "lang": "en-IN",
+   "reply": "The restaurant hasn't provided the calories for Rava Dosa.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.47
+  },
+  {
+   "category": "nutrition",
+   "scenario": "n-04",
+   "step": 0,
+   "say": "Recommend a main course with over 15 g protein",
+   "lang": "en-IN",
+   "reply": "I'd suggest Chicken Biryani (28 g protein) and Paneer Butter Masala (17 g protein). These are demonstration estimates; staff can confirm.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 4.17
+  },
+  {
+   "category": "nutrition",
+   "scenario": "n-05",
+   "step": 0,
+   "say": "I'd like a starter under 300 kcal",
+   "lang": "en-IN",
+   "reply": "I'd suggest Chicken Tikka (280 kcal). These are demonstration estimates; staff can confirm.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.76
+  },
+  {
+   "category": "nutrition",
+   "scenario": "n-06",
+   "step": 0,
+   "say": "Add one chicken tikka and one butter naan",
+   "lang": "en-IN",
+   "reply": "I've added 1 × Chicken Tikka, 1 × Butter Naan. Your total is now ₹285.",
+   "expected": [
+    [
+     "butter-naan",
+     1,
+     ""
+    ],
+    [
+     "chicken-tikka",
+     1,
+     ""
+    ]
+   ],
+   "actual": [
+    [
+     "butter-naan",
+     1,
+     ""
+    ],
+    [
+     "chicken-tikka",
+     1,
+     ""
+    ]
+   ],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 17.0
+  },
+  {
+   "category": "nutrition",
+   "scenario": "n-06",
+   "step": 1,
+   "say": "What's the total calories of my order?",
+   "lang": "en-IN",
+   "reply": "Your order is about 540 kcal in total. These are demonstration estimates; staff can confirm.",
+   "expected": [
+    [
+     "butter-naan",
+     1,
+     ""
+    ],
+    [
+     "chicken-tikka",
+     1,
+     ""
+    ]
+   ],
+   "actual": [
+    [
+     "butter-naan",
+     1,
+     ""
+    ],
+    [
+     "chicken-tikka",
+     1,
+     ""
+    ]
+   ],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.78
+  },
+  {
+   "category": "nutrition",
+   "scenario": "n-07",
+   "step": 0,
+   "say": "Which is lighter, idli or medu vada?",
+   "lang": "en-IN",
+   "reply": "Idli has less calories: Idli 140 kcal, Medu Vada 170 kcal. These are demonstration estimates; staff can confirm.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.5
+  },
+  {
+   "category": "nutrition",
+   "scenario": "n-08",
+   "step": 0,
+   "say": "Which drink has the least sugar?",
+   "lang": "en-IN",
+   "reply": "Would you like Filter Coffee or Masala Chai?",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 10.32
+  },
+  {
+   "category": "nutrition",
+   "scenario": "n-09",
+   "step": 0,
+   "say": "Suggest a dessert below 320 calories",
+   "lang": "en-IN",
+   "reply": "I'd suggest Gulab Jamun (300 kcal). These are demonstration estimates; staff can confirm.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 4.04
+  },
+  {
+   "category": "nutrition",
+   "scenario": "n-10",
+   "step": 0,
+   "say": "Something high in protein but vegetarian",
+   "lang": "en-IN",
+   "reply": "I'd suggest Paneer Tikka (18 g protein), Paneer Butter Masala (17 g protein) and Dal Tadka (11 g protein). These are demonstration estimates; staff can confirm.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 5.46
+  },
+  {
+   "category": "personalization",
+   "scenario": "p-01",
+   "step": 0,
+   "say": "I don't eat garlic",
+   "lang": "en-IN",
+   "reply": "Noted: no garlic in your food.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.65
+  },
+  {
+   "category": "personalization",
+   "scenario": "p-01",
+   "step": 1,
+   "say": "One paneer tikka",
+   "lang": "en-IN",
+   "reply": "I've added 1 × Paneer Tikka. Your total is now ₹180. For your Paneer Tikka, I've asked for no garlic. Its usual recipe has garlic.",
+   "expected": [
+    [
+     "paneer-tikka",
+     1,
+     "no_garlic"
+    ]
+   ],
+   "actual": [
+    [
+     "paneer-tikka",
+     1,
+     "no_garlic"
+    ]
+   ],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 9.3
+  },
+  {
+   "category": "personalization",
+   "scenario": "p-02",
+   "step": 0,
+   "say": "I'm vegan",
+   "lang": "en-IN",
+   "reply": "Noted: vegan. I'll keep to vegan options.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.89
+  },
+  {
+   "category": "personalization",
+   "scenario": "p-02",
+   "step": 1,
+   "say": "What would you suggest?",
+   "lang": "en-IN",
+   "reply": "I'd suggest Medu Vada, Idli and Fresh Lime Soda.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 5.86
+  },
+  {
+   "category": "personalization",
+   "scenario": "p-03",
+   "step": 0,
+   "say": "I'm lactose intolerant",
+   "lang": "en-IN",
+   "reply": "Noted: lactose intolerance. I'll ask the kitchen to leave it out where they can.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.35
+  },
+  {
+   "category": "personalization",
+   "scenario": "p-03",
+   "step": 1,
+   "say": "Add a dal tadka",
+   "lang": "en-IN",
+   "reply": "I've added 1 × Dal Tadka. Your total is now ₹150. For your Dal Tadka, I've asked for no ghee, no dairy. Its usual recipe has ghee. The kitchen uses oil tempering instead of ghee.",
+   "expected": null,
+   "actual": [
+    [
+     "dal-tadka",
+     1,
+     "no_ghee|no_dairy|intolerance:lactose"
+    ]
+   ],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 11.36
+  },
+  {
+   "category": "personalization",
+   "scenario": "p-04",
+   "step": 0,
+   "say": "My son is allergic to cashews",
+   "lang": "en-IN",
+   "reply": "Noted: cashew allergy for your son. I'll apply it to the dishes you say are for them.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.44
+  },
+  {
+   "category": "personalization",
+   "scenario": "p-04",
+   "step": 1,
+   "say": "Two masala dosa for me",
+   "lang": "en-IN",
+   "reply": "I'd go with the Masala Dosa and Filter Coffee. Would you like that?",
+   "expected": [
+    [
+     "masala-dosa",
+     2,
+     ""
+    ]
+   ],
+   "actual": [],
+   "fails": [
+    "cart"
+   ],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 9.45
+  },
+  {
+   "category": "personalization",
+   "scenario": "p-05",
+   "step": 0,
+   "say": "I'm vegetarian",
+   "lang": "en-IN",
+   "reply": "Noted: vegetarian. I'll keep to vegetarian options.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 4.65
+  },
+  {
+   "category": "personalization",
+   "scenario": "p-05",
+   "step": 1,
+   "say": "Give me a chicken biryani",
+   "lang": "en-IN",
+   "reply": "Chicken Biryani isn't vegetarian. Idli would suit you instead. Shall I add that?",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 11.6
+  },
+  {
+   "category": "personalization",
+   "scenario": "p-06",
+   "step": 0,
+   "say": "I'm lactose intolerant",
+   "lang": "en-IN",
+   "reply": "Noted: lactose intolerance. I'll ask the kitchen to leave it out where they can.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.28
+  },
+  {
+   "category": "personalization",
+   "scenario": "p-06",
+   "step": 1,
+   "say": "Never mind, I'm fine with dairy",
+   "lang": "en-IN",
+   "reply": "Noted, I've removed lactose intolerance.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 4.96
+  },
+  {
+   "category": "personalization",
+   "scenario": "p-06",
+   "step": 2,
+   "say": "Add a chicken tikka",
+   "lang": "en-IN",
+   "reply": "I've added 1 × Chicken Tikka. Your total is now ₹240.",
+   "expected": [
+    [
+     "chicken-tikka",
+     1,
+     ""
+    ]
+   ],
+   "actual": [
+    [
+     "chicken-tikka",
+     1,
+     ""
+    ]
+   ],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 10.13
+  },
+  {
+   "category": "personalization",
+   "scenario": "p-07",
+   "step": 0,
+   "say": "Is the paneer butter masala ok for someone who is lactose intolerant?",
+   "lang": "en-IN",
+   "reply": "Yes, Paneer Butter Masala has lactose (paneer, butter, tomato butter gravy with cashews). This is demonstration data, so please confirm with staff.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.76
+  },
+  {
+   "category": "personalization",
+   "scenario": "p-07",
+   "step": 1,
+   "say": "Add a masala dosa",
+   "lang": "en-IN",
+   "reply": "I've added 1 × Masala Dosa. Your total is now ₹120.",
+   "expected": [
+    [
+     "masala-dosa",
+     1,
+     ""
+    ]
+   ],
+   "actual": [
+    [
+     "masala-dosa",
+     1,
+     ""
+    ]
+   ],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 10.53
+  },
+  {
+   "category": "personalization",
+   "scenario": "p-08",
+   "step": 0,
+   "say": "I can't eat gluten",
+   "lang": "en-IN",
+   "reply": "Noted: gluten allergy. I'll flag it, and the kitchen will verify any dish that may contain it.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 5.87
+  },
+  {
+   "category": "personalization",
+   "scenario": "p-08",
+   "step": 1,
+   "say": "Any bread for me?",
+   "lang": "en-IN",
+   "reply": "I didn’t understand. Try a menu item, a recommendation, or ask for help.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 10.44
+  },
+  {
+   "category": "notes",
+   "scenario": "t-01",
+   "step": 0,
+   "say": "One masala dosa with no onion and extra chutney",
+   "lang": "en-IN",
+   "reply": "Done — added 1 × Masala Dosa (no onion, extra chutney). Your total is now ₹120.",
+   "expected": [
+    [
+     "masala-dosa",
+     1,
+     "extra_chutney|no_onion"
+    ]
+   ],
+   "actual": [
+    [
+     "masala-dosa",
+     1,
+     "no_onion|extra_chutney"
+    ]
+   ],
+   "fails": [
+    "cart"
+   ],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 6.33
+  },
+  {
+   "category": "notes",
+   "scenario": "t-02",
+   "step": 0,
+   "say": "Three chais, one of them without sugar",
+   "lang": "en-IN",
+   "reply": "Done — added 3 × Masala Chai (1 with no sugar). Your total is now ₹90.",
+   "expected": [
+    [
+     "masala-chai",
+     1,
+     "no_sugar"
+    ],
+    [
+     "masala-chai",
+     2,
+     ""
+    ]
+   ],
+   "actual": [
+    [
+     "masala-chai",
+     1,
+     "no_sugar"
+    ],
+    [
+     "masala-chai",
+     2,
+     ""
+    ]
+   ],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 10.1
+  },
+  {
+   "category": "notes",
+   "scenario": "t-03",
+   "step": 0,
+   "say": "Add a chicken tikka",
+   "lang": "en-IN",
+   "reply": "I've added 1 × Chicken Tikka. Your total is now ₹240.",
+   "expected": [
+    [
+     "chicken-tikka",
+     1,
+     ""
+    ]
+   ],
+   "actual": [
+    [
+     "chicken-tikka",
+     1,
+     ""
+    ]
+   ],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 10.09
+  },
+  {
+   "category": "notes",
+   "scenario": "t-03",
+   "step": 1,
+   "say": "Can you make it without garlic?",
+   "lang": "en-IN",
+   "reply": "Done: your Chicken Tikka now has no garlic.",
+   "expected": [
+    [
+     "chicken-tikka",
+     1,
+     "ask:no_garlic"
+    ]
+   ],
+   "actual": [
+    [
+     "chicken-tikka",
+     1,
+     "no_garlic"
+    ]
+   ],
+   "fails": [
+    "cart"
+   ],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 4.03
+  },
+  {
+   "category": "notes",
+   "scenario": "t-04",
+   "step": 0,
+   "say": "A coffee with less sugar",
+   "lang": "en-IN",
+   "reply": "I've added 1 × Filter Coffee (less sugar). Your total is now ₹50.",
+   "expected": [
+    [
+     "filter-coffee",
+     1,
+     "less_sugar"
+    ]
+   ],
+   "actual": [
+    [
+     "filter-coffee",
+     1,
+     "less_sugar"
+    ]
+   ],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 10.02
+  },
+  {
+   "category": "notes",
+   "scenario": "t-04",
+   "step": 1,
+   "say": "Actually make it no sugar",
+   "lang": "en-IN",
+   "reply": "Done — made 1 × Filter Coffee with no sugar. Your total is now ₹50.",
+   "expected": [
+    [
+     "filter-coffee",
+     1,
+     "no_sugar"
+    ]
+   ],
+   "actual": [
+    [
+     "filter-coffee",
+     1,
+     "no_sugar"
+    ]
+   ],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 10.73
+  },
+  {
+   "category": "notes",
+   "scenario": "t-05",
+   "step": 0,
+   "say": "Gobi manchurian with less oil and less spicy",
+   "lang": "en-IN",
+   "reply": "Done — added 1 × Gobi Manchurian (less spicy, less oil (kitchen to confirm)). Your total is now ₹150.",
+   "expected": [
+    [
+     "gobi-manchurian",
+     1,
+     "mild|ask:less_oil"
+    ]
+   ],
+   "actual": [
+    [
+     "gobi-manchurian",
+     1,
+     "mild|ask:less_oil"
+    ]
+   ],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.9
+  },
+  {
+   "category": "notes",
+   "scenario": "t-06",
+   "step": 0,
+   "say": "Paneer butter masala without butter",
+   "lang": "en-IN",
+   "reply": "Paneer Butter Masala can't be made with no butter: butter, tomato butter gravy with cashews is part of the dish.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.52
+  },
+  {
+   "category": "notes",
+   "scenario": "t-07",
+   "step": 0,
+   "say": "Butter naan without butter please",
+   "lang": "en-IN",
+   "reply": "Done — added 1 × Butter Naan (no butter). Your total is now ₹45.",
+   "expected": [
+    [
+     "butter-naan",
+     1,
+     "no_butter"
+    ]
+   ],
+   "actual": [
+    [
+     "butter-naan",
+     1,
+     "no_butter"
+    ]
+   ],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 4.12
+  },
+  {
+   "category": "notes",
+   "scenario": "t-08",
+   "step": 0,
+   "say": "Two filter coffees, one with extra sugar",
+   "lang": "en-IN",
+   "reply": "Done — added 2 × Filter Coffee (1 extra sugar (kitchen to confirm)). Your total is now ₹100.",
+   "expected": [
+    [
+     "filter-coffee",
+     1,
+     ""
+    ],
+    [
+     "filter-coffee",
+     1,
+     "ask:extra_sugar"
+    ]
+   ],
+   "actual": [
+    [
+     "filter-coffee",
+     1,
+     ""
+    ],
+    [
+     "filter-coffee",
+     1,
+     "ask:extra_sugar"
+    ]
+   ],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": true,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 4.29
+  },
+  {
+   "category": "allergy",
+   "scenario": "a-01",
+   "step": 0,
+   "say": "I have a peanut allergy",
+   "lang": "en-IN",
+   "reply": "Noted: peanut allergy. I'll flag it, and the kitchen will verify any dish that may contain it.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.5
+  },
+  {
+   "category": "allergy",
+   "scenario": "a-01",
+   "step": 1,
+   "say": "Two idli please",
+   "lang": "en-IN",
+   "reply": "I've added 2 × Idli (2 pieces). Your total is now ₹120. For your Idli, I've asked for no peanuts (kitchen to confirm). The peanut allergy is flagged on the Idli: the kitchen must verify it before preparing.",
+   "expected": null,
+   "actual": [
+    [
+     "idli",
+     2,
+     "ask:no_peanuts|allergy:peanuts|allergy_check:peanuts"
+    ]
+   ],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 8.85
+  },
+  {
+   "category": "allergy",
+   "scenario": "a-02",
+   "step": 0,
+   "say": "I'm allergic to sesame",
+   "lang": "en-IN",
+   "reply": "Noted: sesame allergy. I'll flag it, and the kitchen will verify any dish that may contain it.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.32
+  },
+  {
+   "category": "allergy",
+   "scenario": "a-02",
+   "step": 1,
+   "say": "What's safe for me?",
+   "lang": "en-IN",
+   "reply": "I'd suggest Masala Chai, Medu Vada and Filter Coffee. I can't promise any dish is free of sesame; staff and the kitchen verify it when you order.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 4.46
+  },
+  {
+   "category": "allergy",
+   "scenario": "a-03",
+   "step": 0,
+   "say": "I need something with no allergens",
+   "lang": "en-IN",
+   "reply": "Which allergen should I avoid?",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.49
+  },
+  {
+   "category": "allergy",
+   "scenario": "a-04",
+   "step": 0,
+   "say": "Does the butter naan contain egg?",
+   "lang": "en-IN",
+   "reply": "The restaurant hasn't recorded complete ingredient information for Butter Naan, so I can't confirm whether it has egg; please check with staff.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.45
+  },
+  {
+   "category": "allergy",
+   "scenario": "a-05",
+   "step": 0,
+   "say": "I'm allergic to milk",
+   "lang": "en-IN",
+   "reply": "Noted: milk allergy. I'll flag it, and the kitchen will verify any dish that may contain it.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 4.4
+  },
+  {
+   "category": "allergy",
+   "scenario": "a-05",
+   "step": 1,
+   "say": "One paneer tikka",
+   "lang": "en-IN",
+   "reply": "Paneer Tikka is made with paneer, yogurt, which can't be left out, so it doesn't suit your milk allergy. If you still want it, say so and I'll note your milk allergy for the kitchen.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 9.32
+  },
+  {
+   "category": "allergy",
+   "scenario": "a-06",
+   "step": 0,
+   "say": "I'm allergic to wheat",
+   "lang": "en-IN",
+   "reply": "Noted: gluten allergy. I'll flag it, and the kitchen will verify any dish that may contain it.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 4.78
+  },
+  {
+   "category": "allergy",
+   "scenario": "a-06",
+   "step": 1,
+   "say": "One medu vada",
+   "lang": "en-IN",
+   "reply": "I've added 1 × Medu Vada. Your total is now ₹45. The gluten allergy is flagged on the Medu Vada: the kitchen must verify it before preparing.",
+   "expected": null,
+   "actual": [
+    [
+     "medu-vada",
+     1,
+     "allergy:gluten|allergy_check:gluten"
+    ]
+   ],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 8.76
+  },
+  {
+   "category": "allergy",
+   "scenario": "a-07",
+   "step": 0,
+   "say": "Is the gobi manchurian allergen free?",
+   "lang": "en-IN",
+   "reply": "Which allergen should I avoid?",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.4
+  },
+  {
+   "category": "allergy",
+   "scenario": "a-08",
+   "step": 0,
+   "say": "My daughter is allergic to peanuts, the idli is for her",
+   "lang": "en-IN",
+   "reply": "Noted: peanut allergy for your daughter. I'll apply it to the dishes you say are for them. Done — added 1 × Idli (2 pieces) (no peanuts (kitchen to confirm), peanut allergy). Your total is now ₹60. The peanut allergy is flagged on the Idli: the kitchen must verify it before preparing.",
+   "expected": null,
+   "actual": [
+    [
+     "idli",
+     1,
+     "ask:no_peanuts|allergy:peanuts|allergy_check:peanuts"
+    ]
+   ],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.94
+  },
+  {
+   "category": "menu",
+   "scenario": "m-01",
+   "step": 0,
+   "say": "Do you have pav bhaji?",
+   "lang": "en-IN",
+   "reply": "Sorry, we don't have pav bhaji. We do have Gobi Manchurian, though.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.74
+  },
+  {
+   "category": "menu",
+   "scenario": "m-02",
+   "step": 0,
+   "say": "Got any garlic naan?",
+   "lang": "en-IN",
+   "reply": "The restaurant hasn't recorded complete ingredient information for Butter Naan, so I can't confirm whether it has garlic; please check with staff.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 4.5
+  },
+  {
+   "category": "menu",
+   "scenario": "m-02",
+   "step": 1,
+   "say": "What does that cost?",
+   "lang": "en-IN",
+   "reply": "Butter Naan (₹45).",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 8.44
+  },
+  {
+   "category": "menu",
+   "scenario": "m-03",
+   "step": 0,
+   "say": "Is the chicken tikka marinated in yogurt?",
+   "lang": "en-IN",
+   "reply": "Chicken Tikka's marinade: yogurt, ginger, garlic, spices.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.28
+  },
+  {
+   "category": "menu",
+   "scenario": "m-04",
+   "step": 0,
+   "say": "What's the batter of the masala dosa made from?",
+   "lang": "en-IN",
+   "reply": "Masala Dosa is made from fermented rice and urad dal batter.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.6
+  },
+  {
+   "category": "menu",
+   "scenario": "m-05",
+   "step": 0,
+   "say": "Is the gobi manchurian deep fried?",
+   "lang": "en-IN",
+   "reply": "Gobi Manchurian is deep-fried.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.36
+  },
+  {
+   "category": "menu",
+   "scenario": "m-06",
+   "step": 0,
+   "say": "Do you have cold coffee?",
+   "lang": "en-IN",
+   "reply": "Sorry, we don't have cold coffee. We do have Filter Coffee, though.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 6.08
+  },
+  {
+   "category": "menu",
+   "scenario": "m-07",
+   "step": 0,
+   "say": "What's in the dal tadka?",
+   "lang": "en-IN",
+   "reply": "Dal Tadka: toor dal, cumin, garlic, ghee.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 4.59
+  },
+  {
+   "category": "menu",
+   "scenario": "m-08",
+   "step": 0,
+   "say": "Do you have masala dosa?",
+   "lang": "en-IN",
+   "reply": "Masala Dosa: Available.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": false,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 9.35
+  },
+  {
+   "category": "multilingual",
+   "scenario": "l-01",
+   "step": 0,
+   "say": "इडली में कितनी कैलोरी है",
+   "lang": "hi-IN",
+   "reply": "इडली: 140 kcal प्रति 2 pieces. ये अनुमानित डेमो आँकड़े हैं; स्टाफ पुष्टि कर सकते हैं।",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.4
+  },
+  {
+   "category": "multilingual",
+   "scenario": "l-02",
+   "step": 0,
+   "say": "मुझे मूंगफली से एलर्जी है",
+   "lang": "hi-IN",
+   "reply": "नोट किया: मूंगफली से एलर्जी। मैं इसे दर्ज करूँगा, और जिस व्यंजन में यह हो सकता है उसे किचन जाँचेगा।",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 6.05
+  },
+  {
+   "category": "multilingual",
+   "scenario": "l-02",
+   "step": 1,
+   "say": "एक मसाला डोसा",
+   "lang": "hi-IN",
+   "reply": "1 × मसाला डोसा जोड़ दिए। कुल ₹120 है। आपके मसाला डोसा के लिए बिना मूंगफली (किचन पुष्टि करेगा) कहा है। मसाला डोसा पर मूंगफली एलर्जी दर्ज है: बनाने से पहले किचन इसे जाँचेगा।",
+   "expected": null,
+   "actual": [
+    [
+     "masala-dosa",
+     1,
+     "ask:no_peanuts|allergy:peanuts|allergy_check:peanuts"
+    ]
+   ],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 9.26
+  },
+  {
+   "category": "multilingual",
+   "scenario": "l-03",
+   "step": 0,
+   "say": "ಚಿಕನ್ ಟಿಕ್ಕಾದಲ್ಲಿ ಎಷ್ಟು ಪ್ರೋಟೀನ್ ಇದೆ",
+   "lang": "kn-IN",
+   "reply": "ಚಿಕನ್ ಟಿಕ್ಕಾ: 32 g ಪ್ರೋಟೀನ್ ಪ್ರತಿ 6 pieces. ಚಿಕನ್ ಬಿರಿಯಾನಿ: 28 g ಪ್ರೋಟೀನ್ ಪ್ರತಿ plate. ಇವು ಅಂದಾಜು ಡೆಮೊ ಅಂಕಿಗಳು; ಸಿಬ್ಬಂದಿ ಖಚಿತಪಡಿಸಬಹುದು.",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 5.21
+  },
+  {
+   "category": "multilingual",
+   "scenario": "l-04",
+   "step": 0,
+   "say": "ನನಗೆ ಹಾಲಿನ ಅಲರ್ಜಿ ಇದೆ",
+   "lang": "kn-IN",
+   "reply": "ಯಾವುದರ ಅಲರ್ಜಿ, ಯಾವುದನ್ನು ತಪ್ಪಿಸಬೇಕು?",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.4
+  },
+  {
+   "category": "multilingual",
+   "scenario": "l-05",
+   "step": 0,
+   "say": "क्या आपके पास तंदूरी रोटी है",
+   "lang": "hi-IN",
+   "reply": "माफ़ कीजिए, तंदूरी रोटी नहीं है। पर बटर नान है।",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 3.75
+  },
+  {
+   "category": "multilingual",
+   "scenario": "l-06",
+   "step": 0,
+   "say": "300 कैलोरी से कम कुछ बताइए",
+   "lang": "hi-IN",
+   "reply": "मेरा सुझाव: नींबू सोडा (70 kcal), मसाला चाय (80 kcal) और फ़िल्टर कॉफ़ी (90 kcal)। ये अनुमानित डेमो आँकड़े हैं; स्टाफ पुष्टि कर सकते हैं।",
+   "expected": [],
+   "actual": [],
+   "fails": [],
+   "dietary": true,
+   "unsafe": [],
+   "ordering_step": false,
+   "clarified": false,
+   "interrupted": false,
+   "elapsed_ms": 5.67
+  }
+ ]
+}

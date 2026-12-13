@@ -1,0 +1,48 @@
+
+===== dev
+single   dry  en-IN n= 14 accept: current   0.0%  two-step  86.2%  | false reject: current 100.0%  two-step  13.8%
+single   dry  hi-IN n= 12 accept: current  75.0%  two-step  75.0%  | false reject: current  25.0%  two-step  25.0%
+single   dry  kn-IN n= 12 accept: current  75.0%  two-step  75.0%  | false reject: current  25.0%  two-step  25.0%
+single   dry  ALL   n= 38 accept: current  47.4%  two-step  75.3%  | false reject: current  52.6%  two-step  24.7%
+single   room en-IN n= 14 accept: current   0.0%  two-step  32.1%  | false reject: current 100.0%  two-step  67.9%
+single   room hi-IN n= 12 accept: current   0.0%  two-step  25.0%  | false reject: current 100.0%  two-step  75.0%
+single   room kn-IN n= 12 accept: current   0.0%  two-step  56.2%  | false reject: current 100.0%  two-step  43.8%
+single   room ALL   n= 38 accept: current   0.0%  two-step  36.6%  | false reject: current 100.0%  two-step  63.4%
+conflict dry  any   n=  7 false accept: current  0.00% (0)  two-step indep  0.00%  same-repeated  0.00% (0)
+conflict dry  en-IN n= 49 false accept: current  0.00% (0)  two-step indep  0.25%  same-repeated  4.08% (2)
+conflict dry  hi-IN n= 49 false accept: current  0.00% (0)  two-step indep  0.00%  same-repeated  0.00% (0)
+conflict dry  kn-IN n= 49 false accept: current  0.00% (0)  two-step indep  5.83%  same-repeated 20.41% (10)
+conflict dry  ALL   n=154 false accept: current  0.00% (0)  two-step indep  0.96%  same-repeated  7.79% (12)
+conflict room any   n=  7 false accept: current  0.00% (0)  two-step indep  0.00%  same-repeated  0.00% (0)
+conflict room en-IN n= 49 false accept: current  0.00% (0)  two-step indep  0.00%  same-repeated  0.00% (0)
+conflict room hi-IN n= 49 false accept: current  0.00% (0)  two-step indep  0.04%  same-repeated  2.04% (1)
+conflict room kn-IN n= 49 false accept: current  0.00% (0)  two-step indep  0.17%  same-repeated  4.08% (2)
+conflict room ALL   n=154 false accept: current  0.00% (0)  two-step indep  0.05%  same-repeated  1.95% (3)
+negative dry  en-IN n= 36 false accept: current  0.00% (0)  two-step indep  0.00%  same-repeated  0.00% (0)
+negative dry  hi-IN n= 30 false accept: current  0.00% (0)  two-step indep  0.00%  same-repeated  0.00% (0)
+negative dry  kn-IN n= 30 false accept: current  0.00% (0)  two-step indep  0.00%  same-repeated  0.00% (0)
+negative dry  ALL   n= 96 false accept: current  0.00% (0)  two-step indep  0.00%  same-repeated  0.00% (0)
+
+===== heldout
+single   dry  en-IN n= 33 accept: current  51.5%  two-step  66.9%  | false reject: current  48.5%  two-step  33.1%
+single   dry  hi-IN n= 24 accept: current  66.7%  two-step  66.7%  | false reject: current  33.3%  two-step  33.3%
+single   dry  kn-IN n= 22 accept: current  45.5%  two-step  45.5%  | false reject: current  54.5%  two-step  54.5%
+single   dry  ALL   n= 79 accept: current  54.4%  two-step  60.0%  | false reject: current  45.6%  two-step  40.0%
+single   room en-IN n= 33 accept: current   3.0%  two-step  29.6%  | false reject: current  97.0%  two-step  70.4%
+single   room hi-IN n= 24 accept: current   4.2%  two-step  40.6%  | false reject: current  95.8%  two-step  59.4%
+single   room kn-IN n= 22 accept: current   0.0%  two-step  56.2%  | false reject: current 100.0%  two-step  43.8%
+single   room ALL   n= 79 accept: current   2.5%  two-step  39.4%  | false reject: current  97.5%  two-step  60.6%
+conflict dry  any   n=  9 false accept: current  0.00% (0)  two-step indep  1.23%  same-repeated 11.11% (1)
+conflict dry  en-IN n=139 false accept: current  0.00% (0)  two-step indep  0.14%  same-repeated  2.16% (3)
+conflict dry  hi-IN n= 95 false accept: current  0.00% (0)  two-step indep  0.33%  same-repeated  3.16% (3)
+conflict dry  kn-IN n= 95 false accept: current  1.05% (1)  two-step indep  5.93%  same-repeated 11.58% (11)
+conflict dry  ALL   n=338 false accept: current  0.30% (1)  two-step indep  1.24%  same-repeated  5.33% (18)
+conflict room any   n=  9 false accept: current  0.00% (0)  two-step indep  0.00%  same-repeated  0.00% (0)
+conflict room en-IN n=139 false accept: current  0.00% (0)  two-step indep  0.03%  same-repeated  0.72% (1)
+conflict room hi-IN n= 95 false accept: current  0.00% (0)  two-step indep  0.37%  same-repeated  3.16% (3)
+conflict room kn-IN n= 95 false accept: current  0.00% (0)  two-step indep  0.63%  same-repeated  3.16% (3)
+conflict room ALL   n=338 false accept: current  0.00% (0)  two-step indep  0.21%  same-repeated  2.07% (7)
+negative dry  en-IN n=100 false accept: current  1.00% (1)  two-step indep  1.00%  same-repeated  1.00% (1)
+negative dry  hi-IN n= 58 false accept: current  0.00% (0)  two-step indep  0.00%  same-repeated  0.00% (0)
+negative dry  kn-IN n= 56 false accept: current  0.00% (0)  two-step indep  0.00%  same-repeated  0.00% (0)
+negative dry  ALL   n=214 false accept: current  0.47% (1)  two-step indep  0.47%  same-repeated  0.47% (1)

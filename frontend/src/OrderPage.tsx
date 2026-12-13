@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ShoppingBag } from 'lucide-react'
-import { api, money, statuses, type Lang, type Order } from './data'
-import { t } from './i18n'
+import { api, money, statuses, type Lang, type Order, localName } from './data'
+import { preparationLabel, t } from './i18n'
 import { StatusPill } from './components'
 
 export default function OrderPage({ lang }: { lang: Lang }) {
@@ -16,13 +16,18 @@ export default function OrderPage({ lang }: { lang: Lang }) {
       if (pending) return
       pending = true
       try {
-        const result = await api<Order>(`/orders/${orderId}`)
+        const session = sessionStorage.getItem(`dineflow-order-${orderId}`)
+        if (!session) throw new Error(t(lang, 'orderPrivate'))
+        const result = await api<Order>(`/sessions/${session}/orders/${orderId}`)
         if (alive) {
           setOrder(result)
           setError('')
         }
       } catch (e) {
-        if (alive) setError(lang === 'en-IN' && e instanceof Error ? e.message : t(lang, 'generic'))
+        if (alive) {
+          const privateOrder = e instanceof Error && e.message === t(lang, 'orderPrivate')
+          setError(privateOrder || (lang === 'en-IN' && e instanceof Error) ? (e as Error).message : t(lang, 'generic'))
+        }
       } finally {
         pending = false
       }
@@ -82,9 +87,9 @@ export default function OrderPage({ lang }: { lang: Lang }) {
                 <li key={line.id}>
                   <div>
                     <strong>
-                      {line.quantity} × {line.names[lang]}
+                      {line.quantity} × {localName(line.names, lang)}
                     </strong>
-                    {line.instruction && <small>{t(lang, line.instruction)}</small>}
+                    {line.instruction && <small>{preparationLabel(lang, line.instruction)}</small>}
                   </div>
                   <strong>{money(line.line_total_paise, lang)}</strong>
                 </li>

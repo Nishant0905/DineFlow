@@ -1,0 +1,16 @@
+== stable f479c6a (image 85dd59a68065) :3183
+ordinary  n=64 p50=12.3 ms p95=17.6 ms
+dietary   n=48 p50=15.2 ms p95=18.1 ms
+docker stats samples=1 peak CPU=73.3% memory first=945.5MiB last=945.5MiB
+== candidate :3181
+ordinary  n=64 p50=13.1 ms p95=18.7 ms
+dietary   n=48 p50=7.0 ms p95=8.9 ms
+docker stats samples=1 peak CPU=68.4% memory first=962.1MiB last=962.1MiB
+== repeat, candidate first
+ordinary  n=96 p50=13.5 ms p95=17.8 ms
+dietary   n=72 p50=7.2 ms p95=9.4 ms
+docker stats samples=1 peak CPU=70.8% memory first=962.9MiB last=962.9MiB
+== stable
+ordinary  n=96 p50=12.1 ms p95=17.7 ms
+dietary   n=72 p50=15.3 ms p95=17.7 ms
+docker stats samples=2 peak CPU=75.0% memory first=956.4MiB last=947.3MiB

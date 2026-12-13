@@ -1,0 +1,68 @@
+[
+ {
+  "id": "t1",
+  "group": "tamil",
+  "prompt": "இரண்டு மசாலா தோசை வேண்டும்.",
+  "transcript": "2 மசாலா தோசை வேண்டும்.",
+  "language": "ta-IN",
+  "needs_review": false,
+  "provider": "sarvam",
+  "error": null,
+  "second_opinion": null
+ },
+ {
+  "id": "t2",
+  "group": "tamil",
+  "prompt": "காபி வேண்டாம், ஒரு டீ கொடுங்கள்.",
+  "transcript": "காபி வேண்டாம், ஒரு தீ கொடுங்கள்.",
+  "language": "ta-IN",
+  "needs_review": false,
+  "provider": "sarvam",
+  "error": null,
+  "second_opinion": null
+ },
+ {
+  "id": "t3",
+  "group": "tamil",
+  "prompt": "என்ன சாப்பிட இருக்கிறது?",
+  "transcript": "என்ன சாப்பிட இருக்கிறது?",
+  "language": "ta-IN",
+  "needs_review": false,
+  "provider": "sarvam",
+  "error": null,
+  "second_opinion": null
+ },
+ {
+  "id": "g1",
+  "group": "telugu",
+  "prompt": "రెండు ఇడ్లీ కావాలి.",
+  "transcript": "2 ఇడ్లీ కావాలి.",
+  "language": "te-IN",
+  "needs_review": false,
+  "provider": "sarvam",
+  "error": null,
+  "second_opinion": null
+ },
+ {
+  "id": "g2",
+  "group": "telugu",
+  "prompt": "కాఫీ వద్దు, ఒక టీ ఇవ్వండి.",
+  "transcript": "కాఫీ వద్దు, 1 tea ఇవ్వండి.",
+  "language": "te-IN",
+  "needs_review": false,
+  "provider": "sarvam",
+  "error": null,
+  "second_opinion": null
+ },
+ {
+  "id": "g3",
+  "group": "telugu",
+  "prompt": "ఏమి తినడానికి ఉంది?",
+  "transcript": "ఏమి తినడానికి ఉంది?",
+  "language": "te-IN",
+  "needs_review": false,
+  "provider": "sarvam",
+  "error": null,
+  "second_opinion": null
+ }
+]

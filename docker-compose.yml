@@ -7,16 +7,42 @@ services:
       target: ${DINEFLOW_BUILD_TARGET:-default}
       args:
         WHISPER_MODEL_VARIANT: ${WHISPER_MODEL_VARIANT:-base}
+        # Keyless English voice (local profile, and the enhanced profile's fallback or SARVAM_ENGLISH_VOICE=alba):
+        # alba (default), jenny or us. Rebuild to change it. The enhanced profile speaks English with Bulbul v3.
+        PIPER_VOICE: ${PIPER_VOICE:-alba}
     init: true
     ports:
       - "127.0.0.1:${DINEFLOW_PORT:-3000}:3000"
     environment:
-      STT_PROVIDER: ${STT_PROVIDER:-local}
+      # The standard startup is keyless and makes no external calls, whatever a local .env contains: cloud
+      # settings are read only through docker-compose.sarvam.yml (docs/DEPLOYMENT_PROFILES.md).
+      DINEFLOW_PROFILE: local
+      STT_PROVIDER: local
       WHISPER_THREADS: ${WHISPER_THREADS:-4}
       MAX_AUDIO_SECONDS: ${MAX_AUDIO_SECONDS:-30}
       MAX_AUDIO_MB: ${MAX_AUDIO_MB:-10}
       WHISPER_LANGUAGE_DIAGNOSTICS: ${WHISPER_LANGUAGE_DIAGNOSTICS:-0}
       STT_TIMEOUT: ${STT_TIMEOUT:-60}
+      # Staff accounts: none exist on a fresh database. The first administrator is created at /kitchen with a
+      # one-time setup code printed in `docker compose logs`. Demo accounts: see docker-compose.demo.yml.
+      DINEFLOW_ENV: ${DINEFLOW_ENV:-}
+      CONSENT_SCOPE: ${CONSENT_SCOPE:-all}
+      # Spoken consent (docs/CONFIRMATION_RELIABILITY.md): "button" (default) never places an order by voice alone;
+      # "hold" places it DISPATCH_HOLD_SECONDS after the announcement unless Stop / a double press intervenes.
+      SPOKEN_DISPATCH: ${SPOKEN_DISPATCH:-button}
+      # "spoken" enables voice-only confirmation for controlled demonstrations (not production-safe).
+      SPOKEN_CONFIRMATION: ${SPOKEN_CONFIRMATION:-button}
+      DISPATCH_HOLD_SECONDS: ${DISPATCH_HOLD_SECONDS:-5}
+      # Spoken mode only: seconds for one more fresh "Yes, confirm" when the one-voice check was unsure.
+      CONSENT_RECHECK_SECONDS: ${CONSENT_RECHECK_SECONDS:-30}
+      # Restaurant timezone for meal periods (docs/RECOMMENDATIONS.md); editable later by administrators.
+      RESTAURANT_TIMEZONE: ${RESTAURANT_TIMEZONE:-Asia/Kolkata}
+      TTS_PROVIDER: local
+      # Customer languages offered (docs/MULTILINGUAL.md). Cloud-assisted ones also need docker-compose.sarvam.yml.
+      DINEFLOW_LANGUAGES: ${DINEFLOW_LANGUAGES:-en-IN,hi-IN,kn-IN}
+      # Administrator-only Intelligence Inspector at /inspect (docs/INTELLIGENCE_INSPECTOR.md). Off unless set;
+      # docker-compose.demo.yml turns it on. Ignored when DINEFLOW_ENV=production.
+      DINEFLOW_INSPECTOR: ${DINEFLOW_INSPECTOR:-0}
     volumes:
       - dineflow_data:/data
 volumes:

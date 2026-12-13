@@ -10,7 +10,9 @@ import wave
 from array import array
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
+
+import staffauth
 
 SPEC = importlib.util.spec_from_file_location("voice_smoke", Path(__file__).with_name("voice-smoke.py"))
 smoke = importlib.util.module_from_spec(SPEC)
@@ -63,7 +65,7 @@ def main():
             "session_id": sid, "text": text, "source": source, "confirmation_receipt": receipt,
         })
     def order_ids():
-        with urlopen(args.url + "/api/v1/orders", timeout=10) as response:
+        with urlopen(Request(args.url + "/api/v1/orders", headers=staffauth.headers(args.url)), timeout=10) as response:
             return {order["id"] for order in json.load(response)}
 
     existing_orders = order_ids()

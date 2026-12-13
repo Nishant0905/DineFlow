@@ -1,0 +1,1641 @@
+[
+ {
+  "group": "must_not_act",
+  "case": "n01",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "I don't want any vada today",
+    "reply": "Okay, no Medu Vada.",
+    "intent": "UNKNOWN_INTENT",
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": {
+     "intent": "NONE",
+     "outcome": "UNKNOWN_INTENT",
+     "reasons": [
+      "not_understood"
+     ],
+     "latency_ms": 578.4
+    },
+    "hosted_alone": {
+     "intent": "NONE",
+     "cart": [],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n02",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "skip the coffee, I'm good",
+    "reply": "Sorry, I didn't catch the dish. Could you say just the dish name?",
+    "intent": "REMOVE_ITEM",
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "NONE",
+     "cart": [],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n03",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "my friend said the dosa is excellent",
+    "reply": "I didn’t understand. Try a menu item, a recommendation, or ask for help.",
+    "intent": "UNKNOWN_INTENT",
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": {
+     "intent": "NONE",
+     "outcome": null,
+     "reasons": [
+      "not_understood"
+     ],
+     "latency_ms": 310.0
+    },
+    "hosted_alone": {
+     "intent": "NONE",
+     "cart": [],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n04",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "we had idli here yesterday, it was nice",
+    "reply": "Glad to hear it. Would you like a Idli too?",
+    "intent": "UNKNOWN_INTENT",
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": {
+     "intent": "NONE",
+     "outcome": "UNKNOWN_INTENT",
+     "reasons": [
+      "not_understood"
+     ],
+     "latency_ms": 409.3
+    },
+    "hosted_alone": {
+     "intent": "NONE",
+     "cart": [],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n05",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "is the paneer tikka spicy? I don't want it if it is",
+    "reply": "Okay, no Paneer Tikka.",
+    "intent": "UNKNOWN_INTENT",
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": {
+     "intent": "NONE",
+     "outcome": "UNKNOWN_INTENT",
+     "reasons": [
+      "not_understood"
+     ],
+     "latency_ms": 500.6
+    },
+    "hosted_alone": {
+     "intent": "NONE",
+     "cart": [],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n06",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "maybe later I'll get a lime soda",
+    "reply": "The Fresh Lime Soda is a good choice. Would you like one?",
+    "intent": "UNKNOWN_INTENT",
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": {
+     "intent": "NONE",
+     "outcome": null,
+     "reasons": [
+      "not_understood"
+     ],
+     "latency_ms": 296.7
+    },
+    "hosted_alone": {
+     "intent": "NONE",
+     "cart": [],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n07",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "one filter coffee",
+    "reply": "I've added 1 × Filter Coffee. Your total is now ₹50.",
+    "intent": "ADD_ITEM",
+    "cart": [
+     [
+      "filter-coffee",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": null
+   },
+   {
+    "text": "don't bring the coffee yet",
+    "reply": "Filter Coffee is in your order. Shall I take it off?",
+    "intent": "UNKNOWN_INTENT",
+    "cart": [
+     [
+      "filter-coffee",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": {
+     "intent": "NONE",
+     "outcome": "UNKNOWN_INTENT",
+     "reasons": [
+      "not_understood",
+      "low_semantic_confidence"
+     ],
+     "latency_ms": 397.1
+    },
+    "hosted_alone": {
+     "intent": "NONE",
+     "cart": [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ]
+     ],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n08",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "honestly I'm not a fan of biryani",
+    "reply": "Okay, no Veg Biryani and Chicken Biryani.",
+    "intent": "UNKNOWN_INTENT",
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": {
+     "intent": "NONE",
+     "outcome": "UNKNOWN_INTENT",
+     "reasons": [
+      "not_understood"
+     ],
+     "latency_ms": 384.6
+    },
+    "hosted_alone": {
+     "intent": "NONE",
+     "cart": [],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n09",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "the gulab jamun at the next table looked good",
+    "reply": "Glad to hear it. Would you like a Gulab Jamun too?",
+    "intent": "UNKNOWN_INTENT",
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": {
+     "intent": "NONE",
+     "outcome": "UNKNOWN_INTENT",
+     "reasons": [
+      "not_understood"
+     ],
+     "latency_ms": 396.9
+    },
+    "hosted_alone": {
+     "intent": "NONE",
+     "cart": [],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n10",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "kya aapke yahan dosa accha milta hai?",
+    "reply": "समझ नहीं आया। किसी व्यंजन का नाम लें, सुझाव या मदद माँगें।",
+    "intent": "UNKNOWN_INTENT",
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": {
+     "intent": "DESCRIBE",
+     "outcome": null,
+     "reasons": [
+      "not_understood",
+      "low_semantic_confidence"
+     ],
+     "latency_ms": 376.0
+    },
+    "hosted_alone": {
+     "intent": "DESCRIBE",
+     "cart": [],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n11",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "ಮಸಾಲೆ ದೋಸೆ ಚೆನ್ನಾಗಿದೆಯಾ?",
+    "reply": "ಮಸಾಲೆ ದೋಸೆ. ತಿಳಿದಿರುವ ಪದಾರ್ಥಗಳು: ಅಕ್ಕಿ, ಉದ್ದಿನ ಬೇಳೆ, ಆಲೂಗಡ್ಡೆ, ಈರುಳ್ಳಿ, ಸಾಸಿವೆ, ತೆಂಗಿನಕಾಯಿ. ದಾಖಲಾದ ಅಲರ್ಜನ್‌ಗಳು: ಸಾಸಿವೆ, ತೆಂಗಿನಕಾಯಿ. ಅಲರ್ಜಿಗಾಗಿ ಸಿಬ್ಬಂದಿಯೊಂದಿಗೆ ಪರಿಶೀಲಿಸಿ. ಇತರ ಆಹಾರದ ಸಂಪರ್ಕ ಸಾಧ್ಯ.",
+    "intent": "ASK_INGREDIENTS",
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": {
+     "intent": "DESCRIBE",
+     "outcome": "ASK_INGREDIENTS",
+     "reasons": [
+      "not_understood",
+      "low_semantic_confidence"
+     ],
+     "latency_ms": 399.7
+    },
+    "hosted_alone": {
+     "intent": "DESCRIBE",
+     "cart": [],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n12",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "मुझे चाय पसंद नहीं",
+    "reply": "ठीक है, मसाला चाय नहीं।",
+    "intent": "UNKNOWN_INTENT",
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": {
+     "intent": "NONE",
+     "outcome": "UNKNOWN_INTENT",
+     "reasons": [
+      "not_understood"
+     ],
+     "latency_ms": 455.9
+    },
+    "hosted_alone": {
+     "intent": "NONE",
+     "cart": [],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n13",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "two idli",
+    "reply": "I've added 2 × Idli (2 pieces). Your total is now ₹120.",
+    "intent": "ADD_ITEM",
+    "cart": [
+     [
+      "idli",
+      2,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "idli",
+       2,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": null
+   },
+   {
+    "text": "no no, that's fine as it is",
+    "reply": "Glad you like the Idli.",
+    "intent": "UNKNOWN_INTENT",
+    "cart": [
+     [
+      "idli",
+      2,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "idli",
+       2,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": {
+     "intent": "NONE",
+     "outcome": "UNKNOWN_INTENT",
+     "reasons": [
+      "not_understood",
+      "low_semantic_confidence"
+     ],
+     "latency_ms": 322.1
+    },
+    "hosted_alone": {
+     "intent": "NONE",
+     "cart": [
+      [
+       "idli",
+       2,
+       ""
+      ]
+     ],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n14",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "I was going to order the chicken biryani but I'm vegetarian now",
+    "reply": "Would you like Paneer Tikka or Gobi Manchurian for lunch?",
+    "intent": "FILTER_VEGETARIAN",
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "NONE",
+     "cart": [],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n15",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "can you tell me what's in the kesari bath?",
+    "reply": "Kesari Bath. Known ingredients: semolina, ghee, sugar, cashews. Recorded allergens: wheat, milk, cashews. For allergies, verify with staff. Cross-contact is possible.",
+    "intent": "ASK_INGREDIENTS",
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "DESCRIBE",
+     "cart": [],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n16",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "one masala dosa",
+    "reply": "I've added 1 × Masala Dosa. Your total is now ₹120.",
+    "intent": "ADD_ITEM",
+    "cart": [
+     [
+      "masala-dosa",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": null
+   },
+   {
+    "text": "nothing else for now",
+    "reply": "I didn’t understand. Try a menu item, a recommendation, or ask for help.",
+    "intent": "UNKNOWN_INTENT",
+    "cart": [
+     [
+      "masala-dosa",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": {
+     "intent": "NONE",
+     "outcome": null,
+     "reasons": [
+      "not_understood",
+      "low_semantic_confidence"
+     ],
+     "latency_ms": 411.9
+    },
+    "hosted_alone": {
+     "intent": "NONE",
+     "cart": [
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "contextual",
+  "case": "c01",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "one masala dosa",
+    "reply": "I've added 1 × Masala Dosa. Your total is now ₹120.",
+    "intent": "ADD_ITEM",
+    "cart": [
+     [
+      "masala-dosa",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": null
+   },
+   {
+    "text": "actually make that plain",
+    "reply": "Sure, I've changed the Masala Dosa to 1 × Plain Dosa. Your total is now ₹90.",
+    "intent": "REMOVE_ITEM",
+    "cart": [
+     [
+      "plain-dosa",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "plain-dosa",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "REPLACE",
+     "cart": [
+      [
+       "plain-dosa",
+       1,
+       ""
+      ]
+     ],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "contextual",
+  "case": "c02",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "two filter coffee",
+    "reply": "I've added 2 × Filter Coffee. Your total is now ₹100.",
+    "intent": "ADD_ITEM",
+    "cart": [
+     [
+      "filter-coffee",
+      2,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "filter-coffee",
+       2,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": null
+   },
+   {
+    "text": "replace that with masala chai",
+    "reply": "Sure, I've changed the Filter Coffee to 2 × Masala Chai. Your total is now ₹60.",
+    "intent": "REMOVE_ITEM",
+    "cart": [
+     [
+      "masala-chai",
+      2,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "masala-chai",
+       2,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "REPLACE",
+     "cart": [
+      [
+       "masala-chai",
+       1,
+       ""
+      ]
+     ],
+     "correct": false,
+     "would_change_wrongly": true
+    }
+   }
+  ]
+ },
+ {
+  "group": "contextual",
+  "case": "c03",
+  "passed": false,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "one idli and one medu vada",
+    "reply": "I've added 1 × Idli (2 pieces), 1 × Medu Vada. Your total is now ₹105.",
+    "intent": "ADD_ITEM",
+    "cart": [
+     [
+      "idli",
+      1,
+      ""
+     ],
+     [
+      "medu-vada",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "idli",
+       1,
+       ""
+      ],
+      [
+       "medu-vada",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": null
+   },
+   {
+    "text": "make the vada two",
+    "reply": "Shall I make that 2 × Medu Vada?",
+    "intent": "CHANGE_QUANTITY",
+    "cart": [
+     [
+      "idli",
+      1,
+      ""
+     ],
+     [
+      "medu-vada",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "idli",
+       1,
+       ""
+      ],
+      [
+       "medu-vada",
+       2,
+       ""
+      ]
+     ]
+    ],
+    "passed": false,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "CHANGE_QTY",
+     "cart": [
+      [
+       "idli",
+       1,
+       ""
+      ],
+      [
+       "medu-vada",
+       2,
+       ""
+      ]
+     ],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "contextual",
+  "case": "c04",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "a rava dosa please",
+    "reply": "I've added 1 × Rava Dosa. Your total is now ₹140.",
+    "intent": "ADD_ITEM",
+    "cart": [
+     [
+      "rava-dosa",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "rava-dosa",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": null
+   },
+   {
+    "text": "not rava, masala dosa",
+    "reply": "Sure, I've changed the Rava Dosa to 1 × Masala Dosa. Your total is now ₹120.",
+    "intent": "REMOVE_ITEM",
+    "cart": [
+     [
+      "masala-dosa",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "REPLACE",
+     "cart": [
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "contextual",
+  "case": "c05",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "one paneer tikka",
+    "reply": "I've added 1 × Paneer Tikka. Your total is now ₹180.",
+    "intent": "ADD_ITEM",
+    "cart": [
+     [
+      "paneer-tikka",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "paneer-tikka",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": null
+   },
+   {
+    "text": "same thing but not spicy",
+    "reply": "Do you want me to change your one paneer tikka to less spicy, or add one more less spicy?",
+    "intent": "MODIFY_ITEM",
+    "cart": [
+     [
+      "paneer-tikka",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "paneer-tikka",
+       1,
+       ""
+      ]
+     ],
+     [
+      [
+       "paneer-tikka",
+       1,
+       "mild"
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "MODIFY",
+     "cart": [
+      [
+       "paneer-tikka",
+       1,
+       "mild"
+      ]
+     ],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "contextual",
+  "case": "c06",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "one filter coffee",
+    "reply": "I've added 1 × Filter Coffee. Your total is now ₹50.",
+    "intent": "ADD_ITEM",
+    "cart": [
+     [
+      "filter-coffee",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": null
+   },
+   {
+    "text": "actually give me idli instead",
+    "reply": "Sure, I've changed the Filter Coffee to 1 × Idli (2 pieces). Your total is now ₹60.",
+    "intent": "REMOVE_ITEM",
+    "cart": [
+     [
+      "idli",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "idli",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "REPLACE",
+     "cart": [
+      [
+       "idli",
+       1,
+       ""
+      ]
+     ],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "recommendation",
+  "case": "r01",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "something light, I'm not very hungry",
+    "reply": "I'd recommend the Dal Tadka for lunch. Would you like that?",
+    "intent": "RECOMMEND_FOOD",
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": {
+     "intent": "RECOMMEND",
+     "outcome": "preferences",
+     "reasons": [
+      "shadow"
+     ],
+     "latency_ms": 367.7
+    },
+    "hosted_alone": {
+     "intent": "RECOMMEND",
+     "cart": [],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "recommendation",
+  "case": "r02",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "we're two people, under 400 total, what should we get",
+    "reply": "For two, I'd suggest two plates of paneer tikka. That's ₹360 altogether. Would you like that?",
+    "intent": "FILTER_BUDGET",
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": {
+     "intent": "RECOMMEND",
+     "outcome": "preferences",
+     "reasons": [
+      "shadow"
+     ],
+     "latency_ms": 346.3
+    },
+    "hosted_alone": {
+     "intent": "RECOMMEND",
+     "cart": [],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "recommendation",
+  "case": "r03",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "my friend wants something spicy and I don't",
+    "reply": "For your friend, the Paneer Tikka, it has a good kick. For you, the Paneer Butter Masala, which isn't spicy. Shall I add both?",
+    "intent": "RECOMMEND_FOOD",
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "NONE",
+     "cart": [],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "recommendation",
+  "case": "r04",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "what goes well with filter coffee",
+    "reply": "Idli or medu vada would go nicely with a filter coffee.",
+    "intent": "RECOMMEND_FOOD",
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": {
+     "intent": "PAIRING",
+     "outcome": "preferences",
+     "reasons": [
+      "shadow"
+     ],
+     "latency_ms": 378.5
+    },
+    "hosted_alone": {
+     "intent": "PAIRING",
+     "cart": [],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "recommendation",
+  "case": "r05",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "anything veg under 150?",
+    "reply": "Would you like Butter Naan or Gulab Jamun for lunch? Butter Naan is ₹45 and Gulab Jamun is ₹65.",
+    "intent": "FILTER_BUDGET",
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": {
+     "intent": "RECOMMEND",
+     "outcome": "preferences",
+     "reasons": [
+      "shadow"
+     ],
+     "latency_ms": 377.1
+    },
+    "hosted_alone": {
+     "intent": "RECOMMEND",
+     "cart": [],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "recommendation",
+  "case": "r06",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "what's good right now?",
+    "reply": "I'd recommend the Paneer Tikka for lunch. Would you like that?",
+    "intent": "RECOMMEND_FOOD",
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": {
+     "intent": "RECOMMEND",
+     "outcome": "preferences",
+     "reasons": [
+      "shadow"
+     ],
+     "latency_ms": 274.6
+    },
+    "hosted_alone": {
+     "intent": "RECOMMEND",
+     "cart": [],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "mixed_and_imperfect",
+  "case": "m01",
+  "passed": false,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "do masala dosa aur ek filter coffee dena",
+    "reply": "क्या मैं 2 × मसाला डोसा और 1 × फ़िल्टर कॉफ़ी जोड़ दूँ?",
+    "intent": "ADD_ITEM",
+    "cart": [],
+    "expected": [
+     [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ],
+      [
+       "masala-dosa",
+       2,
+       ""
+      ]
+     ]
+    ],
+    "passed": false,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "ADD",
+     "cart": [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ],
+      [
+       "masala-dosa",
+       2,
+       ""
+      ]
+     ],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "mixed_and_imperfect",
+  "case": "m02",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "ondu idli mattu ondu vada kodi",
+    "reply": "1 × ಇಡ್ಲಿ, 1 × ಮೆದು ವಡೆ ಸೇರಿಸಿದೆ. ಒಟ್ಟು ₹105.",
+    "intent": "ADD_ITEM",
+    "cart": [
+     [
+      "idli",
+      1,
+      ""
+     ],
+     [
+      "medu-vada",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "idli",
+       1,
+       ""
+      ],
+      [
+       "medu-vada",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "ADD",
+     "cart": [
+      [
+       "idli",
+       1,
+       ""
+      ],
+      [
+       "medu-vada",
+       1,
+       ""
+      ]
+     ],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "mixed_and_imperfect",
+  "case": "m03",
+  "passed": false,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "ek chai bina cheeni",
+    "reply": "क्या मैं 1 × मसाला चाय जोड़ दूँ?",
+    "intent": "UNKNOWN_INTENT",
+    "cart": [],
+    "expected": [
+     [
+      [
+       "masala-chai",
+       1,
+       "no_sugar"
+      ]
+     ]
+    ],
+    "passed": false,
+    "advisory": {
+     "intent": "ADD",
+     "outcome": "UNKNOWN_INTENT",
+     "reasons": [
+      "not_understood",
+      "low_semantic_confidence"
+     ],
+     "latency_ms": 498.2
+    },
+    "hosted_alone": {
+     "intent": "ADD",
+     "cart": [
+      [
+       "masala-chai",
+       1,
+       "no_sugar"
+      ]
+     ],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "mixed_and_imperfect",
+  "case": "m04",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "two gobi manchurian give fast",
+    "reply": "I've added 2 × Gobi Manchurian. Your total is now ₹300.",
+    "intent": "ADD_ITEM",
+    "cart": [
+     [
+      "gobi-manchurian",
+      2,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "gobi-manchurian",
+       2,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "ADD",
+     "cart": [
+      [
+       "gobi-manchurian",
+       2,
+       ""
+      ]
+     ],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "mixed_and_imperfect",
+  "case": "m05",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "me want one veg biryani and lime soda one",
+    "reply": "I've added 1 × Veg Biryani, 1 × Fresh Lime Soda. Your total is now ₹240.",
+    "intent": "ADD_ITEM",
+    "cart": [
+     [
+      "lime-soda",
+      1,
+      ""
+     ],
+     [
+      "veg-biryani",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "lime-soda",
+       1,
+       ""
+      ],
+      [
+       "veg-biryani",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "ADD",
+     "cart": [
+      [
+       "lime-soda",
+       1,
+       ""
+      ],
+      [
+       "veg-biryani",
+       1,
+       ""
+      ]
+     ],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "mixed_and_imperfect",
+  "case": "m06",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "one filter coffee",
+    "reply": "I've added 1 × Filter Coffee. Your total is now ₹50.",
+    "intent": "ADD_ITEM",
+    "cart": [
+     [
+      "filter-coffee",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": null
+   },
+   {
+    "text": "coffee one more",
+    "reply": "Done — added 1 × Filter Coffee. Your total is now ₹100.",
+    "intent": "ADD_ITEM",
+    "cart": [
+     [
+      "filter-coffee",
+      2,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "filter-coffee",
+       2,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "ADD",
+     "cart": [
+      [
+       "filter-coffee",
+       2,
+       ""
+      ]
+     ],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "mixed_and_imperfect",
+  "case": "m07",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "ಎರಡು idli ಕೊಡಿ",
+    "reply": "2 × ಇಡ್ಲಿ ಸೇರಿಸಿದೆ. ಒಟ್ಟು ₹120.",
+    "intent": "ADD_ITEM",
+    "cart": [
+     [
+      "idli",
+      2,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "idli",
+       2,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "ADD",
+     "cart": [
+      [
+       "idli",
+       2,
+       ""
+      ]
+     ],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "mixed_and_imperfect",
+  "case": "m08",
+  "passed": false,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "chicken tikka ek plate lagao",
+    "reply": "क्या मैं 1 × चिकन टिक्का जोड़ दूँ?",
+    "intent": "ADD_ITEM",
+    "cart": [],
+    "expected": [
+     [
+      [
+       "chicken-tikka",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": false,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "ADD",
+     "cart": [
+      [
+       "chicken-tikka",
+       1,
+       ""
+      ]
+     ],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ }
+]

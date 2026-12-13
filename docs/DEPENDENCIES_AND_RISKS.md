@@ -36,6 +36,7 @@ The staff dashboard remains on host loopback. Production distribution requires a
 | Browser UI | React 19.2.1, React Router 7.18.7, Vite 7.3.8, Tailwind 4.1.17 | MIT packages installed from the npm lockfile at build time. Browser GPU or memory pressure can affect responsiveness. |
 | Audio utilities | Debian Bookworm FFmpeg 5.1.9 and eSpeak NG 1.51 | Compile/runtime licenses follow the packages shipped by Debian, including GPL components. Model-free WAV synthesis works locally. Intelligibility depends on language and playback device. |
 | Regional speech | sherpa-onnx and sherpa-onnx-core 2.0.3 | Optional runtime plus mounted public ONNX weights. Cold loading adds time and retained models use RAM. No per-request service charges. |
+| Natural voice (English) | sherpa-onnx 2.0.3 (shared with regional speech), piper_phonemize 1.5.9, Piper `en_US-ljspeech-medium` voice | MIT phonemizer from the k2-fsa wheel index, Apache-2.0 synthesis runtime, public-domain (LJSpeech) voice weights. Checksum-pinned, baked into the default image. No commercially-licensed small local neural voice was found for Hindi or Kannada; both stay on eSpeak NG. [Benchmark and licensing research](TTS_BENCHMARK.md) |
 | Training only | PyTorch 2.7.1, Transformers 4.52.4 and PEFT 0.15.2 | Separate host environment, public checkpoint and local computation. No deployment changes. |
 
 [Exact dependency pins](../backend/requirements.txt) · [Frontend package versions](../frontend/package.json) · [Release measurements](PERFORMANCE.md)

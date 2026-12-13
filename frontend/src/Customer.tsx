@@ -4,6 +4,7 @@ import {
   AudioLines,
   Check,
   CircleAlert,
+  Globe2,
   Keyboard,
   Mic,
   Minus,
@@ -25,6 +26,7 @@ import {
   money,
   type Capability,
   type Cart,
+  type DispatchResult,
   type Item,
   type Lang,
   type LanguageMode,
@@ -32,17 +34,22 @@ import {
   type Order,
   type Reply,
   type Transcript,
+  localName,
 } from './data'
-import { hasCopy, t } from './i18n'
+import { hasCopy, hasLocalCopy, languageStatus, languages, preparationLabel, t } from './i18n'
 import { ItemCard, MenuTitle, StatusPill } from './components'
 import { browserSpeechAvailable, useVoice } from './useVoice'
 import { VoiceDiagnostics, type VoiceAttempt } from './VoiceDiagnostics'
 
 const empty: Cart = { items: [], version: 0, total_paise: 0, requires_confirmation: false }
+// A known error in a language without interface copy for it: the server's message, which is localized for
+// cloud-assisted languages (main.in_customer_language), rather than English interface copy.
 const formatError = (error: unknown, lang: Lang) =>
   error instanceof ApiError
     ? hasCopy(error.code)
-      ? t(lang, error.code)
+      ? hasLocalCopy(lang, error.code) || !error.message
+        ? t(lang, error.code)
+        : error.message
       : lang === 'en-IN'
         ? error.message
         : t(lang, 'generic')
@@ -100,6 +107,12 @@ function TableOrder({ table, lang, mode, onResolved, onFreshSession, diagnostics
   const [error, setError] = useState<unknown>(null)
   const [init, setInit] = useState(0)
   const [busy, setBusy] = useState(false)
+  // Pre-dispatch hold after spoken consent: the deadline (client clock) and a ticking "now" for the countdown.
+  const [holdUntil, setHoldUntil] = useState<number | null>(null)
+  const [now, setNow] = useState(() => Date.now())
+  const holdBusy = useRef(false)
+  const holdRevision = useRef(0)
+  const confirmButton = useRef<HTMLButtonElement>(null)
   const action = useRef(false)
   const input = useRef<HTMLInputElement>(null)
   const key = `dineflow-table-${table}`
@@ -122,6 +135,7 @@ function TableOrder({ table, lang, mode, onResolved, onFreshSession, diagnostics
               if (alive) {
                 setCart(recovered)
                 setOrder(recovered.order)
+                if (recovered.dispatch_in != null) setHoldUntil(Date.now() + recovered.dispatch_in * 1000)
                 if (selectedMode.current === 'auto') onResolved(recovered.language)
                 setSession(existing)
               }
@@ -176,10 +190,12 @@ function TableOrder({ table, lang, mode, onResolved, onFreshSession, diagnostics
 
   const orderId = order?.id
   useEffect(() => {
-    if (!orderId) return
+    if (!orderId || !session) return
+    // The tracking page finds an order through the session that placed it; nothing else can read it.
+    sessionStorage.setItem(`dineflow-order-${orderId}`, session)
     let alive = true
     const refresh = () =>
-      api<Order>(`/orders/${orderId}`)
+      api<Order>(`/sessions/${session}/orders/${orderId}`)
         .then((data) => {
           if (alive) setOrder(data)
         })
@@ -189,9 +205,10 @@ function TableOrder({ table, lang, mode, onResolved, onFreshSession, diagnostics
       alive = false
       clearInterval(timer)
     }
-  }, [orderId])
+  }, [orderId, session])
 
-  async function send(text: string, source: 'local' | 'browser' | 'text' = 'text', confirmed = false, spokenLanguage?: Lang, receipt?: string) {
+  async function send(text: string, source: 'local' | 'browser' | 'text' = 'text', confirmed = false,
+    spokenLanguage?: Lang, receipt?: string, interruption?: string) {
     if (action.current || !session || !text.trim()) return
     action.current = true
     setBusy(true)
@@ -208,10 +225,12 @@ function TableOrder({ table, lang, mode, onResolved, onFreshSession, diagnostics
           source,
           confirmation_confident: confirmed,
           confirmation_receipt: receipt,
+          interruption_id: interruption,
           request_id: crypto.randomUUID(),
         }),
       )
       setCart(result.cart)
+      setHoldUntil(result.dispatch ? Date.now() + result.dispatch.seconds * 1000 : null)
       if (selectedMode.current === 'auto') onResolved(result.language)
       if (diagnostics && source !== 'text')
         setAttempt(
@@ -231,7 +250,7 @@ function TableOrder({ table, lang, mode, onResolved, onFreshSession, diagnostics
       setReview('')
       setDraft('')
       if (selectedMode.current === 'auto' || selectedMode.current === result.language) {
-        voice.speak(result.speech_text ?? result.assistant_message, result.language)
+        voice.speak(result.speech_text ?? result.assistant_message, result.speech_language ?? result.language)
       }
     } catch (e) {
       if (e instanceof ApiError && e.code === 'uncertain_confirmation') {
@@ -240,6 +259,8 @@ function TableOrder({ table, lang, mode, onResolved, onFreshSession, diagnostics
       } else {
         setHandsFree(false)
         setError(e)
+        // Never leave a stale cart on screen after a failed turn: show what the server actually holds.
+        void api<Cart>(`/sessions/${session}/cart`).then(setCart).catch(() => {})
       }
     } finally {
       action.current = false
@@ -247,6 +268,54 @@ function TableOrder({ table, lang, mode, onResolved, onFreshSession, diagnostics
       voice.complete()
     }
   }
+
+  async function settleHold(stop: boolean) {
+    if (!session || holdBusy.current) return
+    holdBusy.current = true
+    const revision = holdRevision.current
+    try {
+      const result = await api<DispatchResult>(`/sessions/${session}/dispatch${stop ? '/stop' : ''}`, json('POST', {}))
+      if (revision !== holdRevision.current) return
+      setCart(result.cart)
+      if (result.state === 'pending' && result.dispatch) {
+        setHoldUntil(Date.now() + result.dispatch.seconds * 1000)
+        return
+      }
+      setHoldUntil(null)
+      if (result.order) setOrder(result.order)
+      if (result.assistant_message) {
+        const reply: Reply = {
+          intent: stop ? 'STOP_DISPATCH' : 'DISPATCH',
+          language: result.language,
+          transcript: stop ? words('stopSending') : '',
+          assistant_message: result.assistant_message,
+          speech_text: result.speech_text ?? undefined,
+          speech_language: result.speech_language,
+          cart: result.cart,
+          recommended_items: [],
+          order: result.order,
+          requires_confirmation: false,
+          requires_clarification: false,
+        }
+        setReplies((old) => [...old.slice(-19), reply])
+        voice.speak(result.speech_text ?? result.assistant_message, result.speech_language ?? result.language)
+      }
+    } catch (e) {
+      setError(e)
+    } finally {
+      holdBusy.current = false
+    }
+  }
+
+  useEffect(() => {
+    if (holdUntil === null) return
+    const timer = window.setInterval(() => setNow(Date.now()), 250)
+    const due = window.setTimeout(() => void settleHold(false), Math.max(0, holdUntil - Date.now()) + 150)
+    return () => {
+      clearInterval(timer)
+      clearTimeout(due)
+    }
+  }, [holdUntil, session]) // eslint-disable-line react-hooks/exhaustive-deps
 
   function auditCart(value: Cart) {
     return value.items.map((line) => ({
@@ -276,6 +345,7 @@ function TableOrder({ table, lang, mode, onResolved, onFreshSession, diagnostics
         provider: value.provider,
         decodedLanguage: value.language,
         speech: value.diagnostics,
+        consent: value.consent_report,
         cartBefore: auditCart(cart),
       })
     if (value.needs_review) {
@@ -283,7 +353,20 @@ function TableOrder({ table, lang, mode, onResolved, onFreshSession, diagnostics
       voice.complete()
       return
     }
-    await send(value.transcript, source, value.confirmation_confident, value.language, value.confirmation_receipt)
+    await send(value.transcript, source, value.confirmation_confident, value.language, value.confirmation_receipt,
+      value.interruption_id)
+  }, async () => {
+    if (!session) return
+    // Another view of this session may have armed a hold since this tab last read the cart.
+    const result = await api<{ interruption_id: string | null; cart: Cart }>(
+      `/sessions/${session}/dispatch/recording`, json('POST', { request_id: crypto.randomUUID(), hold_id: cart.hold_id }),
+    )
+    if (result.interruption_id) {
+      holdRevision.current++
+      setCart(result.cart)
+      setHoldUntil(null)
+    }
+    return result.interruption_id ?? undefined
   })
 
   useEffect(() => {
@@ -295,15 +378,22 @@ function TableOrder({ table, lang, mode, onResolved, onFreshSession, diagnostics
   useEffect(() => {
     if (voice.error) {
       setHandsFree(false)
+      // Spoken demonstration mode: the customer is talking, so the request for one more "Yes, confirm" is spoken too.
+      if (voice.error === 'consent_recheck') {
+        // The button is offered first and focused; one more spoken "Yes, confirm" still works (docs/REAL_WORLD_VOICE.md).
+        confirmButton.current?.focus()
+        voice.speak(words('consent_recheck'), lang)
+      }
       if (diagnostics)
         setAttempt({
-          transcript: '',
+          transcript: voice.errorReport?.transcript ?? '',
           latencyMs: null,
           actualIntent: null,
           clarification: false,
           cart: auditCart(cart),
           reviewRequired: false,
           error: voice.error,
+          consent: voice.errorReport ?? undefined,
         })
     }
   }, [voice.error]) // Snapshot the cart when this audio attempt fails.
@@ -421,9 +511,20 @@ function TableOrder({ table, lang, mode, onResolved, onFreshSession, diagnostics
             </button>
           </div>
           <div className={`voice-stage phase-${voice.phase}`}>
-            <span className="speech-badge">
+            {/* Customers see only whether their language is detected automatically or the one they chose; the
+                recognition provider and model belong to the diagnostics and administration views. */}
+            <span className="speech-badge" data-testid="language-indicator">
               <i className={cap?.speech.available && !external ? 'online' : ''} />
-              {words(external ? 'browser' : 'local')}
+              {external ? (
+                words('browser')
+              ) : mode === 'auto' ? (
+                <>
+                  <Globe2 size={13} aria-hidden="true" />
+                  {words('automaticDetection')}
+                </>
+              ) : (
+                <span lang={mode}>{languages[mode]}</span>
+              )}
             </span>
             <button
               type="button"
@@ -495,8 +596,11 @@ function TableOrder({ table, lang, mode, onResolved, onFreshSession, diagnostics
               </button>
             )}
           </div>
-          {(lang === 'kn-IN' || cap?.speech.locales?.[lang]?.experimental) && (
-            <p className="regional-note">{words(lang === 'kn-IN' ? 'experimentalKannada' : 'experimentalHindi')}</p>
+          {/* The registry's status for the language in use (manual or detected), named in the language itself. */}
+          {languageStatus(cap, lang) === 'experimental' && (
+            <p className="regional-note" data-testid="experimental-note">
+              {words('experimentalLanguage').replace('{language}', languages[lang])}
+            </p>
           )}
           {(voice.error || error || (cap && !cap.speech.available && !external)) && (
             <div className="notice" role="alert">
@@ -535,13 +639,13 @@ function TableOrder({ table, lang, mode, onResolved, onFreshSession, diagnostics
               </div>
               <div className="answer">
                 <AudioLines size={19} />
-                <p lang={latest.language}>{latest.assistant_message}</p>
+                <p lang={latest.speech_language ?? latest.language}>{latest.assistant_message}</p>
                 <button
                   type="button"
                   className="icon-button"
                   disabled={working}
                   aria-label={words('replay')}
-                  onClick={() => voice.speak(latest.speech_text ?? latest.assistant_message, latest.language, true)}
+                  onClick={() => voice.speak(latest.speech_text ?? latest.assistant_message, latest.speech_language ?? latest.language, true)}
                 >
                   <Volume2 size={18} />
                 </button>
@@ -554,7 +658,7 @@ function TableOrder({ table, lang, mode, onResolved, onFreshSession, diagnostics
               {replies.slice(0, -1).map((reply, i) => (
                 <div key={i}>
                   <strong>{reply.transcript}</strong>
-                  <p lang={reply.language}>{reply.assistant_message}</p>
+                  <p lang={reply.speech_language ?? reply.language}>{reply.assistant_message}</p>
                 </div>
               ))}
             </details>
@@ -598,7 +702,7 @@ function TableOrder({ table, lang, mode, onResolved, onFreshSession, diagnostics
             </button>
             <span>
               <ShieldCheck size={16} />
-              {words(external ? 'consent' : 'privacy')}
+              {words(external ? 'consent' : cap?.speech.cloud ? 'privacyCloud' : 'privacy')}
             </span>
           </div>
           {textOpen && (
@@ -663,8 +767,8 @@ function TableOrder({ table, lang, mode, onResolved, onFreshSession, diagnostics
               {cart.items.map((item) => (
                 <li key={item.id}>
                   <div>
-                    <strong>{item.names[lang]}</strong>
-                    {item.instruction && <small>{words(item.instruction)}</small>}
+                    <strong>{localName(item.names, lang)}</strong>
+                    {item.instruction && <small>{preparationLabel(lang, item.instruction)}</small>}
                     {!item.available && <small>{words('unavailable')}</small>}
                     <div className="stepper">
                       <button
@@ -710,13 +814,39 @@ function TableOrder({ table, lang, mode, onResolved, onFreshSession, diagnostics
             </p>
             <small>{words('inclusive')}</small>
           </div>
-          {cart.requires_confirmation ? (
+          {count > 0 && (cart.confirmation_state === 'recording' || cart.confirmation_state === 'processing'
+            || cart.confirmation_state === 'cancelled') && (
+            <p role="status">{words('interruption_review')}</p>
+          )}
+          {holdUntil !== null ? (
+            <div className="confirmation sending" role="status" aria-live="polite">
+              <strong>
+                {words('sendingIn').replace('{seconds}', String(Math.max(0, Math.ceil((holdUntil - now) / 1000))))}
+              </strong>
+              <p>{words('sendingHint')}</p>
+              <div>
+                <button className="primary stop-button" type="button" onClick={() => void settleHold(true)}>
+                  {words('stopSending')}
+                </button>
+              </div>
+            </div>
+          ) : cart.requires_confirmation ? (
             <div className="confirmation">
               <strong>{words('pending')}</strong>
-              <p>{words('confirmationHint')}</p>
+              {cap?.confirmation?.mode === 'spoken_demo' ? (
+                <>
+                  <p>{words('confirmationHintSpoken')}</p>
+                  <small className="demo-mode" data-testid="spoken-confirmation-demo">
+                    {words('spokenConfirmationDemo')}
+                  </small>
+                </>
+              ) : (
+                <p>{words('confirmationHint')}</p>
+              )}
               <div>
                 <button
-                  className="primary"
+                  ref={confirmButton}
+                  className={voice.error === 'consent_recheck' ? 'primary attention' : 'primary'}
                   type="button"
                   disabled={blocked}
                   onClick={() => void send(words('confirm'))}
@@ -807,7 +937,7 @@ function TableOrder({ table, lang, mode, onResolved, onFreshSession, diagnostics
               aria-pressed={category === c.id}
               onClick={() => setCategory(c.id)}
             >
-              {c.names[lang]}
+              {localName(c.names, lang)}
             </button>
           ))}
         </div>

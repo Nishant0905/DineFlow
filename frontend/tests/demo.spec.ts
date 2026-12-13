@@ -1,4 +1,28 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type APIRequestContext, type Page } from '@playwright/test'
+
+// Staff screens need an account. The test server runs with docker-compose.demo.yml (local demo accounts) unless
+// DINEFLOW_STAFF_USER / DINEFLOW_STAFF_PASSWORD name a real one.
+const staff = {
+  admin: [process.env.DINEFLOW_STAFF_USER ?? 'demo-admin', process.env.DINEFLOW_STAFF_PASSWORD ?? 'demo-admin-pass'],
+  kitchen: ['demo-kitchen', 'demo-kitchen-pass'],
+  service: ['demo-service', 'demo-service-pass'],
+} as const
+
+async function signIn(page: Page, path: string, role: keyof typeof staff = 'admin') {
+  await page.goto(path)
+  await expect(page.getByRole('heading', { name: 'Staff sign in' })).toBeVisible()
+  await page.getByLabel('Username').fill(staff[role][0])
+  await page.getByLabel('Password').fill(staff[role][1])
+  await page.getByRole('button', { name: 'Sign in' }).click()
+  await expect(page.getByText(`Signed in as ${staff[role][0]}`)).toBeVisible()
+}
+
+async function apiSignIn(request: APIRequestContext) {
+  const response = await request.post('/api/v1/staff/login', {
+    data: { username: staff.admin[0], password: staff.admin[1] },
+  })
+  expect(response.ok()).toBeTruthy()
+}
 
 async function send(page: Page, value: string) {
   const text = page.getByRole('textbox', { name: 'Type what you’d say…' })
@@ -34,7 +58,7 @@ test('text ordering, explicit confirmation, kitchen polling, and customer tracki
   context,
 }) => {
   const kitchen = await context.newPage()
-  await kitchen.goto('/kitchen')
+  await signIn(kitchen, '/kitchen', 'kitchen')
   await expect(kitchen.getByText('Live updates', { exact: false })).toBeVisible()
   await page.goto('/?table=5')
   await expect(page.getByRole('button', { name: 'Start speaking' })).toBeEnabled()
@@ -81,10 +105,11 @@ test('mobile layout keeps voice and cart accessible', async ({ page }) => {
 })
 
 test('staff can edit the menu and restore it', async ({ page, request }) => {
+  await apiSignIn(request)
   const original = (await (await request.get('/api/v1/admin/menu')).json()).items.find(
     (i: { id: string }) => i.id === 'medu-vada',
   )
-  await page.goto('/admin')
+  await signIn(page, '/admin/menu')
   try {
     await page.getByRole('textbox', { name: 'Search menu' }).fill('Medu Vada')
     const row = page.locator('article.admin-item').filter({ hasText: 'Medu Vada' })
@@ -99,6 +124,7 @@ test('staff can edit the menu and restore it', async ({ page, request }) => {
   } finally {
     await request.patch('/api/v1/admin/menu/medu-vada', {
       data: { available: original.available, price_paise: original.price_paise },
+      headers: { 'X-Requested-With': 'dineflow' },
     })
   }
 })
@@ -256,4 +282,143 @@ test('actual WAV playback starts and ends across five reply-language changes', a
     await expect(page.locator('html')).toHaveAttribute('data-audio-playing', String(index + 1))
     await expect(page.locator('html')).toHaveAttribute('data-audio-ended', String(index + 1), { timeout: 10000 })
   }
+})
+
+test('a spoken staff request appears on the kitchen screen, is attended and resolved', async ({
+  page,
+  browser,
+  request,
+}) => {
+  // Earlier runs against the same database may have left table 9 requests open.
+  await apiSignIn(request)
+  for (const open of await (await request.get('/api/v1/staff-requests')).json()) {
+    if (open.table_number === 9)
+      await request.post(`/api/v1/staff-requests/${open.id}/resolve`, { headers: { 'X-Requested-With': 'dineflow' } })
+  }
+  await page.goto('/?table=9')
+  await send(page, 'Can you call a waiter?')
+  await expect(page.getByText(/asked a staff member to come to table 9/)).toBeVisible()
+  const kitchen = await browser.newPage()
+  await signIn(kitchen, '/kitchen', 'service')
+  const panel = kitchen.getByRole('region', { name: 'Tables asking for staff' })
+  const row = panel.getByRole('listitem').filter({ hasText: 'Table 9' })
+  await expect(row).toContainText('asked for a staff member')
+  await expect(row).toContainText('Can you call a waiter?')
+  await row.getByRole('button', { name: 'On my way' }).click()
+  await expect(row).toContainText('demo-service is on the way')
+  await row.getByRole('button', { name: 'Resolved' }).click()
+  await expect(kitchen.getByRole('listitem').filter({ hasText: 'Table 9 asked for a staff member' })).toHaveCount(0)
+  await kitchen.close()
+})
+
+test('staff screens and data require sign-in, and roles limit actions', async ({ page, request, browser }) => {
+  expect((await request.get('/api/v1/orders')).status()).toBe(401)
+  expect((await request.patch('/api/v1/admin/menu/idli', { data: { price_paise: 1 } })).status()).toBe(401)
+  await page.goto('/kitchen')
+  await expect(page.getByRole('heading', { name: 'Staff sign in' })).toBeVisible()
+  await expect(page.locator('article.ticket')).toHaveCount(0)
+  // Place an order so there is a ticket to look at.
+  const customer = await browser.newPage()
+  await customer.goto('/?table=3')
+  await send(customer, 'Add one idli')
+  await send(customer, 'Confirm my order')
+  await send(customer, 'Yes, confirm')
+  await expect(customer.getByText(/Order placed · DF-\d+/)).toBeVisible()
+  await customer.close()
+  // Service staff see tickets but get no status buttons; the API refuses the change too.
+  await signIn(page, '/kitchen', 'service')
+  await expect(page.locator('article.ticket').first()).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Accept', exact: true })).toHaveCount(0)
+  const status = await page.evaluate(async () => {
+    const orders = await (await fetch('/api/v1/orders')).json()
+    const response = await fetch(`/api/v1/orders/${orders[0].id}/status`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'dineflow' },
+      body: JSON.stringify({ status: 'ACCEPTED' }),
+    })
+    return response.status
+  })
+  expect(status).toBe(403)
+  await page.goto('/admin')
+  await expect(page.getByRole('heading', { name: 'Not available for your role' })).toBeVisible()
+})
+
+test('device simulator: audible turns, review, triple-press confirmation and recovery', async ({ page, request }) => {
+  test.setTimeout(120000)
+  await apiSignIn(request)
+  const made = await request.post('/api/v1/devices', {
+    data: { name: 'Simulator table 12', table_number: 12, language: 'en-IN' },
+    headers: { 'X-Requested-With': 'dineflow' },
+  })
+  expect(made.ok()).toBeTruthy()
+  const { token, id } = await made.json()
+  await page.goto('/device')
+  await expect(page.getByText('Simulated hardware', { exact: false })).toBeVisible()
+  await page.getByLabel('Device token').fill(token)
+  await page.getByRole('button', { name: 'Pair simulator' }).click()
+  const ring = page.locator('.device-ring')
+  await expect(ring).toHaveAttribute('data-phase', 'ready')
+  await expect(page.getByText('Simulator table 12')).toBeVisible()
+  const typed = page.getByLabel('Typed test input', { exact: false })
+  await typed.fill('Add two idlis')
+  await page.getByRole('button', { name: 'Send', exact: true }).click()
+  await expect(ring).toHaveAttribute('data-phase', 'ready', { timeout: 30000 })
+  await expect(page.locator('.device-diagnostics')).toContainText('2 × idli')
+  await typed.fill('Confirm my order')
+  await page.getByRole('button', { name: 'Send', exact: true }).click()
+  await expect(ring).toHaveAttribute('data-phase', 'awaiting_confirmation', { timeout: 30000 })
+  // Typed text can never confirm, even the exact phrase.
+  await typed.fill('Yes, confirm my order')
+  await page.getByRole('button', { name: 'Send', exact: true }).click()
+  await expect(page.locator('.device-log li').first()).toContainText('error', { timeout: 30000 })
+  // A single tap only repeats; three quick taps confirm.
+  const button = page.getByRole('button', { name: /Device button/ })
+  for (let i = 0; i < 3; i++) await button.click({ delay: 30 })
+  await expect(ring).toHaveAttribute('data-phase', 'order_placed', { timeout: 30000 })
+  await expect(page.locator('.device-diagnostics')).toContainText(/DF-\d+ · NEW/)
+  // Reload = device reboot: state is recovered from the server, not from the browser.
+  await page.reload()
+  await expect(page.locator('.device-diagnostics')).toContainText(/DF-\d+ · NEW/)
+  await request.post(`/api/v1/devices/${id}/revoke`, { headers: { 'X-Requested-With': 'dineflow' } })
+  await expect(page.getByLabel('Device token')).toBeVisible({ timeout: 15000 })
+})
+
+test('the review asks for the deliberate confirmation by default, and the button places one order', async ({ page }) => {
+  await page.goto('/?table=10')
+  await send(page, 'Add one idli')
+  await send(page, 'Confirm my order')
+  await expect(page.getByText('Tap “Yes, confirm” to send it').first()).toBeVisible()
+  await page.getByRole('button', { name: 'Yes, confirm' }).click()
+  await expect(page.getByText(/was sent to the kitchen/).first()).toBeVisible()
+})
+
+test('a held order shows a countdown and Stop sends nothing (server responses mocked)', async ({ page }) => {
+  // A verified spoken "yes" cannot be produced in a browser test; this exercises the page's handling of the
+  // SPOKEN_DISPATCH=hold reply and of the Stop endpoint, which backend/tests/test_dispatch_hold.py covers for real.
+  await page.goto('/?table=11')
+  await send(page, 'Add one idli')
+  let stopped = false
+  await page.route('**/api/v1/conversations/message', async (route) => {
+    const real = await route.fetch()
+    const body = await real.json()
+    body.assistant_message = "Okay. I'll send your order to the kitchen in 5 seconds. Tap Stop if you'd like to change anything."
+    body.dispatch = { seconds: 30 }
+    body.cart = { ...body.cart, dispatch_in: 30 }
+    await route.fulfill({ response: real, json: body })
+  })
+  await page.route('**/dispatch/stop', async (route) => {
+    stopped = true
+    await route.fulfill({
+      json: { state: 'stopped', assistant_message: 'Stopped. Your order has not been sent.', order: null,
+              cart: { items: [], version: 0, total_paise: 0, requires_confirmation: false }, language: 'en-IN',
+              dispatch: null },
+    })
+  })
+  await send(page, 'Confirm my order')
+  await expect(page.getByText(/Sending to the kitchen in \d+ s/)).toBeVisible()
+  await expect(page.getByText('Nothing has reached the kitchen yet.')).toBeVisible()
+  await page.getByRole('button', { name: 'Stop', exact: true }).click()
+  await expect(page.getByText('Stopped. Your order has not been sent.').first()).toBeVisible()
+  await expect(page.getByText(/Sending to the kitchen in/)).toHaveCount(0)
+  expect(stopped).toBeTruthy()
 })

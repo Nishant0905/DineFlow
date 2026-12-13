@@ -1,10 +1,16 @@
-"""Ephemeral proof that the server recognized the exact final voice response."""
+"""Ephemeral proof that the server itself verified spoken consent for this exact transcript and review.
+
+A receipt is minted only when the consent verifier approved the recording (``confirmation_confident``, set
+solely by backend/app/consent_verifier.py during a pending review). It binds the session, the review challenge
+(a fresh random value per review, discarded when the cart changes), the normalized transcript and a 90-second
+expiry with an HMAC key that never leaves the process.
+"""
 import hashlib
 import hmac
 import json
 import time
 
-from .understanding import VOCABULARY, normalize
+from .understanding import normalize
 
 
 def proof(secret, session_id, challenge, text, expires):
@@ -13,8 +19,8 @@ def proof(secret, session_id, challenge, text, expires):
 
 
 def issue(secret, session_id, challenge, result):
-    if (not challenge or not result.get("confirmation_confident") or result.get("needs_review")
-            or normalize(result["transcript"]) not in VOCABULARY["confirm"]):
+    consent = result.get("consent") or {}
+    if not challenge or not result.get("confirmation_confident") or consent.get("decision") != "approve":
         return None
     expires = int(time.time()) + 90
     return f"{expires}.{proof(secret, session_id, challenge, result['transcript'], expires)}"

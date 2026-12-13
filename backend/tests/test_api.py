@@ -5,6 +5,7 @@ from uuid import uuid4
 from fastapi.testclient import TestClient
 
 from app.main import create_app
+from conftest import authorize
 from app.speech import LocalWhisper, SpeechProblem
 
 
@@ -48,6 +49,7 @@ def test_status_and_persistence(client, send, settings):
         assert client.patch(path + "/status", json={"status": status}).json()["status"] == status
     assert send("Is my order ready?")["order"]["status"] == "READY"
     with TestClient(create_app(settings)) as restarted:
+        authorize(restarted, settings)  # Staff sessions survive a restart (stored hashed in SQLite).
         assert restarted.get(path).json()["status"] == "READY"
         assert restarted.get("/api/v1/admin/summary").json()["confirmed_value_paise"] == 5000
     assert client.patch(path + "/status", json={"status": "COMPLETED"}).status_code == 200
@@ -77,9 +79,10 @@ def test_confirmation_concurrency_and_speech_confidence(client, send, sid, monke
     assert client.post("/api/v1/conversations/message", json={**body, "confirmation_confident": True}).status_code == 422
     assert not client.get("/api/v1/orders").json()
 
-    async def recognized_consent(_audio, _language, *, review_pending):
+    async def recognized_consent(_audio, _language, *, review_pending, prior_language=None):
         assert review_pending
-        return {"transcript": "Yes, confirm", "confirmation_confident": True, "needs_review": False}
+        return {"transcript": "Yes, confirm", "confirmation_confident": review_pending, "needs_review": False,
+                "consent": {"decision": "approve" if review_pending else "none"}}
 
     monkeypatch.setattr(client.app.state.speech, "transcribe", recognized_consent)
     token = client.post("/api/v1/speech/transcribe", data={"session_id": sid},
@@ -107,7 +110,7 @@ def test_audio_validation(client):
 
 def test_speech_error_and_missing_binary(settings):
     class FailingWhisper(LocalWhisper):
-        async def transcribe(self, audio, language, *, review_pending=False):
+        async def transcribe(self, audio, language, *, review_pending=False, prior_language=None):
             raise SpeechProblem(504, "speech_timeout", "Transcription timed out.")
 
     with TestClient(create_app(settings, FailingWhisper)) as client:

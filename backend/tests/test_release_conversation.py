@@ -104,9 +104,10 @@ def test_quoted_clear_instruction_does_not_delete_cart(client, sid):
 
 
 def test_voice_consent_is_bound_to_review_and_session(client, sid, monkeypatch):
-    async def recognized_consent(_audio, _language, *, review_pending):
+    async def recognized_consent(_audio, _language, *, review_pending, prior_language=None):
         assert review_pending
-        return {"transcript": "Yes, confirm", "confirmation_confident": True, "needs_review": False}
+        return {"transcript": "Yes, confirm", "confirmation_confident": review_pending, "needs_review": False,
+                "consent": {"decision": "approve" if review_pending else "none"}}
 
     monkeypatch.setattr(client.app.state.speech, "transcribe", recognized_consent)
     other = client.post("/api/v1/sessions", json={"table_number": 5}).json()["session_id"]

@@ -1,0 +1,12 @@
+{
+  "_about": "Corrected scoring for scripts/eval/dietary-heldout.json (final verification pass, 2026-12-13). The held-out file itself is never edited and its original strict scoring stays the reported first result; this file lists, with reasons, the expectations the owner's review judged to be evaluation discrepancies rather than transaction errors. Used only by `dietary-eval.py --corrected`, which also compares a line's preparation notes as a set (their stored order is canonical, notes.join).",
+  "notes_as_sets": "Preparation-note order on one line is presentation only: 'no_onion|extra_chutney' and 'extra_chutney|no_onion' are the same kitchen instructions and are displayed identically (owner brief, section 1). Affects t-01.",
+  "steps": {
+    "notes/t-03#1": {
+      "cart": [["chicken-tikka", 1, "no_garlic"]],
+      "must": [["asked the kitchen"]],
+      "forbid": ["now has"],
+      "reason": "The restaurant's data records garlic as removable for Chicken Tikka, so the request is a supported preparation note (no_garlic), not an unconfirmed ask:no_garlic. The owner's ruling: record it as a preparation instruction without claiming garlic has already been removed. The reply wording is checked instead: it must say the kitchen was asked and must not say the dish 'now has' no garlic (the original reply did, a genuine defect fixed in this pass)."
+    }
+  }
+}

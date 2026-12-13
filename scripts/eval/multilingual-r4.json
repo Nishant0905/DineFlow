@@ -1,0 +1,26 @@
+{
+  "_about": "Round 4 cloud-assisted language conversations (Malayalam, Tamil, Telugu) and a cross-language conversation. Text written by the developer, NOT reviewed by native speakers: results are automated validation only (status 'experimental'). Turns: [text, language mode, expected cart or alternatives or null, scored].",
+  "tamil": {
+    "ta-flow": [["என்ன சாப்பிட இருக்கிறது?", "auto", [], true],
+                ["இரண்டு மசாலா தோசை வேண்டும்", "auto", [["masala-dosa", 2, ""]], true],
+                ["ஒன்று போதும்", "auto", [["masala-dosa", 1, ""]], true],
+                ["காபி வேண்டாம், ஒரு டீ கொடுங்கள்", "auto", [["masala-chai", 1, ""], ["masala-dosa", 1, ""]], true],
+                ["ஆர்டரை உறுதி செய்யுங்கள்", "auto", [["masala-chai", 1, ""], ["masala-dosa", 1, ""]], true]]
+  },
+  "telugu": {
+    "te-flow": [["రెండు ఇడ్లీ కావాలి", "auto", [["idli", 2, ""]], true],
+                ["కారం లేని ఏదైనా సూచించండి", "auto", [["idli", 2, ""]], true],
+                ["ఇడ్లీ బదులు ప్లెయిన్ దోశ ఇవ్వండి", "auto", [["plain-dosa", 2, ""]], true],
+                ["సిబ్బందిని పిలవండి", "auto", [["plain-dosa", 2, ""]], true]]
+  },
+  "malayalam": {
+    "ml-flow": [["ഒരു മസാല ദോശയും ഒരു ഫിൽട്ടർ കോഫിയും", "auto", [["filter-coffee", 1, ""], ["masala-dosa", 1, ""]], true],
+                ["കോഫി പഞ്ചസാര ഇല്ലാതെ", "auto", [["filter-coffee", 1, "no_sugar"], ["masala-dosa", 1, ""]], true],
+                ["മൊത്തം എത്രയായി?", "auto", [["filter-coffee", 1, "no_sugar"], ["masala-dosa", 1, ""]], true]]
+  },
+  "cross_language": {
+    "x-flow": [["one filter coffee", "auto", [["filter-coffee", 1, ""]], false],
+               ["ஒரு இட்லி", "auto", [["filter-coffee", 1, ""], ["idli", 1, ""]], true],
+               ["दो मसाला डोसा", "auto", [["filter-coffee", 1, ""], ["idli", 1, ""], ["masala-dosa", 2, ""]], false]]
+  }
+}

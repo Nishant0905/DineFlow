@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ApiError, type Capability, type Lang, type LanguageMode, type Transcript } from './data'
+import { ApiError, type Capability, type ConsentReport, type Lang, type LanguageMode, type Transcript } from './data'
 
 type SpeechResult = { isFinal: boolean; 0: { transcript: string; confidence: number } }
 type BrowserSpeech = {
@@ -19,10 +19,29 @@ const browser = window as Window & {
 }
 const Recognition = browser.SpeechRecognition ?? browser.webkitSpeechRecognition
 export const browserSpeechAvailable = Boolean(Recognition)
-const preferredVoice: Record<Lang, RegExp> = {
+const preferredVoice: Partial<Record<Lang, RegExp>> = {
   'en-IN': /\b(?:Tara|Veena)\b/i,
   'hi-IN': /\bLekha\b/i,
   'kn-IN': /\bSoumya\b/i,
+}
+export type Playback = {
+  language: Lang
+  source: 'server' | 'browser' | 'none'
+  provider: string | null
+  model: string | null
+  voice: string | null
+  cache: string | null
+  fallbackReason: string | null
+  text: string
+  at: number
+}
+const playbackLog: Playback[] = []
+/** What was actually played, for the voice diagnostics view and the browser tests (window.__dineflowPlayback). */
+function publishPlayback(entry: Playback) {
+  playbackLog.push(entry)
+  if (playbackLog.length > 50) playbackLog.shift()
+  ;(window as Window & { __dineflowPlayback?: Playback[] }).__dineflowPlayback = playbackLog
+  window.dispatchEvent(new CustomEvent<Playback>('dineflow-playback', { detail: entry }))
 }
 type Phase = 'ready' | 'requesting' | 'listening' | 'processing' | 'responding' | 'error'
 
@@ -31,6 +50,7 @@ function upload(
   mode: LanguageMode,
   session: string | null,
   diagnostics: boolean,
+  interruption: string | undefined,
   xhr: XMLHttpRequest,
   progress: (p: number | null) => void,
 ): Promise<Transcript> {
@@ -39,6 +59,7 @@ function upload(
     data.append('audio', blob, 'recording')
     data.append('language', mode)
     if (session) data.append('session_id', session)
+    if (interruption) data.append('interruption_id', interruption)
     if (diagnostics) data.append('diagnostics', 'true')
     xhr.open('POST', '/api/v1/speech/transcribe')
     xhr.responseType = 'json'
@@ -49,7 +70,10 @@ function upload(
     xhr.onload = () =>
       xhr.status === 200 && xhr.response
         ? resolve(xhr.response)
-        : reject(new ApiError(xhr.response?.detail ?? '', xhr.response?.code ?? 'speech_failed', xhr.status))
+        : reject(
+            new ApiError(xhr.response?.detail ?? '', xhr.response?.code ?? 'speech_failed', xhr.status,
+              xhr.response?.consent_report),
+          )
     xhr.onerror = () => reject(new ApiError('', 'network', 0))
     xhr.ontimeout = () => reject(new ApiError('', 'speech_timeout', 504))
     xhr.onabort = () => reject(new DOMException('Cancelled', 'AbortError'))
@@ -64,9 +88,12 @@ export function useVoice(
   diagnostics: boolean,
   cap: Capability | null,
   onTranscript: (value: Transcript, source: 'local' | 'browser') => Promise<void>,
+  beforeRecording: () => Promise<string | undefined>,
 ) {
   const [phase, setPhase] = useState<Phase>('ready')
   const [error, setError] = useState('')
+  // The consent report of the last refused recording (microphone evaluation view only).
+  const [errorReport, setErrorReport] = useState<ConsentReport | null>(null)
   const [elapsed, setElapsed] = useState(0)
   const [progress, setProgress] = useState<number | null>(null)
   const [muted, setMuted] = useState(() => localStorage.getItem('dineflow-mute') === 'true')
@@ -156,7 +183,8 @@ export function useVoice(
     return () => clearInterval(clock)
   }, [phase])
 
-  function fail(code: string) {
+  function fail(code: string, report: ConsentReport | null = null) {
+    setErrorReport(report)
     setError(code)
     setPhase('error')
   }
@@ -172,76 +200,105 @@ export function useVoice(
       stopSpeech()
       setNoVoice(failed)
     }
+    const base: Playback = {
+      language: replyLanguage, source: 'none', provider: null, model: null, voice: null, cache: null,
+      fallbackReason: null, text, at: Date.now(),
+    }
+    // The server's own voice (enhanced: Bulbul v3 "shubh" for every language; keyless: Piper for English, eSpeak NG
+    // otherwise) is always tried first.
+    // The browser's built-in speech is only a fallback, and the reason it was needed is recorded.
+    const serverLocales = cap?.synthesis?.server_locales ?? cap?.synthesis?.locales ?? []
 
-    async function playLocal() {
+    function browserVoice(reason: string) {
       if (!current()) return
-      if (!cap?.synthesis?.locales.includes(replyLanguage)) {
+      const synth = window.speechSynthesis
+      const voices = synth?.getVoices().filter((voice) => voice.localService) ?? []
+      const target = replyLanguage.toLowerCase()
+      const localeOf = (voice: SpeechSynthesisVoice) => voice.lang.toLowerCase().replaceAll('_', '-')
+      const selected = voices.find((voice) => localeOf(voice) === target && preferredVoice[replyLanguage]?.test(voice.name))
+        ?? voices.find((voice) => localeOf(voice) === target)
+        ?? voices.find((voice) => localeOf(voice).split('-')[0] === target.split('-')[0])
+      if (!synth || !selected) {
+        publishPlayback({ ...base, fallbackReason: `${reason}; no browser voice` })
         finished(true)
         return
       }
+      publishPlayback({ ...base, source: 'browser', provider: 'browser speechSynthesis', voice: selected.name,
+                        fallbackReason: reason })
+      const utterance = new SpeechSynthesisUtterance(text)
+      audio.utterance = utterance
+      utterance.lang = replyLanguage
+      utterance.voice = selected
+      const failed = () => {
+        if (!current() || audio.utterance !== utterance) return
+        utterance.onend = utterance.onerror = null
+        audio.utterance = null
+        synth.cancel()
+        finished(true)
+      }
+      utterance.onend = () => finished()
+      utterance.onstart = () => {
+        clearTimeout(audio.playbackTimer)
+        audio.playbackTimer = window.setTimeout(failed, Math.max(15000, text.length * 160))
+      }
+      utterance.onerror = failed
+      setPhase('responding')
+      audio.playbackTimer = window.setTimeout(failed, 1800)
+      try {
+        synth.speak(utterance)
+      } catch {
+        failed()
+      }
+    }
+
+    async function playServer() {
       setPhase('responding')
       const request = new AbortController()
       audio.playbackRequest = request
+      let reason = 'server_audio_failed'
       try {
         const response = await fetch('/api/v1/speech/synthesize', {
           method: 'POST',
-          signal: AbortSignal.any([request.signal, AbortSignal.timeout(5000)]),
+          signal: AbortSignal.any([request.signal, AbortSignal.timeout(12000)]),
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ text, language: replyLanguage }),
+          // The session lets the administrator-only Intelligence Inspector attribute the voice to this turn.
+          body: JSON.stringify({ text, language: replyLanguage, ...(session ? { session_id: session } : {}) }),
         })
-        if (!response.ok) throw new Error('Synthesis unavailable')
+        if (!response.ok) {
+          reason = `server_http_${response.status}`
+          throw new Error(reason)
+        }
+        const header = (name: string) => response.headers.get(`X-DineFlow-TTS-${name}`) || null
+        const info: Playback = {
+          ...base, source: 'server', provider: header('Provider'), model: header('Model'), voice: header('Voice'),
+          cache: header('Cache'), fallbackReason: header('Fallback'),
+        }
         const blob = await response.blob()
         if (!current()) return
         audio.playbackUrl = URL.createObjectURL(blob)
         const player = new Audio(audio.playbackUrl)
         audio.playback = player
         player.onplaying = () => {
-          if (current()) setPhase('responding')
+          if (!current()) return
+          setPhase('responding')
+          publishPlayback({ ...info, at: Date.now() })
         }
         player.onended = () => finished()
-        player.onerror = () => finished(true)
+        player.onerror = () => {
+          if (current() && audio.playback === player) browserVoice('server_audio_decode_error')
+        }
+        reason = 'server_audio_play_blocked'
         await player.play()
-      } catch {
-        finished(true)
+      } catch (e) {
+        if (!current() || request.signal.aborted) return
+        if (e instanceof DOMException && e.name === 'TimeoutError') reason = 'server_audio_timeout'
+        audio.playback = null
+        browserVoice(reason)
       }
     }
 
-    const synth = window.speechSynthesis
-    const voices = synth?.getVoices().filter((voice) => voice.localService) ?? []
-    const target = replyLanguage.toLowerCase()
-    const localeOf = (voice: SpeechSynthesisVoice) => voice.lang.toLowerCase().replaceAll('_', '-')
-    const selected = voices.find((voice) => localeOf(voice) === target && preferredVoice[replyLanguage].test(voice.name))
-      ?? voices.find((voice) => localeOf(voice) === target)
-      ?? voices.find((voice) => localeOf(voice).split('-')[0] === target.split('-')[0])
-    if (!synth || !selected) {
-      void playLocal()
-      return
-    }
-    const utterance = new SpeechSynthesisUtterance(text)
-    audio.utterance = utterance
-    utterance.lang = replyLanguage
-    utterance.voice = selected
-    const browserFailed = () => {
-      if (!current() || audio.utterance !== utterance) return
-      clearTimeout(audio.playbackTimer)
-      utterance.onend = utterance.onerror = null
-      audio.utterance = null
-      synth.cancel()
-      void playLocal()
-    }
-    utterance.onend = () => finished()
-    utterance.onstart = () => {
-      clearTimeout(audio.playbackTimer)
-      audio.playbackTimer = window.setTimeout(browserFailed, Math.max(15000, text.length * 160))
-    }
-    utterance.onerror = browserFailed
-    setPhase('responding')
-    audio.playbackTimer = window.setTimeout(browserFailed, 1800)
-    try {
-      synth.speak(utterance)
-    } catch {
-      browserFailed()
-    }
+    if (serverLocales.includes(replyLanguage)) void playServer()
+    else browserVoice(`server_has_no_voice_for_${replyLanguage}`)
   }
 
   function stopRecording() {
@@ -266,6 +323,14 @@ export function useVoice(
     setPhase('requesting')
     const generation = ++audio.generation
     const current = () => audio.generation === generation
+    let interruption: string | undefined
+    try {
+      interruption = await beforeRecording()
+    } catch {
+      if (current()) fail('interruption_unconfirmed')
+      return
+    }
+    if (!current()) return
     if (performance.now() - audio.quietSince < 380 || window.speechSynthesis?.speaking) {
       await new Promise((resolve) => setTimeout(resolve, 400))
     }
@@ -323,6 +388,7 @@ export function useVoice(
                 transcript: result.transcript,
                 needs_review: result.confidence < 0.6,
                 confirmation_confident: result.confidence >= 0.85,
+                interruption_id: interruption,
               },
               'browser',
             )
@@ -438,10 +504,11 @@ export function useVoice(
           const xhr = new XMLHttpRequest()
           audio.xhr = xhr
           setProgress(0)
-          const result = await upload(new Blob(chunks, { type: recorder.mimeType }), mode, session, diagnostics, xhr, setProgress)
+          const result = await upload(new Blob(chunks, { type: recorder.mimeType }), mode, session, diagnostics,
+            interruption, xhr, setProgress)
           if (current()) await callback.current(result, 'local')
         } catch (e) {
-          if (current()) fail(e instanceof ApiError ? e.code : 'speech_failed')
+          if (current()) fail(e instanceof ApiError ? e.code : 'speech_failed', e instanceof ApiError ? (e.consentReport ?? null) : null)
         } finally {
           if (current()) {
             audio.xhr = null
@@ -469,6 +536,7 @@ export function useVoice(
   return {
     phase,
     error,
+    errorReport,
     elapsed,
     progress,
     level,

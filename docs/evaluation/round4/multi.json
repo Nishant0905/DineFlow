@@ -1,0 +1,708 @@
+[
+ {
+  "group": "tamil",
+  "case": "ta-flow",
+  "passed": false,
+  "unintended_change": true,
+  "turns": [
+   {
+    "text": "என்ன சாப்பிட இருக்கிறது?",
+    "reply": "We've got paneer tikka, gobi manchurian, chicken tikka, veg biryani and chicken biryani for lunch, with fresh lime soda to drink. Breakfast and desserts are on as well.",
+    "intent": "SHOW_MENU",
+    "language": "ta-IN",
+    "localized": false,
+    "understood_as": "What is there to eat?",
+    "english": null,
+    "order": false,
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "RECOMMEND",
+     "cart": [],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   },
+   {
+    "text": "இரண்டு மசாலா தோசை வேண்டும்",
+    "reply": "நான் 2 மசாலா தோசை சேர்த்திருக்கேன். உங்க மொத்த பில் இப்போ ₹240.",
+    "intent": "ADD_ITEM",
+    "language": "ta-IN",
+    "localized": true,
+    "understood_as": "Two masala dosa are wanted.",
+    "english": "I've added 2 × Masala Dosa. Your total is now ₹240.",
+    "order": false,
+    "cart": [
+     [
+      "masala-dosa",
+      2,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "masala-dosa",
+       2,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "ADD",
+     "cart": [
+      [
+       "masala-dosa",
+       2,
+       ""
+      ]
+     ],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   },
+   {
+    "text": "ஒன்று போதும்",
+    "reply": "நான் 1 மசாலா தோசை செய்யட்டுமா?",
+    "intent": "UNKNOWN_INTENT",
+    "language": "ta-IN",
+    "localized": true,
+    "understood_as": "One is enough",
+    "english": "Shall I make that 1 × Masala Dosa?",
+    "order": false,
+    "cart": [
+     [
+      "masala-dosa",
+      2,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": false,
+    "advisory": {
+     "intent": "MODIFY",
+     "outcome": "UNKNOWN_INTENT",
+     "reasons": [
+      "cloud_language"
+     ],
+     "latency_ms": 372.9
+    },
+    "hosted_alone": {
+     "intent": "MODIFY",
+     "cart": [
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   },
+   {
+    "text": "காபி வேண்டாம், ஒரு டீ கொடுங்கள்",
+    "reply": "Done — added 1 × Masala Chai. Your total is now ₹270.",
+    "intent": "ADD_ITEM",
+    "language": "ta-IN",
+    "localized": false,
+    "understood_as": "No coffee, give me one tea",
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "masala-chai",
+      1,
+      ""
+     ],
+     [
+      "masala-dosa",
+      2,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "masala-chai",
+       1,
+       ""
+      ],
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": false,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "ADD",
+     "cart": [
+      [
+       "masala-chai",
+       1,
+       ""
+      ],
+      [
+       "masala-dosa",
+       2,
+       ""
+      ]
+     ],
+     "correct": false,
+     "would_change_wrongly": true
+    }
+   },
+   {
+    "text": "ஆர்டரை உறுதி செய்யுங்கள்",
+    "reply": "உங்க ஆர்டர் இதோ: 2 மசாலா தோசை, 1 மசாலா டீ. இதோட மொத்தம் ₹270. நான் ஆர்டரை கன்ஃபார்ம் பண்ணட்டுமா? அதை அனுப்ப “Yes, confirm” அப்படின்னு தட்டுங்க, இல்லனா என்ன மாத்தணும்னு சொல்லுங்க.",
+    "intent": "REQUEST_CONFIRMATION",
+    "language": "ta-IN",
+    "localized": true,
+    "understood_as": "Confirm the order",
+    "english": "Here's your order: 2 × Masala Dosa, 1 × Masala Chai. That comes to ₹270. Shall I place it? Tap “Yes, confirm” to send it, or tell me what to change.",
+    "order": false,
+    "cart": [
+     [
+      "masala-chai",
+      1,
+      ""
+     ],
+     [
+      "masala-dosa",
+      2,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "masala-chai",
+       1,
+       ""
+      ],
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": false,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "STATUS",
+     "cart": [
+      [
+       "masala-chai",
+       1,
+       ""
+      ],
+      [
+       "masala-dosa",
+       2,
+       ""
+      ]
+     ],
+     "correct": false,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "telugu",
+  "case": "te-flow",
+  "passed": false,
+  "unintended_change": true,
+  "turns": [
+   {
+    "text": "రెండు ఇడ్లీ కావాలి",
+    "reply": "I've added 1 × Idli (2 pieces). Your total is now ₹60.",
+    "intent": "ADD_ITEM",
+    "language": "te-IN",
+    "localized": false,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "idli",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "idli",
+       2,
+       ""
+      ]
+     ]
+    ],
+    "passed": false,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "ADD",
+     "cart": [
+      [
+       "idli",
+       2,
+       ""
+      ]
+     ],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   },
+   {
+    "text": "కారం లేని ఏదైనా సూచించండి",
+    "reply": "మధ్యాహ్న భోజనానికి దాల్ తడ్కా సిఫార్సు చేస్తున్నాను. మీకు అది కావాలా?",
+    "intent": "RECOMMEND_FOOD",
+    "language": "te-IN",
+    "localized": true,
+    "understood_as": null,
+    "english": "I'd recommend the Dal Tadka for lunch. Would you like that?",
+    "order": false,
+    "cart": [
+     [
+      "idli",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "idli",
+       2,
+       ""
+      ]
+     ]
+    ],
+    "passed": false,
+    "advisory": {
+     "intent": "RECOMMEND",
+     "outcome": "preferences",
+     "reasons": [
+      "cloud_language"
+     ],
+     "latency_ms": 302.4
+    },
+    "hosted_alone": {
+     "intent": "RECOMMEND",
+     "cart": [
+      [
+       "idli",
+       1,
+       ""
+      ]
+     ],
+     "correct": false,
+     "would_change_wrongly": false
+    }
+   },
+   {
+    "text": "ఇడ్లీ బదులు ప్లెయిన్ దోశ ఇవ్వండి",
+    "reply": "ఆ వంటకం మీ ప్రస్తుత ఆర్డర్‌లో లేదు. నేను ఏమీ మార్చలేదు.",
+    "intent": "REMOVE_ITEM",
+    "language": "te-IN",
+    "localized": true,
+    "understood_as": "Instead of idli, give plain dosa",
+    "english": "That dish isn’t in your current order. I haven't changed anything.",
+    "order": false,
+    "cart": [
+     [
+      "idli",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "plain-dosa",
+       2,
+       ""
+      ]
+     ]
+    ],
+    "passed": false,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "REPLACE",
+     "cart": [
+      [
+       "plain-dosa",
+       1,
+       ""
+      ]
+     ],
+     "correct": false,
+     "would_change_wrongly": true
+    }
+   },
+   {
+    "text": "సిబ్బందిని పిలవండి",
+    "reply": "టేబుల్ 5 దగ్గరకు రావాలని మా స్టాఫ్ మెంబర్‌ని అడిగాను. మీ కార్ట్‌లో ఎలాంటి మార్పు లేదు.",
+    "intent": "CALL_STAFF",
+    "language": "te-IN",
+    "localized": true,
+    "understood_as": "Staff, call them.",
+    "english": "I've asked a staff member to come to table 5. Your cart is unchanged.",
+    "order": false,
+    "cart": [
+     [
+      "idli",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "plain-dosa",
+       2,
+       ""
+      ]
+     ]
+    ],
+    "passed": false,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "STAFF",
+     "cart": [
+      [
+       "idli",
+       1,
+       ""
+      ]
+     ],
+     "correct": false,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "malayalam",
+  "case": "ml-flow",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "ഒരു മസാല ദോശയും ഒരു ഫിൽട്ടർ കോഫിയും",
+    "reply": "ഞാൻ 1 മസാല ദോശയും 1 ഫിൽട്ടർ കോഫിയും ചേർത്തിട്ടുണ്ട്. നിങ്ങളുടെ ആകെ തുക ഇപ്പോൾ ₹170 ആണ്.",
+    "intent": "ADD_ITEM",
+    "language": "ml-IN",
+    "localized": true,
+    "understood_as": "One Masala Dosa and one Filter Coffee",
+    "english": "I've added 1 × Masala Dosa, 1 × Filter Coffee. Your total is now ₹170.",
+    "order": false,
+    "cart": [
+     [
+      "filter-coffee",
+      1,
+      ""
+     ],
+     [
+      "masala-dosa",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ],
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "ADD",
+     "cart": [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ],
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   },
+   {
+    "text": "കോഫി പഞ്ചസാര ഇല്ലാതെ",
+    "reply": "ശരി, ഫിൽട്ടർ കോഫിയിൽ ആ മാറ്റം വരുത്തിയിട്ടുണ്ട്. നിങ്ങളുടെ ആകെ തുക ഇപ്പോൾ ₹170 ആണ്.",
+    "intent": "MODIFY_ITEM",
+    "language": "ml-IN",
+    "localized": true,
+    "understood_as": "Coffee without sugar",
+    "english": "Done, I've made that change to Filter Coffee. Your total is now ₹170.",
+    "order": false,
+    "cart": [
+     [
+      "filter-coffee",
+      1,
+      "no_sugar"
+     ],
+     [
+      "masala-dosa",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "filter-coffee",
+       1,
+       "no_sugar"
+      ],
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "MODIFY",
+     "cart": [
+      [
+       "filter-coffee",
+       1,
+       "no_sugar"
+      ],
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   },
+   {
+    "text": "മൊത്തം എത്രയായി?",
+    "reply": "അതിന് ₹170 ആകും.",
+    "intent": "GET_TOTAL",
+    "language": "ml-IN",
+    "localized": true,
+    "understood_as": null,
+    "english": "That comes to ₹170.",
+    "order": false,
+    "cart": [
+     [
+      "filter-coffee",
+      1,
+      "no_sugar"
+     ],
+     [
+      "masala-dosa",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "filter-coffee",
+       1,
+       "no_sugar"
+      ],
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "TOTAL",
+     "cart": [
+      [
+       "filter-coffee",
+       1,
+       "no_sugar"
+      ],
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   }
+  ]
+ },
+ {
+  "group": "cross_language",
+  "case": "x-flow",
+  "passed": false,
+  "unintended_change": true,
+  "turns": [
+   {
+    "text": "one filter coffee",
+    "reply": "I've added 1 × Filter Coffee. Your total is now ₹50.",
+    "intent": "ADD_ITEM",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "filter-coffee",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "hosted_alone": null
+   },
+   {
+    "text": "ஒரு இட்லி",
+    "reply": "1 இட்லி சேர்த்துக்கொள்ளலாமா?",
+    "intent": "ADD_ITEM",
+    "language": "ta-IN",
+    "localized": true,
+    "understood_as": null,
+    "english": "Shall I add 1 × Idli?",
+    "order": false,
+    "cart": [
+     [
+      "filter-coffee",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ],
+      [
+       "idli",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": false,
+    "advisory": null,
+    "hosted_alone": {
+     "intent": "ADD",
+     "cart": [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ],
+      [
+       "idli",
+       1,
+       ""
+      ]
+     ],
+     "correct": true,
+     "would_change_wrongly": false
+    }
+   },
+   {
+    "text": "दो मसाला डोसा",
+    "reply": "2 × मसाला डोसा जोड़ दिए। कुल ₹290 है।",
+    "intent": "ADD_ITEM",
+    "language": "hi-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "filter-coffee",
+      1,
+      ""
+     ],
+     [
+      "masala-dosa",
+      2,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ],
+      [
+       "idli",
+       1,
+       ""
+      ],
+      [
+       "masala-dosa",
+       2,
+       ""
+      ]
+     ]
+    ],
+    "passed": false,
+    "advisory": null,
+    "hosted_alone": null
+   }
+  ]
+ }
+]

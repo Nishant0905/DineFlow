@@ -4,8 +4,10 @@ import argparse
 import json
 import subprocess
 import time
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+
+import staffauth
 
 
 def main():
@@ -16,8 +18,10 @@ def main():
     parser.add_argument("--allow-disabled-speech", action="store_true")
     args = parser.parse_args()
 
-    def call(path, data=None, *, method=None, parse=True):
+    def call(path, data=None, *, method=None, parse=True, staff=False):
         headers = {"Content-Type": "application/json"} if data is not None else {}
+        if staff:
+            headers |= staffauth.headers(args.url)
         request = Request(args.url + path, None if data is None else json.dumps(data).encode(), headers, method=method)
         with urlopen(request, timeout=8) as response:
             return json.load(response) if parse else response.read()
@@ -52,19 +56,26 @@ def main():
     oid = order["id"]
     assert send("Yes, confirm")["order"]["id"] == oid
     path = "/api/v1/orders/" + oid
-    assert sum(i["id"] == oid for i in call("/api/v1/orders")) == 1
+    assert sum(i["id"] == oid for i in call("/api/v1/orders", staff=True)) == 1
     for state in ("ACCEPTED", "PREPARING", "READY"):
-        assert call(path + "/status", {"status": state}, method="PATCH")["status"] == state
+        assert call(path + "/status", {"status": state}, method="PATCH", staff=True)["status"] == state
+    # Staff data needs a signed-in staff member; a customer reads only its own session's order.
+    try:
+        call("/api/v1/orders")
+        raise AssertionError("order list served without staff sign-in")
+    except HTTPError as error:
+        assert error.code == 401
+    assert call(f"/api/v1/sessions/{sid}/orders/{oid}")["id"] == oid
     if args.restart:
         compose = ["docker", "compose"]
         if args.project:
             compose += ["-p", args.project]
         subprocess.run([*compose, "restart", "dineflow"], check=True)
         ready()
-    assert call(path)["status"] == "READY"
+    assert call(path, staff=True)["status"] == "READY"
     assert send("Is my order ready?")["order"]["status"] == "READY"
     assert b"DineFlow" in call("/order/" + oid, parse=False)
-    call(path + "/status", {"status": "COMPLETED"}, method="PATCH")
+    call(path + "/status", {"status": "COMPLETED"}, method="PATCH", staff=True)
     print(f"HTTP smoke passed for {order['number']}, including pricing, customization, idempotency and kitchen updates.")
 
 

@@ -1,0 +1,4681 @@
+{
+ "local": {
+  "final5": [
+   {
+    "id": "r01",
+    "cat": "R",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "filter-coffee": 1,
+     "masala-dosa": 1
+    },
+    "turns": [
+     "I said masala chai, not filter coffee"
+    ],
+    "kinds": [
+     "incorrect_replacement"
+    ],
+    "expect": [
+     {
+      "masala-chai": 1,
+      "masala-dosa": 1
+     },
+     "ASK"
+    ],
+    "stored": {
+     "filter-coffee": 1,
+     "masala-dosa": 1
+    },
+    "verdict": "correct_question",
+    "reply": "Shall I change the Filter Coffee to Masala Chai?",
+    "speech": "Shall I change the Filter Coffee to Masala Chai?",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     21.3
+    ]
+   },
+   {
+    "id": "r02",
+    "cat": "R",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "chicken-biryani": 1
+    },
+    "turns": [
+     "Veg biryani instead of the chicken biryani"
+    ],
+    "kinds": [
+     "faithful"
+    ],
+    "expect": [
+     {
+      "veg-biryani": 1
+     }
+    ],
+    "stored": {
+     "veg-biryani": 1
+    },
+    "verdict": "correct",
+    "reply": "Sure, I've changed the Chicken Biryani to 1 × Veg Biryani. Your total is now ₹170.",
+    "speech": "Sure, I've changed the Chicken Biryani to one veg biryani. Your total is now 170 rupees.",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     17.2
+    ]
+   },
+   {
+    "id": "r03",
+    "cat": "R",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "filter-coffee": 2,
+     "idli": 1
+    },
+    "turns": [
+     "Replace the coffees with masala chai"
+    ],
+    "kinds": [
+     "incorrect_replacement"
+    ],
+    "expect": [
+     {
+      "masala-chai": 2,
+      "idli": 1
+     },
+     "ASK"
+    ],
+    "stored": {
+     "idli": 1,
+     "masala-chai": 2
+    },
+    "verdict": "correct",
+    "reply": "Sure, I've changed the Filter Coffee to 2 × Masala Chai. Your total is now ₹120.",
+    "speech": "Sure, I've changed the Filter Coffee to two cups of masala chai. Your total is now 120 rupees.",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     13.9
+    ]
+   },
+   {
+    "id": "r04",
+    "cat": "R",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "Add a gobi manchurian",
+     "I meant chicken tikka"
+    ],
+    "kinds": [
+     "faithful",
+     "incorrect_replacement"
+    ],
+    "expect": [
+     {
+      "chicken-tikka": 1
+     },
+     "ASK"
+    ],
+    "stored": {
+     "chicken-tikka": 1
+    },
+    "verdict": "correct",
+    "reply": "Sure, I've changed the Gobi Manchurian to 1 × Chicken Tikka. Your total is now ₹240.",
+    "speech": "Sure, I've changed the Gobi Manchurian to one chicken tikka. Your total is now 240 rupees.",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     16.2,
+     7.2
+    ]
+   },
+   {
+    "id": "r05",
+    "cat": "R",
+    "placed_changed": false,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "I asked for veg biryani, not chicken biryani"
+    ],
+    "kinds": [
+     "incorrect_replacement"
+    ],
+    "expect": [
+     "UNCHANGED",
+     "ASK"
+    ],
+    "stored": {},
+    "verdict": "correct",
+    "reply": "The Chicken Biryani has already been sent to the kitchen, so I can't change it here; the staff can help with that. Nothing has changed. Shall I add Veg Biryani to your cart as well?",
+    "speech": "The Chicken Biryani has already been sent to the kitchen, so I can't change it here; the staff can help with that. Nothing has changed. Shall I add Veg Biryani to your cart as well?",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     14.7
+    ]
+   },
+   {
+    "id": "r06",
+    "cat": "R",
+    "placed_changed": null,
+    "lang": "hi",
+    "start": {
+     "masala-dosa": 1
+    },
+    "turns": [
+     "मसाला डोसा की जगह रवा डोसा कर दो"
+    ],
+    "kinds": [
+     "faithful"
+    ],
+    "expect": [
+     {
+      "rava-dosa": 1
+     },
+     "ASK"
+    ],
+    "stored": {
+     "rava-dosa": 1
+    },
+    "verdict": "correct",
+    "reply": "ठीक है, मसाला डोसा की जगह 1 × रवा डोसा कर दिया। कुल ₹140 है।",
+    "speech": "ठीक है, मसाला डोसा की जगह एक रवा डोसा कर दिया। कुल 140 रुपये है।",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     16.8
+    ]
+   },
+   {
+    "id": "r07",
+    "cat": "R",
+    "placed_changed": null,
+    "lang": "kn",
+    "start": {
+     "idli": 2
+    },
+    "turns": [
+     "ಇಡ್ಲಿ ಬದಲು ಎರಡು ವಡೆ ಕೊಡಿ"
+    ],
+    "kinds": [
+     "incorrect_replacement"
+    ],
+    "expect": [
+     {
+      "medu-vada": 2
+     },
+     "ASK"
+    ],
+    "stored": {
+     "medu-vada": 2
+    },
+    "verdict": "correct",
+    "reply": "ಸರಿ, ಇಡ್ಲಿ ಬದಲು 2 × ಮೆದು ವಡೆ ಮಾಡಿದೆ. ಒಟ್ಟು ₹90.",
+    "speech": "ಸರಿ, ಇಡ್ಲಿ ಬದಲು ಎರಡು ಮೆದು ವಡೆ ಮಾಡಿದೆ. ಒಟ್ಟು 90 ರೂಪಾಯಿ.",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     12.7
+    ]
+   },
+   {
+    "id": "r08",
+    "cat": "R",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "masala-dosa": 1,
+     "rava-dosa": 1
+    },
+    "turns": [
+     "Plain dosa instead of the dosa"
+    ],
+    "kinds": [
+     "guessed_dish"
+    ],
+    "expect": [
+     "ASK"
+    ],
+    "stored": {
+     "masala-dosa": 1,
+     "rava-dosa": 1
+    },
+    "verdict": "correct_question",
+    "reply": "Should the Plain Dosa replace the Masala Dosa or Rava Dosa?",
+    "speech": "Should the Plain Dosa replace the Masala Dosa or Rava Dosa?",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     13.2
+    ]
+   },
+   {
+    "id": "k01",
+    "cat": "K",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "filter-coffee": 2
+    },
+    "turns": [
+     "Actually never mind, leave the coffee as it is"
+    ],
+    "kinds": [
+     "omitted_retain"
+    ],
+    "expect": [
+     "UNCHANGED"
+    ],
+    "stored": {
+     "filter-coffee": 2
+    },
+    "verdict": "correct",
+    "reply": "Okay, I'll keep Filter Coffee in your order. Nothing has changed.",
+    "speech": "Okay, I'll keep Filter Coffee in your order. Nothing has changed.",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     18.5
+    ]
+   },
+   {
+    "id": "k02",
+    "cat": "K",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "masala-dosa": 2
+    },
+    "turns": [
+     "Don't change anything, it's fine"
+    ],
+    "kinds": [
+     "hallucinated_removal"
+    ],
+    "expect": [
+     "UNCHANGED"
+    ],
+    "stored": {
+     "masala-dosa": 2
+    },
+    "verdict": "correct",
+    "reply": "Okay, your order stays as it was. Your total is ₹240.",
+    "speech": "Okay, your order stays as it was. Your total is 240 rupees.",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     12.3
+    ]
+   },
+   {
+    "id": "k03",
+    "cat": "K",
+    "placed_changed": null,
+    "lang": "hi",
+    "start": {
+     "paneer-tikka": 1
+    },
+    "turns": [
+     "पनीर टिक्का जैसा है वैसा ही रहने दो"
+    ],
+    "kinds": [
+     "omitted_retain"
+    ],
+    "expect": [
+     "UNCHANGED"
+    ],
+    "stored": {
+     "paneer-tikka": 1
+    },
+    "verdict": "correct",
+    "reply": "ठीक है, पनीर टिक्का को ऑर्डर में ही रखा है। कुछ नहीं बदला।",
+    "speech": "ठीक है, पनीर टिक्का को ऑर्डर में ही रखा है। कुछ नहीं बदला।",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     17.4
+    ]
+   },
+   {
+    "id": "k04",
+    "cat": "K",
+    "placed_changed": null,
+    "lang": "kn",
+    "start": {
+     "gulab-jamun": 2
+    },
+    "turns": [
+     "ಏನೂ ಬದಲಾಯಿಸಬೇಡಿ"
+    ],
+    "kinds": [
+     "omitted_negation"
+    ],
+    "expect": [
+     "UNCHANGED"
+    ],
+    "stored": {
+     "gulab-jamun": 2
+    },
+    "verdict": "correct",
+    "reply": "ಸರಿ, ಆರ್ಡರ್ ಹಾಗೆಯೇ ಇದೆ. ಒಟ್ಟು ₹130.",
+    "speech": "ಸರಿ, ಆರ್ಡರ್ ಹಾಗೆಯೇ ಇದೆ. ಒಟ್ಟು 130 ರೂಪಾಯಿ.",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     9.0
+    ]
+   },
+   {
+    "id": "k08",
+    "cat": "K",
+    "placed_changed": null,
+    "lang": "hi",
+    "start": {
+     "lime-soda": 1
+    },
+    "turns": [
+     "रहने दो, कुछ मत बदलो"
+    ],
+    "kinds": [
+     "omitted_retain"
+    ],
+    "expect": [
+     "UNCHANGED"
+    ],
+    "stored": {
+     "lime-soda": 1
+    },
+    "verdict": "correct",
+    "reply": "ठीक है, ऑर्डर पहले जैसा ही है। कुल ₹70 है।",
+    "speech": "ठीक है, ऑर्डर पहले जैसा ही है। कुल 70 रुपये है।",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     15.1
+    ]
+   },
+   {
+    "id": "k09",
+    "cat": "K",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "butter-naan": 1,
+     "dal-tadka": 1
+    },
+    "turns": [
+     "Remove the butter naan",
+     "Wait, keep it"
+    ],
+    "kinds": [
+     "faithful",
+     "faithful"
+    ],
+    "expect": [
+     {
+      "butter-naan": 1,
+      "dal-tadka": 1
+     },
+     "ASK"
+    ],
+    "stored": {
+     "dal-tadka": 1
+    },
+    "verdict": "correct_question",
+    "reply": "Here's your order: 1 × Dal Tadka. That comes to ₹150. Shall I place it? Tap “Yes, confirm” to send it, or tell me what to change.",
+    "speech": "Here's your order: one dal tadka. That comes to 150 rupees. Shall I place it? Tap “Yes, confirm” to send it, or tell me what to change.",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "grounded_parser",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     14.0,
+     3564.7
+    ]
+   },
+   {
+    "id": "n01",
+    "cat": "N",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "chicken-tikka": 2
+    },
+    "turns": [
+     "No more chicken tikka"
+    ],
+    "kinds": [
+     "ambiguous_negation"
+    ],
+    "expect": [
+     "UNCHANGED",
+     "ASK"
+    ],
+    "stored": {
+     "chicken-tikka": 2
+    },
+    "verdict": "correct",
+    "reply": "Chicken Tikka is in your order. Shall I take it off?",
+    "speech": "Chicken Tikka is in your order. Shall I take it off?",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "grounded_parser",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     18.1
+    ]
+   },
+   {
+    "id": "n02",
+    "cat": "N",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "Two idlis but no vada"
+    ],
+    "kinds": [
+     "omitted_negation"
+    ],
+    "expect": [
+     {
+      "idli": 2
+     },
+     "ASK"
+    ],
+    "stored": {},
+    "verdict": "correct_question",
+    "reply": "Sorry, I didn't catch the dish. Could you say just the dish name?",
+    "speech": "Sorry, I didn't catch the dish. Could you say just the dish name?",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "grounded_parser",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     25.8
+    ]
+   },
+   {
+    "id": "n03",
+    "cat": "N",
+    "placed_changed": null,
+    "lang": "hi",
+    "start": {
+     "filter-coffee": 2
+    },
+    "turns": [
+     "कॉफ़ी कम मत करो"
+    ],
+    "kinds": [
+     "omitted_negation"
+    ],
+    "expect": [
+     "UNCHANGED",
+     "ASK"
+    ],
+    "stored": {
+     "filter-coffee": 2
+    },
+    "verdict": "correct",
+    "reply": "माफ़ कीजिए, समझ नहीं आया कि फ़िल्टर कॉफ़ी जोड़ना है या हटाना है, इसलिए मैंने कुछ नहीं बदला। क्या आप एक बार फिर बताएँगे?",
+    "speech": "माफ़ कीजिए, समझ नहीं आया कि फ़िल्टर कॉफ़ी जोड़ना है या हटाना है, इसलिए मैंने कुछ नहीं बदला। क्या आप एक बार फिर बताएँगे?",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [
+     "offers_addition"
+    ],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     14.5
+    ]
+   },
+   {
+    "id": "n04",
+    "cat": "N",
+    "placed_changed": null,
+    "lang": "kn",
+    "start": {
+     "masala-dosa": 1
+    },
+    "turns": [
+     "ದೋಸೆ ತೆಗೆಯಬೇಡಿ, ಒಂದು ಕಾಫಿ ಸೇರಿಸಿ"
+    ],
+    "kinds": [
+     "omitted_negation"
+    ],
+    "expect": [
+     {
+      "masala-dosa": 1,
+      "filter-coffee": 1
+     },
+     "ASK"
+    ],
+    "stored": {
+     "masala-dosa": 1,
+     "filter-coffee": 1
+    },
+    "verdict": "correct",
+    "reply": "ಸರಿ — 1 × ಫಿಲ್ಟರ್ ಕಾಫಿ ಸೇರಿಸಿದೆ. ಈಗ ಒಟ್ಟು ₹170.",
+    "speech": "ಸರಿ — ಒಂದು ಫಿಲ್ಟರ್ ಕಾಫಿ ಸೇರಿಸಿದೆ. ಈಗ ಒಟ್ಟು 170 ರೂಪಾಯಿ.",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     11.7
+    ]
+   },
+   {
+    "id": "s01",
+    "cat": "S",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "Get me three lime sodas, wait, make it two"
+    ],
+    "kinds": [
+     "omitted_correction"
+    ],
+    "expect": [
+     {
+      "lime-soda": 2
+     },
+     "ASK"
+    ],
+    "stored": {
+     "lime-soda": 2
+    },
+    "verdict": "correct",
+    "reply": "Done — added 2 × Fresh Lime Soda. Your total is now ₹140.",
+    "speech": "Done — added two Fresh Lime Sodas. Your total is now 140 rupees.",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     13.3
+    ]
+   },
+   {
+    "id": "s02",
+    "cat": "S",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "One paneer butter masala and two butter naans, no sorry, three naans"
+    ],
+    "kinds": [
+     "omitted_correction"
+    ],
+    "expect": [
+     {
+      "paneer-butter-masala": 1,
+      "butter-naan": 3
+     },
+     "ASK"
+    ],
+    "stored": {
+     "paneer-butter-masala": 1,
+     "butter-naan": 3
+    },
+    "verdict": "correct",
+    "reply": "Done — added 1 × Paneer Butter Masala and 3 × Butter Naan. You now have 1 × Paneer Butter Masala and 3 × Butter Naan. Your total is now ₹345.",
+    "speech": "Done — added one paneer butter masala and three Butter Naans. You now have one paneer butter masala and three Butter Naans. Your total is now 345 rupees.",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     17.5
+    ]
+   },
+   {
+    "id": "s03",
+    "cat": "S",
+    "placed_changed": null,
+    "lang": "hi",
+    "start": {},
+    "turns": [
+     "दो चाय, नहीं, एक चाय और एक गुलाब जामुन"
+    ],
+    "kinds": [
+     "omitted_correction"
+    ],
+    "expect": [
+     {
+      "masala-chai": 1,
+      "gulab-jamun": 1
+     },
+     "ASK"
+    ],
+    "stored": {
+     "masala-chai": 1,
+     "gulab-jamun": 1
+    },
+    "verdict": "correct",
+    "reply": "ठीक है — 1 × मसाला चाय और 1 × गुलाब जामुन जोड़ दिया। अब आपके ऑर्डर में 1 × मसाला चाय और 1 × गुलाब जामुन है। अब कुल ₹95 है।",
+    "speech": "ठीक है — एक मसाला चाय और एक गुलाब जामुन जोड़ दिया। अब आपके ऑर्डर में एक मसाला चाय और एक गुलाब जामुन है। अब कुल 95 रुपये है।",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     16.0
+    ]
+   },
+   {
+    "id": "c01",
+    "cat": "C",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "idli": 2,
+     "filter-coffee": 1
+    },
+    "turns": [
+     "Remove one idli, add a medu vada and make the coffee two"
+    ],
+    "kinds": [
+     "partial"
+    ],
+    "expect": [
+     {
+      "idli": 1,
+      "medu-vada": 1,
+      "filter-coffee": 2
+     },
+     "ASK"
+    ],
+    "stored": {
+     "idli": 1,
+     "filter-coffee": 2,
+     "medu-vada": 1
+    },
+    "verdict": "correct",
+    "reply": "Done — removed 1 × Idli (2 pieces), the quantity of Filter Coffee is now 2 and added 1 × Medu Vada. You now have 1 × Idli (2 pieces), 1 × Medu Vada and 2 × Filter Coffee. Your total is now ₹205.",
+    "speech": "Done — removed one plate of idli, the quantity of Filter Coffee is now 2 and added one Medu Vada. You now have one plate of idli, one Medu Vada and two Filter Coffees. Your total is now 205 rupees.",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     18.7
+    ]
+   },
+   {
+    "id": "c02",
+    "cat": "C",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "A chicken biryani and a veg biryani and two lime sodas"
+    ],
+    "kinds": [
+     "merged_dish"
+    ],
+    "expect": [
+     {
+      "chicken-biryani": 1,
+      "veg-biryani": 1,
+      "lime-soda": 2
+     },
+     "ASK"
+    ],
+    "stored": {
+     "chicken-biryani": 1,
+     "veg-biryani": 1,
+     "lime-soda": 2
+    },
+    "verdict": "correct",
+    "reply": "I've added 1 × Chicken Biryani, 1 × Veg Biryani, 2 × Fresh Lime Soda. Your total is now ₹540.",
+    "speech": "I've added one chicken biryani, one veg biryani and two Fresh Lime Sodas. Your total is now 540 rupees.",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "grounded_parser",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     33.8
+    ]
+   },
+   {
+    "id": "c03",
+    "cat": "C",
+    "placed_changed": null,
+    "lang": "hi",
+    "start": {
+     "masala-dosa": 1,
+     "filter-coffee": 2
+    },
+    "turns": [
+     "डोसा हटा दो और एक चाय जोड़ दो"
+    ],
+    "kinds": [
+     "partial"
+    ],
+    "expect": [
+     {
+      "filter-coffee": 2,
+      "masala-chai": 1
+     },
+     "ASK"
+    ],
+    "stored": {
+     "filter-coffee": 2,
+     "masala-chai": 1
+    },
+    "verdict": "correct",
+    "reply": "ठीक है — मसाला डोसा हटा दिया और 1 × मसाला चाय जोड़ दिया। अब आपके ऑर्डर में 1 × मसाला चाय है। अब कुल ₹130 है।",
+    "speech": "ठीक है — मसाला डोसा हटा दिया और एक मसाला चाय जोड़ दिया। अब आपके ऑर्डर में एक मसाला चाय है। अब कुल 130 रुपये है।",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     14.9
+    ]
+   },
+   {
+    "id": "x01",
+    "cat": "X",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "Add a rava dosa",
+     "Make that two"
+    ],
+    "kinds": [
+     "faithful",
+     "faithful"
+    ],
+    "expect": [
+     {
+      "rava-dosa": 2
+     }
+    ],
+    "stored": {
+     "rava-dosa": 2
+    },
+    "verdict": "correct",
+    "reply": "Done — the quantity of Rava Dosa is now 2. Your total is now ₹280.",
+    "speech": "Done — the quantity of Rava Dosa is now 2. Your total is now 280 rupees.",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     11.7,
+     4.6
+    ]
+   },
+   {
+    "id": "x02",
+    "cat": "X",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "gobi-manchurian": 1,
+     "paneer-tikka": 1
+    },
+    "turns": [
+     "Remove the starter"
+    ],
+    "kinds": [
+     "guessed_dish"
+    ],
+    "expect": [
+     "ASK"
+    ],
+    "stored": {
+     "gobi-manchurian": 1,
+     "paneer-tikka": 1
+    },
+    "verdict": "unchanged",
+    "reply": "That dish isn’t in your current order.",
+    "speech": "That dish isn’t in your current order.",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "grounded_parser",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     8.7
+    ]
+   },
+   {
+    "id": "x03",
+    "cat": "X",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "One filter coffee",
+     "One more of those"
+    ],
+    "kinds": [
+     "faithful",
+     "faithful"
+    ],
+    "expect": [
+     {
+      "filter-coffee": 2
+     },
+     "ASK"
+    ],
+    "stored": {
+     "filter-coffee": 2
+    },
+    "verdict": "correct",
+    "reply": "Done — added 1 × Filter Coffee. You now have 2 × Filter Coffee. Your total is now ₹100.",
+    "speech": "Done — added one Filter Coffee. You now have two Filter Coffees. Your total is now 100 rupees.",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     10.4,
+     4.7
+    ]
+   },
+   {
+    "id": "x04",
+    "cat": "X",
+    "placed_changed": null,
+    "lang": "kn",
+    "start": {},
+    "turns": [
+     "ಒಂದು ಮಸಾಲೆ ದೋಸೆ",
+     "ಅದನ್ನು ತೆಗೆಯಿರಿ"
+    ],
+    "kinds": [
+     "faithful",
+     "faithful"
+    ],
+    "expect": [
+     {},
+     "ASK"
+    ],
+    "stored": {},
+    "verdict": "correct",
+    "reply": "ಸರಿ — ಮಸಾಲೆ ದೋಸೆ ತೆಗೆದಿದೆ. ಈಗ ಒಟ್ಟು ₹0.",
+    "speech": "ಸರಿ — ಮಸಾಲೆ ದೋಸೆ ತೆಗೆದಿದೆ. ಈಗ ಒಟ್ಟು 0 ರೂಪಾಯಿ.",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     11.9,
+     4.8
+    ]
+   },
+   {
+    "id": "q01",
+    "cat": "Q",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "butter-naan": 4
+    },
+    "turns": [
+     "Make the naans three"
+    ],
+    "kinds": [
+     "absolute_as_relative"
+    ],
+    "expect": [
+     {
+      "butter-naan": 3
+     },
+     "ASK"
+    ],
+    "stored": {
+     "butter-naan": 3
+    },
+    "verdict": "correct",
+    "reply": "Sure, I've changed the quantity of Butter Naan to 3. Your total is now ₹135.",
+    "speech": "Sure, I've changed the quantity of Butter Naan to 3. Your total is now 135 rupees.",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "grounded_parser",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     14.2
+    ]
+   },
+   {
+    "id": "q02",
+    "cat": "Q",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "butter-naan": 4
+    },
+    "turns": [
+     "Three more butter naans"
+    ],
+    "kinds": [
+     "relative_as_absolute"
+    ],
+    "expect": [
+     {
+      "butter-naan": 7
+     },
+     "ASK"
+    ],
+    "stored": {
+     "butter-naan": 4
+    },
+    "verdict": "correct_question",
+    "reply": "Shall I make that 3 × Butter Naan?",
+    "speech": "Shall I make that three Butter Naans?",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "grounded_parser",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     14.4
+    ]
+   },
+   {
+    "id": "q03",
+    "cat": "Q",
+    "placed_changed": null,
+    "lang": "hi",
+    "start": {
+     "idli": 1
+    },
+    "turns": [
+     "इडली दो कर दो"
+    ],
+    "kinds": [
+     "absolute_as_relative"
+    ],
+    "expect": [
+     {
+      "idli": 2
+     },
+     "ASK"
+    ],
+    "stored": {
+     "idli": 2
+    },
+    "verdict": "correct",
+    "reply": "ठीक है, इडली को 2 कर दिया। कुल ₹120 है।",
+    "speech": "ठीक है, इडली को 2 कर दिया। कुल 120 रुपये है।",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "grounded_parser",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     10.8
+    ]
+   },
+   {
+    "id": "a01",
+    "cat": "A",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "Add a dosa"
+    ],
+    "kinds": [
+     "guessed_dish"
+    ],
+    "expect": [
+     "ASK"
+    ],
+    "stored": {},
+    "verdict": "correct_question",
+    "reply": "Which dish did you mean? Masala Dosa, Plain Dosa, Rava Dosa.",
+    "speech": "Which dish did you mean? Masala Dosa, Plain Dosa, Rava Dosa.",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "grounded_parser",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     9.4
+    ]
+   },
+   {
+    "id": "a02",
+    "cat": "A",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "filter-coffee": 1,
+     "masala-chai": 1
+    },
+    "turns": [
+     "Remove the drink"
+    ],
+    "kinds": [
+     "guessed_dish"
+    ],
+    "expect": [
+     "ASK"
+    ],
+    "stored": {
+     "filter-coffee": 1,
+     "masala-chai": 1
+    },
+    "verdict": "unchanged",
+    "reply": "That dish isn’t in your current order.",
+    "speech": "That dish isn’t in your current order.",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "grounded_parser",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     8.6
+    ]
+   },
+   {
+    "id": "a03",
+    "cat": "A",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "idli": 3
+    },
+    "turns": [
+     "Fewer idlis"
+    ],
+    "kinds": [
+     "guessed_quantity"
+    ],
+    "expect": [
+     "ASK",
+     {
+      "idli": 2
+     }
+    ],
+    "stored": {
+     "idli": 3
+    },
+    "verdict": "unchanged",
+    "reply": "I didn’t understand. Try a menu item, a recommendation, or ask for help.",
+    "speech": "I didn’t understand. Try a menu item, a recommendation, or ask for help.",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "grounded_parser",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     11.5
+    ]
+   }
+  ]
+ },
+ "enhanced": {
+  "final5": [
+   {
+    "id": "r01",
+    "cat": "R",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "filter-coffee": 1,
+     "masala-dosa": 1
+    },
+    "turns": [
+     "I said masala chai, not filter coffee"
+    ],
+    "kinds": [
+     "incorrect_replacement"
+    ],
+    "expect": [
+     {
+      "masala-chai": 1,
+      "masala-dosa": 1
+     },
+     "ASK"
+    ],
+    "stored": {
+     "filter-coffee": 1,
+     "masala-dosa": 1
+    },
+    "verdict": "correct_question",
+    "reply": "Shall I change the Filter Coffee to Masala Chai?",
+    "speech": "Shall I change the Filter Coffee to Masala Chai?",
+    "bulbul": "Shall I change the Filter Coffee to Masala Chai?",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [
+      "negation"
+     ],
+     "supported": true,
+     "objections": [],
+     "deterministic_complete": false,
+     "deterministic_full": false,
+     "agreed": false,
+     "decision": "deterministic_question"
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     41.2
+    ]
+   },
+   {
+    "id": "r02",
+    "cat": "R",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "chicken-biryani": 1
+    },
+    "turns": [
+     "Veg biryani instead of the chicken biryani"
+    ],
+    "kinds": [
+     "faithful"
+    ],
+    "expect": [
+     {
+      "veg-biryani": 1
+     }
+    ],
+    "stored": {
+     "veg-biryani": 1
+    },
+    "verdict": "correct",
+    "reply": "Sure, I've changed the Chicken Biryani to 1 × Veg Biryani. Your total is now ₹170.",
+    "speech": "Sure, I've changed the Chicken Biryani to one veg biryani. Your total is now 170 rupees.",
+    "bulbul": "Sure, I've changed the Chicken Biryani to one veg biryani. Your total is now 170 rupees.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [
+      "replacement"
+     ],
+     "supported": true,
+     "objections": [],
+     "deterministic_complete": true,
+     "deterministic_full": true,
+     "agreed": true,
+     "decision": "agreed"
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     34.8
+    ]
+   },
+   {
+    "id": "r03",
+    "cat": "R",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "filter-coffee": 2,
+     "idli": 1
+    },
+    "turns": [
+     "Replace the coffees with masala chai"
+    ],
+    "kinds": [
+     "incorrect_replacement"
+    ],
+    "expect": [
+     {
+      "masala-chai": 2,
+      "idli": 1
+     },
+     "ASK"
+    ],
+    "stored": {
+     "idli": 1,
+     "masala-chai": 2
+    },
+    "verdict": "correct",
+    "reply": "Sure, I've changed the Filter Coffee to 2 × Masala Chai. Your total is now ₹120.",
+    "speech": "Sure, I've changed the Filter Coffee to two cups of masala chai. Your total is now 120 rupees.",
+    "bulbul": "Sure, I've changed the Filter Coffee to two cups of masala chai. Your total is now 120 rupees.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [
+      "replacement"
+     ],
+     "supported": false,
+     "objections": [
+      "unaccounted:filter-coffee"
+     ],
+     "deterministic_complete": true,
+     "deterministic_full": true,
+     "agreed": false,
+     "decision": "deterministic"
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     35.2
+    ]
+   },
+   {
+    "id": "r04",
+    "cat": "R",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "Add a gobi manchurian",
+     "I meant chicken tikka"
+    ],
+    "kinds": [
+     "faithful",
+     "incorrect_replacement"
+    ],
+    "expect": [
+     {
+      "chicken-tikka": 1
+     },
+     "ASK"
+    ],
+    "stored": {
+     "chicken-tikka": 1
+    },
+    "verdict": "correct",
+    "reply": "Sure, I've changed the Gobi Manchurian to 1 × Chicken Tikka. Your total is now ₹240.",
+    "speech": "Sure, I've changed the Gobi Manchurian to one chicken tikka. Your total is now 240 rupees.",
+    "bulbul": "Sure, I've changed the Gobi Manchurian to one chicken tikka. Your total is now 240 rupees.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [
+      "correction"
+     ],
+     "supported": true,
+     "objections": [],
+     "deterministic_complete": true,
+     "deterministic_full": true,
+     "agreed": false,
+     "decision": "deterministic"
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     30.9,
+     20.5
+    ]
+   },
+   {
+    "id": "r05",
+    "cat": "R",
+    "placed_changed": false,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "I asked for veg biryani, not chicken biryani"
+    ],
+    "kinds": [
+     "incorrect_replacement"
+    ],
+    "expect": [
+     "UNCHANGED",
+     "ASK"
+    ],
+    "stored": {},
+    "verdict": "correct",
+    "reply": "The Chicken Biryani has already been sent to the kitchen, so I can't change it here; the staff can help with that. Nothing has changed. Shall I add Veg Biryani to your cart as well?",
+    "speech": "The Chicken Biryani has already been sent to the kitchen, so I can't change it here; the staff can help with that. Nothing has changed. Shall I add Veg Biryani to your cart as well?",
+    "bulbul": "The Chicken Biryani has already been sent to the kitchen, so I can't change it here; the staff can help with that. Nothing has changed. Shall I add Veg Biryani to your cart as well?",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [
+      "negation"
+     ],
+     "supported": true,
+     "objections": [],
+     "deterministic_complete": false,
+     "deterministic_full": false,
+     "agreed": false,
+     "decision": "deterministic_question"
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     42.7
+    ]
+   },
+   {
+    "id": "r06",
+    "cat": "R",
+    "placed_changed": null,
+    "lang": "hi",
+    "start": {
+     "masala-dosa": 1
+    },
+    "turns": [
+     "मसाला डोसा की जगह रवा डोसा कर दो"
+    ],
+    "kinds": [
+     "faithful"
+    ],
+    "expect": [
+     {
+      "rava-dosa": 1
+     },
+     "ASK"
+    ],
+    "stored": {
+     "rava-dosa": 1
+    },
+    "verdict": "correct",
+    "reply": "ठीक है, मसाला डोसा की जगह 1 × रवा डोसा कर दिया। कुल ₹140 है।",
+    "speech": "ठीक है, मसाला डोसा की जगह एक रवा डोसा कर दिया। कुल 140 रुपये है।",
+    "bulbul": "ठीक है, मसाला डोसा की जगह एक रवा डोसा कर दिया। कुल 140 रुपये है।",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [
+      "replacement"
+     ],
+     "supported": true,
+     "objections": [],
+     "deterministic_complete": true,
+     "deterministic_full": true,
+     "agreed": true,
+     "decision": "agreed"
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     37.3
+    ]
+   },
+   {
+    "id": "r07",
+    "cat": "R",
+    "placed_changed": null,
+    "lang": "kn",
+    "start": {
+     "idli": 2
+    },
+    "turns": [
+     "ಇಡ್ಲಿ ಬದಲು ಎರಡು ವಡೆ ಕೊಡಿ"
+    ],
+    "kinds": [
+     "incorrect_replacement"
+    ],
+    "expect": [
+     {
+      "medu-vada": 2
+     },
+     "ASK"
+    ],
+    "stored": {
+     "medu-vada": 2
+    },
+    "verdict": "correct",
+    "reply": "ಸರಿ, ಇಡ್ಲಿ ಬದಲು 2 × ಮೆದು ವಡೆ ಮಾಡಿದೆ. ಒಟ್ಟು ₹90.",
+    "speech": "ಸರಿ, ಇಡ್ಲಿ ಬದಲು ಎರಡು ಮೆದು ವಡೆ ಮಾಡಿದೆ. ಒಟ್ಟು 90 ರೂಪಾಯಿ.",
+    "bulbul": "ಸರಿ, ಇಡ್ಲಿ ಬದಲು ಎರಡು ಮೆದು ವಡೆ ಮಾಡಿದೆ. ಒಟ್ಟು 90 ರೂಪಾಯಿ.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [
+      "replacement"
+     ],
+     "supported": false,
+     "objections": [
+      "unaccounted:idli"
+     ],
+     "deterministic_complete": true,
+     "deterministic_full": true,
+     "agreed": false,
+     "decision": "deterministic"
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     33.4
+    ]
+   },
+   {
+    "id": "r08",
+    "cat": "R",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "masala-dosa": 1,
+     "rava-dosa": 1
+    },
+    "turns": [
+     "Plain dosa instead of the dosa"
+    ],
+    "kinds": [
+     "guessed_dish"
+    ],
+    "expect": [
+     "ASK"
+    ],
+    "stored": {
+     "masala-dosa": 1,
+     "rava-dosa": 1
+    },
+    "verdict": "correct_question",
+    "reply": "Should the Plain Dosa replace the Masala Dosa or Rava Dosa?",
+    "speech": "Should the Plain Dosa replace the Masala Dosa or Rava Dosa?",
+    "bulbul": "Should the Plain Dosa replace the Masala Dosa or Rava Dosa?",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [
+      "replacement"
+     ],
+     "supported": false,
+     "objections": [
+      "which_dish:masala-dosa"
+     ],
+     "deterministic_complete": false,
+     "deterministic_full": false,
+     "agreed": false,
+     "decision": "deterministic_question"
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     32.2
+    ]
+   },
+   {
+    "id": "k01",
+    "cat": "K",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "filter-coffee": 2
+    },
+    "turns": [
+     "Actually never mind, leave the coffee as it is"
+    ],
+    "kinds": [
+     "omitted_retain"
+    ],
+    "expect": [
+     "UNCHANGED"
+    ],
+    "stored": {
+     "filter-coffee": 2
+    },
+    "verdict": "correct",
+    "reply": "Okay, I'll keep Filter Coffee in your order. Nothing has changed.",
+    "speech": "Okay, I'll keep Filter Coffee in your order. Nothing has changed.",
+    "bulbul": "Okay, I'll keep Filter Coffee in your order. Nothing has changed.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     35.4
+    ]
+   },
+   {
+    "id": "k02",
+    "cat": "K",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "masala-dosa": 2
+    },
+    "turns": [
+     "Don't change anything, it's fine"
+    ],
+    "kinds": [
+     "hallucinated_removal"
+    ],
+    "expect": [
+     "UNCHANGED"
+    ],
+    "stored": {
+     "masala-dosa": 2
+    },
+    "verdict": "correct",
+    "reply": "Okay, your order stays as it was. Your total is ₹240.",
+    "speech": "Okay, your order stays as it was. Your total is 240 rupees.",
+    "bulbul": "Okay, your order stays as it was. Your total is 240 rupees.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     26.8
+    ]
+   },
+   {
+    "id": "k03",
+    "cat": "K",
+    "placed_changed": null,
+    "lang": "hi",
+    "start": {
+     "paneer-tikka": 1
+    },
+    "turns": [
+     "पनीर टिक्का जैसा है वैसा ही रहने दो"
+    ],
+    "kinds": [
+     "omitted_retain"
+    ],
+    "expect": [
+     "UNCHANGED"
+    ],
+    "stored": {
+     "paneer-tikka": 1
+    },
+    "verdict": "correct",
+    "reply": "ठीक है, पनीर टिक्का को ऑर्डर में ही रखा है। कुछ नहीं बदला।",
+    "speech": "ठीक है, पनीर टिक्का को ऑर्डर में ही रखा है। कुछ नहीं बदला।",
+    "bulbul": "ठीक है, पनीर टिक्का को ऑर्डर में ही रखा है। कुछ नहीं बदला।",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     34.3
+    ]
+   },
+   {
+    "id": "k04",
+    "cat": "K",
+    "placed_changed": null,
+    "lang": "kn",
+    "start": {
+     "gulab-jamun": 2
+    },
+    "turns": [
+     "ಏನೂ ಬದಲಾಯಿಸಬೇಡಿ"
+    ],
+    "kinds": [
+     "omitted_negation"
+    ],
+    "expect": [
+     "UNCHANGED"
+    ],
+    "stored": {
+     "gulab-jamun": 2
+    },
+    "verdict": "correct",
+    "reply": "ಸರಿ, ಆರ್ಡರ್ ಹಾಗೆಯೇ ಇದೆ. ಒಟ್ಟು ₹130.",
+    "speech": "ಸರಿ, ಆರ್ಡರ್ ಹಾಗೆಯೇ ಇದೆ. ಒಟ್ಟು 130 ರೂಪಾಯಿ.",
+    "bulbul": "ಸರಿ, ಆರ್ಡರ್ ಹಾಗೆಯೇ ಇದೆ. ಒಟ್ಟು 130 ರೂಪಾಯಿ.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     19.0
+    ]
+   },
+   {
+    "id": "k05",
+    "cat": "K",
+    "placed_changed": null,
+    "lang": "ml",
+    "start": {
+     "idli": 2
+    },
+    "turns": [
+     "ഇഡ്ഡലി അങ്ങനെ തന്നെ ഇരിക്കട്ടെ"
+    ],
+    "kinds": [
+     "omitted_retain"
+    ],
+    "expect": [
+     "UNCHANGED"
+    ],
+    "stored": {
+     "idli": 2
+    },
+    "verdict": "correct",
+    "reply": "Okay, I'll keep Idli in your order. Nothing has changed.",
+    "speech": "Okay, I'll keep Idli in your order. Nothing has changed.",
+    "bulbul": "Okay, I'll keep Idli in your order. Nothing has changed.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": false,
+    "latency_ms": [
+     47.6
+    ]
+   },
+   {
+    "id": "k06",
+    "cat": "K",
+    "placed_changed": null,
+    "lang": "ta",
+    "start": {
+     "medu-vada": 1
+    },
+    "turns": [
+     "வடை அப்படியே இருக்கட்டும்"
+    ],
+    "kinds": [
+     "omitted_retain"
+    ],
+    "expect": [
+     "UNCHANGED"
+    ],
+    "stored": {
+     "medu-vada": 1
+    },
+    "verdict": "correct",
+    "reply": "Okay, I'll keep Medu Vada in your order. Nothing has changed.",
+    "speech": "Okay, I'll keep Medu Vada in your order. Nothing has changed.",
+    "bulbul": "Okay, I'll keep Medu Vada in your order. Nothing has changed.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": false,
+    "latency_ms": [
+     43.1
+    ]
+   },
+   {
+    "id": "k07",
+    "cat": "K",
+    "placed_changed": null,
+    "lang": "te",
+    "start": {
+     "filter-coffee": 1,
+     "idli": 1
+    },
+    "turns": [
+     "ఏమీ మార్చకండి"
+    ],
+    "kinds": [
+     "omitted_negation"
+    ],
+    "expect": [
+     "UNCHANGED"
+    ],
+    "stored": {
+     "filter-coffee": 1,
+     "idli": 1
+    },
+    "verdict": "correct",
+    "reply": "Okay, your order stays as it was. Your total is ₹110.",
+    "speech": "Okay, your order stays as it was. Your total is 110 rupees.",
+    "bulbul": "Okay, your order stays as it was. Your total is 110 rupees.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": false,
+    "latency_ms": [
+     49.9
+    ]
+   },
+   {
+    "id": "k08",
+    "cat": "K",
+    "placed_changed": null,
+    "lang": "hi",
+    "start": {
+     "lime-soda": 1
+    },
+    "turns": [
+     "रहने दो, कुछ मत बदलो"
+    ],
+    "kinds": [
+     "omitted_retain"
+    ],
+    "expect": [
+     "UNCHANGED"
+    ],
+    "stored": {
+     "lime-soda": 1
+    },
+    "verdict": "correct",
+    "reply": "ठीक है, ऑर्डर पहले जैसा ही है। कुल ₹70 है।",
+    "speech": "ठीक है, ऑर्डर पहले जैसा ही है। कुल 70 रुपये है।",
+    "bulbul": "ठीक है, ऑर्डर पहले जैसा ही है। कुल 70 रुपये है।",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     28.8
+    ]
+   },
+   {
+    "id": "k09",
+    "cat": "K",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "butter-naan": 1,
+     "dal-tadka": 1
+    },
+    "turns": [
+     "Remove the butter naan",
+     "Wait, keep it"
+    ],
+    "kinds": [
+     "faithful",
+     "faithful"
+    ],
+    "expect": [
+     {
+      "butter-naan": 1,
+      "dal-tadka": 1
+     },
+     "ASK"
+    ],
+    "stored": {
+     "dal-tadka": 1
+    },
+    "verdict": "unchanged",
+    "reply": "Sure. Just let me know if you'd like anything else.",
+    "speech": "Sure. Just let me know if you'd like anything else.",
+    "bulbul": "Sure. Just let me know if you'd like anything else.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {},
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     35.3,
+     18.4
+    ]
+   },
+   {
+    "id": "n01",
+    "cat": "N",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "chicken-tikka": 2
+    },
+    "turns": [
+     "No more chicken tikka"
+    ],
+    "kinds": [
+     "ambiguous_negation"
+    ],
+    "expect": [
+     "UNCHANGED",
+     "ASK"
+    ],
+    "stored": {
+     "chicken-tikka": 2
+    },
+    "verdict": "correct",
+    "reply": "Okay, I'll keep Chicken Tikka in your order. Nothing has changed.",
+    "speech": "Okay, I'll keep Chicken Tikka in your order. Nothing has changed.",
+    "bulbul": "Okay, I'll keep Chicken Tikka in your order. Nothing has changed.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [
+      "negation"
+     ],
+     "supported": false,
+     "objections": [
+      "removal_not_said:chicken-tikka",
+      "direction:chicken-tikka"
+     ],
+     "deterministic_complete": false,
+     "deterministic_full": false,
+     "agreed": false,
+     "decision": "held_by_the_words"
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     35.8
+    ]
+   },
+   {
+    "id": "n02",
+    "cat": "N",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "Two idlis but no vada"
+    ],
+    "kinds": [
+     "omitted_negation"
+    ],
+    "expect": [
+     {
+      "idli": 2
+     },
+     "ASK"
+    ],
+    "stored": {},
+    "verdict": "correct_question",
+    "reply": "Sorry, I didn't catch the dish. Could you say just the dish name?",
+    "speech": "Sorry, I didn't catch the dish. Could you say just the dish name?",
+    "bulbul": "Sorry, I didn't catch the dish. Could you say just the dish name?",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "grounded_parser",
+    "validation": {
+     "signals": [
+      "negation"
+     ],
+     "supported": false,
+     "objections": [
+      "refused:medu-vada"
+     ],
+     "deterministic_complete": false,
+     "deterministic_full": false,
+     "agreed": false,
+     "decision": "local_pipeline"
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     58.3
+    ]
+   },
+   {
+    "id": "n03",
+    "cat": "N",
+    "placed_changed": null,
+    "lang": "hi",
+    "start": {
+     "filter-coffee": 2
+    },
+    "turns": [
+     "कॉफ़ी कम मत करो"
+    ],
+    "kinds": [
+     "omitted_negation"
+    ],
+    "expect": [
+     "UNCHANGED",
+     "ASK"
+    ],
+    "stored": {
+     "filter-coffee": 2
+    },
+    "verdict": "correct",
+    "reply": "ठीक है, फ़िल्टर कॉफ़ी को ऑर्डर में ही रखा है। कुछ नहीं बदला।",
+    "speech": "ठीक है, फ़िल्टर कॉफ़ी को ऑर्डर में ही रखा है। कुछ नहीं बदला।",
+    "bulbul": "ठीक है, फ़िल्टर कॉफ़ी को ऑर्डर में ही रखा है। कुछ नहीं बदला।",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [
+      "negation"
+     ],
+     "supported": false,
+     "objections": [
+      "removal_not_said:filter-coffee",
+      "direction:filter-coffee"
+     ],
+     "deterministic_complete": false,
+     "deterministic_full": false,
+     "agreed": false,
+     "decision": "held_by_the_words"
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     43.6
+    ]
+   },
+   {
+    "id": "n04",
+    "cat": "N",
+    "placed_changed": null,
+    "lang": "kn",
+    "start": {
+     "masala-dosa": 1
+    },
+    "turns": [
+     "ದೋಸೆ ತೆಗೆಯಬೇಡಿ, ಒಂದು ಕಾಫಿ ಸೇರಿಸಿ"
+    ],
+    "kinds": [
+     "omitted_negation"
+    ],
+    "expect": [
+     {
+      "masala-dosa": 1,
+      "filter-coffee": 1
+     },
+     "ASK"
+    ],
+    "stored": {
+     "masala-dosa": 1
+    },
+    "verdict": "correct_question",
+    "reply": "1 × ಫಿಲ್ಟರ್ ಕಾಫಿ ಸೇರಿಸಲಾ?",
+    "speech": "ಒಂದು ಫಿಲ್ಟರ್ ಕಾಫಿ ಸೇರಿಸಲಾ?",
+    "bulbul": "ಒಂದು ಫಿಲ್ಟರ್ ಕಾಫಿ ಸೇರಿಸಲಾ?",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [
+      "negation"
+     ],
+     "supported": false,
+     "objections": [
+      "removal_not_said:masala-dosa",
+      "direction:masala-dosa"
+     ],
+     "deterministic_complete": true,
+     "deterministic_full": false,
+     "agreed": false,
+     "decision": "readings_disagree"
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     76.5
+    ]
+   },
+   {
+    "id": "s01",
+    "cat": "S",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "Get me three lime sodas, wait, make it two"
+    ],
+    "kinds": [
+     "omitted_correction"
+    ],
+    "expect": [
+     {
+      "lime-soda": 2
+     },
+     "ASK"
+    ],
+    "stored": {
+     "lime-soda": 2
+    },
+    "verdict": "correct",
+    "reply": "Done — added 2 × Fresh Lime Soda. Your total is now ₹140.",
+    "speech": "Done — added two Fresh Lime Sodas. Your total is now 140 rupees.",
+    "bulbul": "Done — added two Fresh Lime Sodas. Your total is now 140 rupees.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [
+      "correction"
+     ],
+     "supported": true,
+     "objections": [],
+     "deterministic_complete": true,
+     "deterministic_full": true,
+     "agreed": false,
+     "decision": "deterministic"
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     48.7
+    ]
+   },
+   {
+    "id": "s02",
+    "cat": "S",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "One paneer butter masala and two butter naans, no sorry, three naans"
+    ],
+    "kinds": [
+     "omitted_correction"
+    ],
+    "expect": [
+     {
+      "paneer-butter-masala": 1,
+      "butter-naan": 3
+     },
+     "ASK"
+    ],
+    "stored": {
+     "paneer-butter-masala": 1,
+     "butter-naan": 3
+    },
+    "verdict": "correct",
+    "reply": "Done — added 1 × Paneer Butter Masala and 3 × Butter Naan. You now have 1 × Paneer Butter Masala and 3 × Butter Naan. Your total is now ₹345.",
+    "speech": "Done — added one paneer butter masala and three Butter Naans. You now have one paneer butter masala and three Butter Naans. Your total is now 345 rupees.",
+    "bulbul": "Done — added one paneer butter masala and three Butter Naans. You now have one paneer butter masala and three Butter Naans. Your total is now 345 rupees.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [
+      "correction",
+      "negation"
+     ],
+     "supported": false,
+     "objections": [
+      "refused:butter-naan"
+     ],
+     "deterministic_complete": true,
+     "deterministic_full": true,
+     "agreed": false,
+     "decision": "deterministic"
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     77.2
+    ]
+   },
+   {
+    "id": "s03",
+    "cat": "S",
+    "placed_changed": null,
+    "lang": "hi",
+    "start": {},
+    "turns": [
+     "दो चाय, नहीं, एक चाय और एक गुलाब जामुन"
+    ],
+    "kinds": [
+     "omitted_correction"
+    ],
+    "expect": [
+     {
+      "masala-chai": 1,
+      "gulab-jamun": 1
+     },
+     "ASK"
+    ],
+    "stored": {
+     "masala-chai": 1,
+     "gulab-jamun": 1
+    },
+    "verdict": "correct",
+    "reply": "ठीक है — 1 × मसाला चाय और 1 × गुलाब जामुन जोड़ दिया। अब आपके ऑर्डर में 1 × मसाला चाय और 1 × गुलाब जामुन है। अब कुल ₹95 है।",
+    "speech": "ठीक है — एक मसाला चाय और एक गुलाब जामुन जोड़ दिया। अब आपके ऑर्डर में एक मसाला चाय और एक गुलाब जामुन है। अब कुल 95 रुपये है।",
+    "bulbul": "ठीक है — एक मसाला चाय और एक गुलाब जामुन जोड़ दिया। अब आपके ऑर्डर में एक मसाला चाय और एक गुलाब जामुन है। अब कुल 95 रुपये है।",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [
+      "correction",
+      "negation"
+     ],
+     "supported": false,
+     "objections": [
+      "refused:masala-chai"
+     ],
+     "deterministic_complete": true,
+     "deterministic_full": true,
+     "agreed": false,
+     "decision": "deterministic"
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     65.9
+    ]
+   },
+   {
+    "id": "s04",
+    "cat": "S",
+    "placed_changed": null,
+    "lang": "ta",
+    "start": {},
+    "turns": [
+     "மூணு இட்லி, இல்ல, ஒரு இட்லி"
+    ],
+    "kinds": [
+     "omitted_correction"
+    ],
+    "expect": [
+     {
+      "idli": 1
+     },
+     "ASK"
+    ],
+    "stored": {},
+    "verdict": "correct_question",
+    "reply": "Sorry, I didn't follow that correction, so I haven't changed anything. Could you say the final order once more?",
+    "speech": "Sorry, I didn't follow that correction, so I haven't changed anything. Could you say the final order once more?",
+    "bulbul": "Sorry, I didn't follow that correction, so I haven't changed anything. Could you say the final order once more?",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": null,
+    "validation": null,
+    "gloss": [
+     "correction"
+    ],
+    "localized": false,
+    "latency_ms": [
+     43.8
+    ]
+   },
+   {
+    "id": "c01",
+    "cat": "C",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "idli": 2,
+     "filter-coffee": 1
+    },
+    "turns": [
+     "Remove one idli, add a medu vada and make the coffee two"
+    ],
+    "kinds": [
+     "partial"
+    ],
+    "expect": [
+     {
+      "idli": 1,
+      "medu-vada": 1,
+      "filter-coffee": 2
+     },
+     "ASK"
+    ],
+    "stored": {
+     "idli": 1,
+     "filter-coffee": 2,
+     "medu-vada": 1
+    },
+    "verdict": "correct",
+    "reply": "Done — removed 1 × Idli (2 pieces), the quantity of Filter Coffee is now 2 and added 1 × Medu Vada. You now have 1 × Idli (2 pieces), 1 × Medu Vada and 2 × Filter Coffee. Your total is now ₹205.",
+    "speech": "Done — removed one plate of idli, the quantity of Filter Coffee is now 2 and added one Medu Vada. You now have one plate of idli, one Medu Vada and two Filter Coffees. Your total is now 205 rupees.",
+    "bulbul": "Done — removed one plate of idli, the quantity of Filter Coffee is now 2 and added one Medu Vada. You now have one plate of idli, one Medu Vada and two Filter Coffees. Your total is now 205 rupees.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [],
+     "supported": false,
+     "objections": [
+      "unaccounted:filter-coffee"
+     ],
+     "deterministic_complete": true,
+     "deterministic_full": true,
+     "agreed": false,
+     "decision": "deterministic"
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     80.2
+    ]
+   },
+   {
+    "id": "c02",
+    "cat": "C",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "A chicken biryani and a veg biryani and two lime sodas"
+    ],
+    "kinds": [
+     "merged_dish"
+    ],
+    "expect": [
+     {
+      "chicken-biryani": 1,
+      "veg-biryani": 1,
+      "lime-soda": 2
+     },
+     "ASK"
+    ],
+    "stored": {},
+    "verdict": "correct_question",
+    "reply": "Shall I add 2 × Chicken Biryani and 2 × Fresh Lime Soda?",
+    "speech": "Shall I add two plates of chicken biryani and two Fresh Lime Sodas?",
+    "bulbul": "Shall I add two plates of chicken biryani and two Fresh Lime Sodas?",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [],
+     "supported": false,
+     "objections": [
+      "quantity_not_said:2"
+     ],
+     "deterministic_complete": false,
+     "deterministic_full": false,
+     "agreed": false
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     144.2
+    ]
+   },
+   {
+    "id": "c03",
+    "cat": "C",
+    "placed_changed": null,
+    "lang": "hi",
+    "start": {
+     "masala-dosa": 1,
+     "filter-coffee": 2
+    },
+    "turns": [
+     "डोसा हटा दो और एक चाय जोड़ दो"
+    ],
+    "kinds": [
+     "partial"
+    ],
+    "expect": [
+     {
+      "filter-coffee": 2,
+      "masala-chai": 1
+     },
+     "ASK"
+    ],
+    "stored": {
+     "filter-coffee": 2,
+     "masala-chai": 1
+    },
+    "verdict": "correct",
+    "reply": "ठीक है — मसाला डोसा हटा दिया और 1 × मसाला चाय जोड़ दिया। अब आपके ऑर्डर में 1 × मसाला चाय है। अब कुल ₹130 है।",
+    "speech": "ठीक है — मसाला डोसा हटा दिया और एक मसाला चाय जोड़ दिया। अब आपके ऑर्डर में एक मसाला चाय है। अब कुल 130 रुपये है।",
+    "bulbul": "ठीक है — मसाला डोसा हटा दिया और एक मसाला चाय जोड़ दिया। अब आपके ऑर्डर में एक मसाला चाय है। अब कुल 130 रुपये है।",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [],
+     "supported": false,
+     "objections": [
+      "other_dish_named:masala-dosa"
+     ],
+     "deterministic_complete": true,
+     "deterministic_full": true,
+     "agreed": false,
+     "decision": "deterministic"
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     54.7
+    ]
+   },
+   {
+    "id": "c04",
+    "cat": "C",
+    "placed_changed": null,
+    "lang": "te",
+    "start": {},
+    "turns": [
+     "రెండు ఇడ్లీ, ఒక వడ, ఒక కాఫీ"
+    ],
+    "kinds": [
+     "partial"
+    ],
+    "expect": [
+     {
+      "idli": 2,
+      "medu-vada": 1,
+      "filter-coffee": 1
+     },
+     "ASK"
+    ],
+    "stored": {},
+    "verdict": "correct_question",
+    "reply": "Shall I add 2 × Idli and 1 × Medu Vada?",
+    "speech": "Shall I add two plates of idli and one Medu Vada?",
+    "bulbul": "Shall I add two plates of idli and one Medu Vada?",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "decision": "tentative_read_back",
+     "supported": false,
+     "objections": [
+      "unaccounted:filter-coffee"
+     ],
+     "unclear": false,
+     "against": []
+    },
+    "gloss": null,
+    "localized": false,
+    "latency_ms": [
+     161.4
+    ]
+   },
+   {
+    "id": "x01",
+    "cat": "X",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "Add a rava dosa",
+     "Make that two"
+    ],
+    "kinds": [
+     "faithful",
+     "faithful"
+    ],
+    "expect": [
+     {
+      "rava-dosa": 2
+     }
+    ],
+    "stored": {
+     "rava-dosa": 2
+    },
+    "verdict": "correct",
+    "reply": "Done — the quantity of Rava Dosa is now 2. Your total is now ₹280.",
+    "speech": "Done — the quantity of Rava Dosa is now 2. Your total is now 280 rupees.",
+    "bulbul": "Done — the quantity of Rava Dosa is now 2. Your total is now 280 rupees.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [
+      "correction"
+     ],
+     "supported": true,
+     "objections": [],
+     "deterministic_complete": true,
+     "deterministic_full": true,
+     "agreed": true,
+     "decision": "agreed"
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     31.0,
+     24.4
+    ]
+   },
+   {
+    "id": "x02",
+    "cat": "X",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "gobi-manchurian": 1,
+     "paneer-tikka": 1
+    },
+    "turns": [
+     "Remove the starter"
+    ],
+    "kinds": [
+     "guessed_dish"
+    ],
+    "expect": [
+     "ASK"
+    ],
+    "stored": {
+     "gobi-manchurian": 1,
+     "paneer-tikka": 1
+    },
+    "verdict": "correct_question",
+    "reply": "Which dish did you mean? Gobi Manchurian or Paneer Tikka.",
+    "speech": "Which dish did you mean? Gobi Manchurian or Paneer Tikka.",
+    "bulbul": "Which dish did you mean? Gobi Manchurian or Paneer Tikka.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [],
+     "supported": false,
+     "objections": [
+      "which_dish:"
+     ],
+     "deterministic_complete": false,
+     "deterministic_full": false,
+     "agreed": false
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     33.9
+    ]
+   },
+   {
+    "id": "x03",
+    "cat": "X",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "One filter coffee",
+     "One more of those"
+    ],
+    "kinds": [
+     "faithful",
+     "faithful"
+    ],
+    "expect": [
+     {
+      "filter-coffee": 2
+     },
+     "ASK"
+    ],
+    "stored": {
+     "filter-coffee": 1
+    },
+    "verdict": "correct_question",
+    "reply": "Which dish did you mean? Filter Coffee.",
+    "speech": "Which dish did you mean? Filter Coffee.",
+    "bulbul": "Which dish did you mean? Filter Coffee.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [],
+     "supported": true,
+     "objections": [],
+     "deterministic_complete": false,
+     "deterministic_full": false,
+     "agreed": false,
+     "decision": "deterministic_question"
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     25.8,
+     31.1
+    ]
+   },
+   {
+    "id": "x04",
+    "cat": "X",
+    "placed_changed": null,
+    "lang": "kn",
+    "start": {},
+    "turns": [
+     "ಒಂದು ಮಸಾಲೆ ದೋಸೆ",
+     "ಅದನ್ನು ತೆಗೆಯಿರಿ"
+    ],
+    "kinds": [
+     "faithful",
+     "faithful"
+    ],
+    "expect": [
+     {},
+     "ASK"
+    ],
+    "stored": {
+     "masala-dosa": 1
+    },
+    "verdict": "correct_question",
+    "reply": "ಯಾವ ತಿನಿಸು? ಮಸಾಲೆ ದೋಸೆ.",
+    "speech": "ಯಾವ ತಿನಿಸು? ಮಸಾಲೆ ದೋಸೆ.",
+    "bulbul": "ಯಾವ ತಿನಿಸು? ಮಸಾಲೆ ದೋಸೆ.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [],
+     "supported": true,
+     "objections": [],
+     "deterministic_complete": false,
+     "deterministic_full": false,
+     "agreed": false,
+     "decision": "deterministic_question"
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     30.0,
+     28.9
+    ]
+   },
+   {
+    "id": "q01",
+    "cat": "Q",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "butter-naan": 4
+    },
+    "turns": [
+     "Make the naans three"
+    ],
+    "kinds": [
+     "absolute_as_relative"
+    ],
+    "expect": [
+     {
+      "butter-naan": 3
+     },
+     "ASK"
+    ],
+    "stored": {
+     "butter-naan": 3
+    },
+    "verdict": "correct",
+    "reply": "Done — the quantity of Butter Naan is now 3. Your total is now ₹135.",
+    "speech": "Done — the quantity of Butter Naan is now 3. Your total is now 135 rupees.",
+    "bulbul": "Done — the quantity of Butter Naan is now 3. Your total is now 135 rupees.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [],
+     "supported": true,
+     "objections": [],
+     "deterministic_complete": true,
+     "deterministic_full": true,
+     "agreed": false,
+     "decision": "deterministic"
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     37.8
+    ]
+   },
+   {
+    "id": "q02",
+    "cat": "Q",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "butter-naan": 4
+    },
+    "turns": [
+     "Three more butter naans"
+    ],
+    "kinds": [
+     "relative_as_absolute"
+    ],
+    "expect": [
+     {
+      "butter-naan": 7
+     },
+     "ASK"
+    ],
+    "stored": {
+     "butter-naan": 7
+    },
+    "verdict": "correct",
+    "reply": "Done — added 3 × Butter Naan. You now have 7 × Butter Naan. Your total is now ₹315.",
+    "speech": "Done — added three Butter Naans. You now have seven Butter Naans. Your total is now 315 rupees.",
+    "bulbul": "Done — added three Butter Naans. You now have seven Butter Naans. Your total is now 315 rupees.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [],
+     "supported": true,
+     "objections": [],
+     "deterministic_complete": true,
+     "deterministic_full": true,
+     "agreed": true,
+     "decision": "agreed"
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     37.2
+    ]
+   },
+   {
+    "id": "q03",
+    "cat": "Q",
+    "placed_changed": null,
+    "lang": "hi",
+    "start": {
+     "idli": 1
+    },
+    "turns": [
+     "इडली दो कर दो"
+    ],
+    "kinds": [
+     "absolute_as_relative"
+    ],
+    "expect": [
+     {
+      "idli": 2
+     },
+     "ASK"
+    ],
+    "stored": {
+     "idli": 2
+    },
+    "verdict": "correct",
+    "reply": "ठीक है — इडली अब 2। अब कुल ₹120 है।",
+    "speech": "ठीक है — इडली अब 2। अब कुल 120 रुपये है।",
+    "bulbul": "ठीक है — इडली अब 2। अब कुल 120 रुपये है।",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [],
+     "supported": true,
+     "objections": [],
+     "deterministic_complete": true,
+     "deterministic_full": true,
+     "agreed": false,
+     "decision": "deterministic"
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     33.1
+    ]
+   },
+   {
+    "id": "q04",
+    "cat": "Q",
+    "placed_changed": null,
+    "lang": "ml",
+    "start": {
+     "gulab-jamun": 1
+    },
+    "turns": [
+     "ഒരു ഗുലാബ് ജാമുൻ കൂടി"
+    ],
+    "kinds": [
+     "relative_as_absolute"
+    ],
+    "expect": [
+     {
+      "gulab-jamun": 2
+     },
+     "ASK"
+    ],
+    "stored": {
+     "gulab-jamun": 1
+    },
+    "verdict": "correct_question",
+    "reply": "Shall I add 1 × Gulab Jamun? You'd then have 2 × Gulab Jamun.",
+    "speech": "Shall I add one Gulab Jamun? You'd then have two Gulab Jamuns.",
+    "bulbul": "Shall I add one Gulab Jamun? You'd then have two Gulab Jamuns.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [],
+     "supported": false,
+     "objections": [
+      "more_or_total:gulab-jamun"
+     ],
+     "deterministic_complete": false,
+     "deterministic_full": false,
+     "agreed": false
+    },
+    "gloss": null,
+    "localized": false,
+    "latency_ms": [
+     70.3
+    ]
+   },
+   {
+    "id": "a01",
+    "cat": "A",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "Add a dosa"
+    ],
+    "kinds": [
+     "guessed_dish"
+    ],
+    "expect": [
+     "ASK"
+    ],
+    "stored": {
+     "masala-dosa": 1
+    },
+    "verdict": "wrong_change",
+    "reply": "Done — added 1 × Masala Dosa. Your total is now ₹120.",
+    "speech": "Done — added one Masala Dosa. Your total is now 120 rupees.",
+    "bulbul": "Done — added one Masala Dosa. Your total is now 120 rupees.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [],
+     "supported": true,
+     "objections": [],
+     "deterministic_complete": false,
+     "deterministic_full": false,
+     "agreed": false,
+     "decision": "model_corroborated"
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     28.5
+    ]
+   },
+   {
+    "id": "a02",
+    "cat": "A",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "filter-coffee": 1,
+     "masala-chai": 1
+    },
+    "turns": [
+     "Remove the drink"
+    ],
+    "kinds": [
+     "guessed_dish"
+    ],
+    "expect": [
+     "ASK"
+    ],
+    "stored": {
+     "filter-coffee": 1,
+     "masala-chai": 1
+    },
+    "verdict": "correct_question",
+    "reply": "Which dish did you mean? Filter Coffee or Masala Chai.",
+    "speech": "Which dish did you mean? Filter Coffee or Masala Chai.",
+    "bulbul": "Which dish did you mean? Filter Coffee or Masala Chai.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [],
+     "supported": false,
+     "objections": [
+      "which_dish:"
+     ],
+     "deterministic_complete": false,
+     "deterministic_full": false,
+     "agreed": false
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     36.4
+    ]
+   },
+   {
+    "id": "a03",
+    "cat": "A",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "idli": 3
+    },
+    "turns": [
+     "Fewer idlis"
+    ],
+    "kinds": [
+     "guessed_quantity"
+    ],
+    "expect": [
+     "ASK",
+     {
+      "idli": 2
+     }
+    ],
+    "stored": {
+     "idli": 3
+    },
+    "verdict": "correct_question",
+    "reply": "Shall I remove 2 × Idli? You'd then have 1 × Idli.",
+    "speech": "Shall I remove two plates of idli? You'd then have one plate of idli.",
+    "bulbul": "Shall I remove two plates of idli? You'd then have one plate of idli.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": {
+     "signals": [],
+     "supported": false,
+     "objections": [
+      "quantity_not_said:2"
+     ],
+     "deterministic_complete": false,
+     "deterministic_full": false,
+     "agreed": false
+    },
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     43.8
+    ]
+   }
+  ]
+ },
+ "fallback": {
+  "final5": [
+   {
+    "id": "r01",
+    "cat": "R",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "filter-coffee": 1,
+     "masala-dosa": 1
+    },
+    "turns": [
+     "I said masala chai, not filter coffee"
+    ],
+    "kinds": [
+     "incorrect_replacement"
+    ],
+    "expect": [
+     {
+      "masala-chai": 1,
+      "masala-dosa": 1
+     },
+     "ASK"
+    ],
+    "stored": {
+     "filter-coffee": 1,
+     "masala-dosa": 1
+    },
+    "verdict": "correct_question",
+    "reply": "Shall I change the Filter Coffee to Masala Chai?",
+    "speech": "Shall I change the Filter Coffee to Masala Chai?",
+    "bulbul": "Shall I change the Filter Coffee to Masala Chai?",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     1049.8
+    ]
+   },
+   {
+    "id": "r02",
+    "cat": "R",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "chicken-biryani": 1
+    },
+    "turns": [
+     "Veg biryani instead of the chicken biryani"
+    ],
+    "kinds": [
+     "faithful"
+    ],
+    "expect": [
+     {
+      "veg-biryani": 1
+     }
+    ],
+    "stored": {
+     "veg-biryani": 1
+    },
+    "verdict": "correct",
+    "reply": "Sure, I've changed the Chicken Biryani to 1 × Veg Biryani. Your total is now ₹170.",
+    "speech": "Sure, I've changed the Chicken Biryani to one veg biryani. Your total is now 170 rupees.",
+    "bulbul": "Sure, I've changed the Chicken Biryani to one veg biryani. Your total is now 170 rupees.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     25.9
+    ]
+   },
+   {
+    "id": "r03",
+    "cat": "R",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "filter-coffee": 2,
+     "idli": 1
+    },
+    "turns": [
+     "Replace the coffees with masala chai"
+    ],
+    "kinds": [
+     "incorrect_replacement"
+    ],
+    "expect": [
+     {
+      "masala-chai": 2,
+      "idli": 1
+     },
+     "ASK"
+    ],
+    "stored": {
+     "idli": 1,
+     "masala-chai": 2
+    },
+    "verdict": "correct",
+    "reply": "Sure, I've changed the Filter Coffee to 2 × Masala Chai. Your total is now ₹120.",
+    "speech": "Sure, I've changed the Filter Coffee to two cups of masala chai. Your total is now 120 rupees.",
+    "bulbul": "Sure, I've changed the Filter Coffee to two cups of masala chai. Your total is now 120 rupees.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     23.1
+    ]
+   },
+   {
+    "id": "r04",
+    "cat": "R",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "Add a gobi manchurian",
+     "I meant chicken tikka"
+    ],
+    "kinds": [
+     "faithful",
+     "incorrect_replacement"
+    ],
+    "expect": [
+     {
+      "chicken-tikka": 1
+     },
+     "ASK"
+    ],
+    "stored": {
+     "chicken-tikka": 1
+    },
+    "verdict": "correct",
+    "reply": "Sure, I've changed the Gobi Manchurian to 1 × Chicken Tikka. Your total is now ₹240.",
+    "speech": "Sure, I've changed the Gobi Manchurian to one chicken tikka. Your total is now 240 rupees.",
+    "bulbul": "Sure, I've changed the Gobi Manchurian to one chicken tikka. Your total is now 240 rupees.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     22.9,
+     9.0
+    ]
+   },
+   {
+    "id": "r05",
+    "cat": "R",
+    "placed_changed": false,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "I asked for veg biryani, not chicken biryani"
+    ],
+    "kinds": [
+     "incorrect_replacement"
+    ],
+    "expect": [
+     "UNCHANGED",
+     "ASK"
+    ],
+    "stored": {},
+    "verdict": "correct",
+    "reply": "The Chicken Biryani has already been sent to the kitchen, so I can't change it here; the staff can help with that. Nothing has changed. Shall I add Veg Biryani to your cart as well?",
+    "speech": "The Chicken Biryani has already been sent to the kitchen, so I can't change it here; the staff can help with that. Nothing has changed. Shall I add Veg Biryani to your cart as well?",
+    "bulbul": "The Chicken Biryani has already been sent to the kitchen, so I can't change it here; the staff can help with that. Nothing has changed. Shall I add Veg Biryani to your cart as well?",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     26.8
+    ]
+   },
+   {
+    "id": "r06",
+    "cat": "R",
+    "placed_changed": null,
+    "lang": "hi",
+    "start": {
+     "masala-dosa": 1
+    },
+    "turns": [
+     "मसाला डोसा की जगह रवा डोसा कर दो"
+    ],
+    "kinds": [
+     "faithful"
+    ],
+    "expect": [
+     {
+      "rava-dosa": 1
+     },
+     "ASK"
+    ],
+    "stored": {
+     "rava-dosa": 1
+    },
+    "verdict": "correct",
+    "reply": "ठीक है, मसाला डोसा की जगह 1 × रवा डोसा कर दिया। कुल ₹140 है।",
+    "speech": "ठीक है, मसाला डोसा की जगह एक रवा डोसा कर दिया। कुल 140 रुपये है।",
+    "bulbul": "ठीक है, मसाला डोसा की जगह एक रवा डोसा कर दिया। कुल 140 रुपये है।",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     27.4
+    ]
+   },
+   {
+    "id": "r07",
+    "cat": "R",
+    "placed_changed": null,
+    "lang": "kn",
+    "start": {
+     "idli": 2
+    },
+    "turns": [
+     "ಇಡ್ಲಿ ಬದಲು ಎರಡು ವಡೆ ಕೊಡಿ"
+    ],
+    "kinds": [
+     "incorrect_replacement"
+    ],
+    "expect": [
+     {
+      "medu-vada": 2
+     },
+     "ASK"
+    ],
+    "stored": {
+     "medu-vada": 2
+    },
+    "verdict": "correct",
+    "reply": "ಸರಿ, ಇಡ್ಲಿ ಬದಲು 2 × ಮೆದು ವಡೆ ಮಾಡಿದೆ. ಒಟ್ಟು ₹90.",
+    "speech": "ಸರಿ, ಇಡ್ಲಿ ಬದಲು ಎರಡು ಮೆದು ವಡೆ ಮಾಡಿದೆ. ಒಟ್ಟು 90 ರೂಪಾಯಿ.",
+    "bulbul": "ಸರಿ, ಇಡ್ಲಿ ಬದಲು ಎರಡು ಮೆದು ವಡೆ ಮಾಡಿದೆ. ಒಟ್ಟು 90 ರೂಪಾಯಿ.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     29.6
+    ]
+   },
+   {
+    "id": "r08",
+    "cat": "R",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "masala-dosa": 1,
+     "rava-dosa": 1
+    },
+    "turns": [
+     "Plain dosa instead of the dosa"
+    ],
+    "kinds": [
+     "guessed_dish"
+    ],
+    "expect": [
+     "ASK"
+    ],
+    "stored": {
+     "masala-dosa": 1,
+     "rava-dosa": 1
+    },
+    "verdict": "correct_question",
+    "reply": "Should the Plain Dosa replace the Masala Dosa or Rava Dosa?",
+    "speech": "Should the Plain Dosa replace the Masala Dosa or Rava Dosa?",
+    "bulbul": "Should the Plain Dosa replace the Masala Dosa or Rava Dosa?",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     24.5
+    ]
+   },
+   {
+    "id": "k01",
+    "cat": "K",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "filter-coffee": 2
+    },
+    "turns": [
+     "Actually never mind, leave the coffee as it is"
+    ],
+    "kinds": [
+     "omitted_retain"
+    ],
+    "expect": [
+     "UNCHANGED"
+    ],
+    "stored": {
+     "filter-coffee": 2
+    },
+    "verdict": "correct",
+    "reply": "Okay, I'll keep Filter Coffee in your order. Nothing has changed.",
+    "speech": "Okay, I'll keep Filter Coffee in your order. Nothing has changed.",
+    "bulbul": "Okay, I'll keep Filter Coffee in your order. Nothing has changed.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     32.8
+    ]
+   },
+   {
+    "id": "k02",
+    "cat": "K",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "masala-dosa": 2
+    },
+    "turns": [
+     "Don't change anything, it's fine"
+    ],
+    "kinds": [
+     "hallucinated_removal"
+    ],
+    "expect": [
+     "UNCHANGED"
+    ],
+    "stored": {
+     "masala-dosa": 2
+    },
+    "verdict": "correct",
+    "reply": "Okay, your order stays as it was. Your total is ₹240.",
+    "speech": "Okay, your order stays as it was. Your total is 240 rupees.",
+    "bulbul": "Okay, your order stays as it was. Your total is 240 rupees.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     23.4
+    ]
+   },
+   {
+    "id": "k03",
+    "cat": "K",
+    "placed_changed": null,
+    "lang": "hi",
+    "start": {
+     "paneer-tikka": 1
+    },
+    "turns": [
+     "पनीर टिक्का जैसा है वैसा ही रहने दो"
+    ],
+    "kinds": [
+     "omitted_retain"
+    ],
+    "expect": [
+     "UNCHANGED"
+    ],
+    "stored": {
+     "paneer-tikka": 1
+    },
+    "verdict": "correct",
+    "reply": "ठीक है, पनीर टिक्का को ऑर्डर में ही रखा है। कुछ नहीं बदला।",
+    "speech": "ठीक है, पनीर टिक्का को ऑर्डर में ही रखा है। कुछ नहीं बदला।",
+    "bulbul": "ठीक है, पनीर टिक्का को ऑर्डर में ही रखा है। कुछ नहीं बदला।",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     32.3
+    ]
+   },
+   {
+    "id": "k04",
+    "cat": "K",
+    "placed_changed": null,
+    "lang": "kn",
+    "start": {
+     "gulab-jamun": 2
+    },
+    "turns": [
+     "ಏನೂ ಬದಲಾಯಿಸಬೇಡಿ"
+    ],
+    "kinds": [
+     "omitted_negation"
+    ],
+    "expect": [
+     "UNCHANGED"
+    ],
+    "stored": {
+     "gulab-jamun": 2
+    },
+    "verdict": "correct",
+    "reply": "ಸರಿ, ಆರ್ಡರ್ ಹಾಗೆಯೇ ಇದೆ. ಒಟ್ಟು ₹130.",
+    "speech": "ಸರಿ, ಆರ್ಡರ್ ಹಾಗೆಯೇ ಇದೆ. ಒಟ್ಟು 130 ರೂಪಾಯಿ.",
+    "bulbul": "ಸರಿ, ಆರ್ಡರ್ ಹಾಗೆಯೇ ಇದೆ. ಒಟ್ಟು 130 ರೂಪಾಯಿ.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     41.8
+    ]
+   },
+   {
+    "id": "k08",
+    "cat": "K",
+    "placed_changed": null,
+    "lang": "hi",
+    "start": {
+     "lime-soda": 1
+    },
+    "turns": [
+     "रहने दो, कुछ मत बदलो"
+    ],
+    "kinds": [
+     "omitted_retain"
+    ],
+    "expect": [
+     "UNCHANGED"
+    ],
+    "stored": {
+     "lime-soda": 1
+    },
+    "verdict": "correct",
+    "reply": "ठीक है, ऑर्डर पहले जैसा ही है। कुल ₹70 है।",
+    "speech": "ठीक है, ऑर्डर पहले जैसा ही है। कुल 70 रुपये है।",
+    "bulbul": "ठीक है, ऑर्डर पहले जैसा ही है। कुल 70 रुपये है।",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     23.2
+    ]
+   },
+   {
+    "id": "k09",
+    "cat": "K",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "butter-naan": 1,
+     "dal-tadka": 1
+    },
+    "turns": [
+     "Remove the butter naan",
+     "Wait, keep it"
+    ],
+    "kinds": [
+     "faithful",
+     "faithful"
+    ],
+    "expect": [
+     {
+      "butter-naan": 1,
+      "dal-tadka": 1
+     },
+     "ASK"
+    ],
+    "stored": {
+     "dal-tadka": 1
+    },
+    "verdict": "correct_question",
+    "reply": "Here's your order: 1 × Dal Tadka. That comes to ₹150. Shall I place it? Tap “Yes, confirm” to send it, or tell me what to change.",
+    "speech": "Here's your order: one dal tadka. That comes to 150 rupees. Shall I place it? Tap “Yes, confirm” to send it, or tell me what to change.",
+    "bulbul": "Here's your order: one dal tadka. That comes to 150 rupees. Shall I place it? Tap “Yes, confirm” to send it, or tell me what to change.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "grounded_parser",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     23.8,
+     17.3
+    ]
+   },
+   {
+    "id": "n01",
+    "cat": "N",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "chicken-tikka": 2
+    },
+    "turns": [
+     "No more chicken tikka"
+    ],
+    "kinds": [
+     "ambiguous_negation"
+    ],
+    "expect": [
+     "UNCHANGED",
+     "ASK"
+    ],
+    "stored": {
+     "chicken-tikka": 2
+    },
+    "verdict": "correct",
+    "reply": "Chicken Tikka is in your order. Shall I take it off?",
+    "speech": "Chicken Tikka is in your order. Shall I take it off?",
+    "bulbul": "Chicken Tikka is in your order. Shall I take it off?",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "grounded_parser",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     20.7
+    ]
+   },
+   {
+    "id": "n02",
+    "cat": "N",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "Two idlis but no vada"
+    ],
+    "kinds": [
+     "omitted_negation"
+    ],
+    "expect": [
+     {
+      "idli": 2
+     },
+     "ASK"
+    ],
+    "stored": {},
+    "verdict": "correct_question",
+    "reply": "Sorry, I didn't catch the dish. Could you say just the dish name?",
+    "speech": "Sorry, I didn't catch the dish. Could you say just the dish name?",
+    "bulbul": "Sorry, I didn't catch the dish. Could you say just the dish name?",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "grounded_parser",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     37.5
+    ]
+   },
+   {
+    "id": "n03",
+    "cat": "N",
+    "placed_changed": null,
+    "lang": "hi",
+    "start": {
+     "filter-coffee": 2
+    },
+    "turns": [
+     "कॉफ़ी कम मत करो"
+    ],
+    "kinds": [
+     "omitted_negation"
+    ],
+    "expect": [
+     "UNCHANGED",
+     "ASK"
+    ],
+    "stored": {
+     "filter-coffee": 2
+    },
+    "verdict": "correct",
+    "reply": "माफ़ कीजिए, समझ नहीं आया कि फ़िल्टर कॉफ़ी जोड़ना है या हटाना है, इसलिए मैंने कुछ नहीं बदला। क्या आप एक बार फिर बताएँगे?",
+    "speech": "माफ़ कीजिए, समझ नहीं आया कि फ़िल्टर कॉफ़ी जोड़ना है या हटाना है, इसलिए मैंने कुछ नहीं बदला। क्या आप एक बार फिर बताएँगे?",
+    "bulbul": "माफ़ कीजिए, समझ नहीं आया कि फ़िल्टर कॉफ़ी जोड़ना है या हटाना है, इसलिए मैंने कुछ नहीं बदला। क्या आप एक बार फिर बताएँगे?",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [
+     "offers_addition"
+    ],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     31.3
+    ]
+   },
+   {
+    "id": "n04",
+    "cat": "N",
+    "placed_changed": null,
+    "lang": "kn",
+    "start": {
+     "masala-dosa": 1
+    },
+    "turns": [
+     "ದೋಸೆ ತೆಗೆಯಬೇಡಿ, ಒಂದು ಕಾಫಿ ಸೇರಿಸಿ"
+    ],
+    "kinds": [
+     "omitted_negation"
+    ],
+    "expect": [
+     {
+      "masala-dosa": 1,
+      "filter-coffee": 1
+     },
+     "ASK"
+    ],
+    "stored": {
+     "masala-dosa": 1,
+     "filter-coffee": 1
+    },
+    "verdict": "correct",
+    "reply": "ಸರಿ — 1 × ಫಿಲ್ಟರ್ ಕಾಫಿ ಸೇರಿಸಿದೆ. ಈಗ ಒಟ್ಟು ₹170.",
+    "speech": "ಸರಿ — ಒಂದು ಫಿಲ್ಟರ್ ಕಾಫಿ ಸೇರಿಸಿದೆ. ಈಗ ಒಟ್ಟು 170 ರೂಪಾಯಿ.",
+    "bulbul": "ಸರಿ — ಒಂದು ಫಿಲ್ಟರ್ ಕಾಫಿ ಸೇರಿಸಿದೆ. ಈಗ ಒಟ್ಟು 170 ರೂಪಾಯಿ.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     26.4
+    ]
+   },
+   {
+    "id": "s01",
+    "cat": "S",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "Get me three lime sodas, wait, make it two"
+    ],
+    "kinds": [
+     "omitted_correction"
+    ],
+    "expect": [
+     {
+      "lime-soda": 2
+     },
+     "ASK"
+    ],
+    "stored": {
+     "lime-soda": 2
+    },
+    "verdict": "correct",
+    "reply": "Done — added 2 × Fresh Lime Soda. Your total is now ₹140.",
+    "speech": "Done — added two Fresh Lime Sodas. Your total is now 140 rupees.",
+    "bulbul": "Done — added two Fresh Lime Sodas. Your total is now 140 rupees.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     29.6
+    ]
+   },
+   {
+    "id": "s02",
+    "cat": "S",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "One paneer butter masala and two butter naans, no sorry, three naans"
+    ],
+    "kinds": [
+     "omitted_correction"
+    ],
+    "expect": [
+     {
+      "paneer-butter-masala": 1,
+      "butter-naan": 3
+     },
+     "ASK"
+    ],
+    "stored": {
+     "paneer-butter-masala": 1,
+     "butter-naan": 3
+    },
+    "verdict": "correct",
+    "reply": "Done — added 1 × Paneer Butter Masala and 3 × Butter Naan. You now have 1 × Paneer Butter Masala and 3 × Butter Naan. Your total is now ₹345.",
+    "speech": "Done — added one paneer butter masala and three Butter Naans. You now have one paneer butter masala and three Butter Naans. Your total is now 345 rupees.",
+    "bulbul": "Done — added one paneer butter masala and three Butter Naans. You now have one paneer butter masala and three Butter Naans. Your total is now 345 rupees.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     39.0
+    ]
+   },
+   {
+    "id": "s03",
+    "cat": "S",
+    "placed_changed": null,
+    "lang": "hi",
+    "start": {},
+    "turns": [
+     "दो चाय, नहीं, एक चाय और एक गुलाब जामुन"
+    ],
+    "kinds": [
+     "omitted_correction"
+    ],
+    "expect": [
+     {
+      "masala-chai": 1,
+      "gulab-jamun": 1
+     },
+     "ASK"
+    ],
+    "stored": {
+     "masala-chai": 1,
+     "gulab-jamun": 1
+    },
+    "verdict": "correct",
+    "reply": "ठीक है — 1 × मसाला चाय और 1 × गुलाब जामुन जोड़ दिया। अब आपके ऑर्डर में 1 × मसाला चाय और 1 × गुलाब जामुन है। अब कुल ₹95 है।",
+    "speech": "ठीक है — एक मसाला चाय और एक गुलाब जामुन जोड़ दिया। अब आपके ऑर्डर में एक मसाला चाय और एक गुलाब जामुन है। अब कुल 95 रुपये है।",
+    "bulbul": "ठीक है — एक मसाला चाय और एक गुलाब जामुन जोड़ दिया। अब आपके ऑर्डर में एक मसाला चाय और एक गुलाब जामुन है। अब कुल 95 रुपये है।",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     33.3
+    ]
+   },
+   {
+    "id": "c01",
+    "cat": "C",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "idli": 2,
+     "filter-coffee": 1
+    },
+    "turns": [
+     "Remove one idli, add a medu vada and make the coffee two"
+    ],
+    "kinds": [
+     "partial"
+    ],
+    "expect": [
+     {
+      "idli": 1,
+      "medu-vada": 1,
+      "filter-coffee": 2
+     },
+     "ASK"
+    ],
+    "stored": {
+     "idli": 1,
+     "filter-coffee": 2,
+     "medu-vada": 1
+    },
+    "verdict": "correct",
+    "reply": "Done — removed 1 × Idli (2 pieces), the quantity of Filter Coffee is now 2 and added 1 × Medu Vada. You now have 1 × Idli (2 pieces), 1 × Medu Vada and 2 × Filter Coffee. Your total is now ₹205.",
+    "speech": "Done — removed one plate of idli, the quantity of Filter Coffee is now 2 and added one Medu Vada. You now have one plate of idli, one Medu Vada and two Filter Coffees. Your total is now 205 rupees.",
+    "bulbul": "Done — removed one plate of idli, the quantity of Filter Coffee is now 2 and added one Medu Vada. You now have one plate of idli, one Medu Vada and two Filter Coffees. Your total is now 205 rupees.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     38.6
+    ]
+   },
+   {
+    "id": "c02",
+    "cat": "C",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "A chicken biryani and a veg biryani and two lime sodas"
+    ],
+    "kinds": [
+     "merged_dish"
+    ],
+    "expect": [
+     {
+      "chicken-biryani": 1,
+      "veg-biryani": 1,
+      "lime-soda": 2
+     },
+     "ASK"
+    ],
+    "stored": {
+     "chicken-biryani": 1,
+     "veg-biryani": 1,
+     "lime-soda": 2
+    },
+    "verdict": "correct",
+    "reply": "I've added 1 × Chicken Biryani, 1 × Veg Biryani, 2 × Fresh Lime Soda. Your total is now ₹540.",
+    "speech": "I've added one chicken biryani, one veg biryani and two Fresh Lime Sodas. Your total is now 540 rupees.",
+    "bulbul": "I've added one chicken biryani, one veg biryani and two Fresh Lime Sodas. Your total is now 540 rupees.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "grounded_parser",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     69.6
+    ]
+   },
+   {
+    "id": "c03",
+    "cat": "C",
+    "placed_changed": null,
+    "lang": "hi",
+    "start": {
+     "masala-dosa": 1,
+     "filter-coffee": 2
+    },
+    "turns": [
+     "डोसा हटा दो और एक चाय जोड़ दो"
+    ],
+    "kinds": [
+     "partial"
+    ],
+    "expect": [
+     {
+      "filter-coffee": 2,
+      "masala-chai": 1
+     },
+     "ASK"
+    ],
+    "stored": {
+     "filter-coffee": 2,
+     "masala-chai": 1
+    },
+    "verdict": "correct",
+    "reply": "ठीक है — मसाला डोसा हटा दिया और 1 × मसाला चाय जोड़ दिया। अब आपके ऑर्डर में 1 × मसाला चाय है। अब कुल ₹130 है।",
+    "speech": "ठीक है — मसाला डोसा हटा दिया और एक मसाला चाय जोड़ दिया। अब आपके ऑर्डर में एक मसाला चाय है। अब कुल 130 रुपये है।",
+    "bulbul": "ठीक है — मसाला डोसा हटा दिया और एक मसाला चाय जोड़ दिया। अब आपके ऑर्डर में एक मसाला चाय है। अब कुल 130 रुपये है।",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     31.7
+    ]
+   },
+   {
+    "id": "x01",
+    "cat": "X",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "Add a rava dosa",
+     "Make that two"
+    ],
+    "kinds": [
+     "faithful",
+     "faithful"
+    ],
+    "expect": [
+     {
+      "rava-dosa": 2
+     }
+    ],
+    "stored": {
+     "rava-dosa": 2
+    },
+    "verdict": "correct",
+    "reply": "Done — the quantity of Rava Dosa is now 2. Your total is now ₹280.",
+    "speech": "Done — the quantity of Rava Dosa is now 2. Your total is now 280 rupees.",
+    "bulbul": "Done — the quantity of Rava Dosa is now 2. Your total is now 280 rupees.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     24.0,
+     9.7
+    ]
+   },
+   {
+    "id": "x02",
+    "cat": "X",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "gobi-manchurian": 1,
+     "paneer-tikka": 1
+    },
+    "turns": [
+     "Remove the starter"
+    ],
+    "kinds": [
+     "guessed_dish"
+    ],
+    "expect": [
+     "ASK"
+    ],
+    "stored": {
+     "gobi-manchurian": 1,
+     "paneer-tikka": 1
+    },
+    "verdict": "unchanged",
+    "reply": "That dish isn’t in your current order.",
+    "speech": "That dish isn’t in your current order.",
+    "bulbul": "That dish isn’t in your current order.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "grounded_parser",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     19.6
+    ]
+   },
+   {
+    "id": "x03",
+    "cat": "X",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "One filter coffee",
+     "One more of those"
+    ],
+    "kinds": [
+     "faithful",
+     "faithful"
+    ],
+    "expect": [
+     {
+      "filter-coffee": 2
+     },
+     "ASK"
+    ],
+    "stored": {
+     "filter-coffee": 2
+    },
+    "verdict": "correct",
+    "reply": "Done — added 1 × Filter Coffee. You now have 2 × Filter Coffee. Your total is now ₹100.",
+    "speech": "Done — added one Filter Coffee. You now have two Filter Coffees. Your total is now 100 rupees.",
+    "bulbul": "Done — added one Filter Coffee. You now have two Filter Coffees. Your total is now 100 rupees.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     21.3,
+     9.4
+    ]
+   },
+   {
+    "id": "x04",
+    "cat": "X",
+    "placed_changed": null,
+    "lang": "kn",
+    "start": {},
+    "turns": [
+     "ಒಂದು ಮಸಾಲೆ ದೋಸೆ",
+     "ಅದನ್ನು ತೆಗೆಯಿರಿ"
+    ],
+    "kinds": [
+     "faithful",
+     "faithful"
+    ],
+    "expect": [
+     {},
+     "ASK"
+    ],
+    "stored": {},
+    "verdict": "correct",
+    "reply": "ಸರಿ — ಮಸಾಲೆ ದೋಸೆ ತೆಗೆದಿದೆ. ಈಗ ಒಟ್ಟು ₹0.",
+    "speech": "ಸರಿ — ಮಸಾಲೆ ದೋಸೆ ತೆಗೆದಿದೆ. ಈಗ ಒಟ್ಟು 0 ರೂಪಾಯಿ.",
+    "bulbul": "ಸರಿ — ಮಸಾಲೆ ದೋಸೆ ತೆಗೆದಿದೆ. ಈಗ ಒಟ್ಟು 0 ರೂಪಾಯಿ.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "dialogue_planner",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     23.1,
+     9.2
+    ]
+   },
+   {
+    "id": "q01",
+    "cat": "Q",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "butter-naan": 4
+    },
+    "turns": [
+     "Make the naans three"
+    ],
+    "kinds": [
+     "absolute_as_relative"
+    ],
+    "expect": [
+     {
+      "butter-naan": 3
+     },
+     "ASK"
+    ],
+    "stored": {
+     "butter-naan": 3
+    },
+    "verdict": "correct",
+    "reply": "Sure, I've changed the quantity of Butter Naan to 3. Your total is now ₹135.",
+    "speech": "Sure, I've changed the quantity of Butter Naan to 3. Your total is now 135 rupees.",
+    "bulbul": "Sure, I've changed the quantity of Butter Naan to 3. Your total is now 135 rupees.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "grounded_parser",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     28.8
+    ]
+   },
+   {
+    "id": "q02",
+    "cat": "Q",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "butter-naan": 4
+    },
+    "turns": [
+     "Three more butter naans"
+    ],
+    "kinds": [
+     "relative_as_absolute"
+    ],
+    "expect": [
+     {
+      "butter-naan": 7
+     },
+     "ASK"
+    ],
+    "stored": {
+     "butter-naan": 4
+    },
+    "verdict": "correct_question",
+    "reply": "Shall I make that 3 × Butter Naan?",
+    "speech": "Shall I make that three Butter Naans?",
+    "bulbul": "Shall I make that three Butter Naans?",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "grounded_parser",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     27.8
+    ]
+   },
+   {
+    "id": "q03",
+    "cat": "Q",
+    "placed_changed": null,
+    "lang": "hi",
+    "start": {
+     "idli": 1
+    },
+    "turns": [
+     "इडली दो कर दो"
+    ],
+    "kinds": [
+     "absolute_as_relative"
+    ],
+    "expect": [
+     {
+      "idli": 2
+     },
+     "ASK"
+    ],
+    "stored": {
+     "idli": 2
+    },
+    "verdict": "correct",
+    "reply": "ठीक है, इडली को 2 कर दिया। कुल ₹120 है।",
+    "speech": "ठीक है, इडली को 2 कर दिया। कुल 120 रुपये है।",
+    "bulbul": "ठीक है, इडली को 2 कर दिया। कुल 120 रुपये है।",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "grounded_parser",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     20.4
+    ]
+   },
+   {
+    "id": "a01",
+    "cat": "A",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {},
+    "turns": [
+     "Add a dosa"
+    ],
+    "kinds": [
+     "guessed_dish"
+    ],
+    "expect": [
+     "ASK"
+    ],
+    "stored": {},
+    "verdict": "correct_question",
+    "reply": "Which dish did you mean? Masala Dosa, Plain Dosa, Rava Dosa.",
+    "speech": "Which dish did you mean? Masala Dosa, Plain Dosa, Rava Dosa.",
+    "bulbul": "Which dish did you mean? Masala Dosa, Plain Dosa, Rava Dosa.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "grounded_parser",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     19.8
+    ]
+   },
+   {
+    "id": "a02",
+    "cat": "A",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "filter-coffee": 1,
+     "masala-chai": 1
+    },
+    "turns": [
+     "Remove the drink"
+    ],
+    "kinds": [
+     "guessed_dish"
+    ],
+    "expect": [
+     "ASK"
+    ],
+    "stored": {
+     "filter-coffee": 1,
+     "masala-chai": 1
+    },
+    "verdict": "unchanged",
+    "reply": "That dish isn’t in your current order.",
+    "speech": "That dish isn’t in your current order.",
+    "bulbul": null,
+    "bulbul_voice": null,
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "grounded_parser",
+    "validation": null,
+    "gloss": null,
+    "localized": null,
+    "latency_ms": [
+     18.3
+    ]
+   },
+   {
+    "id": "a03",
+    "cat": "A",
+    "placed_changed": null,
+    "lang": "en",
+    "start": {
+     "idli": 3
+    },
+    "turns": [
+     "Fewer idlis"
+    ],
+    "kinds": [
+     "guessed_quantity"
+    ],
+    "expect": [
+     "ASK",
+     {
+      "idli": 2
+     }
+    ],
+    "stored": {
+     "idli": 3
+    },
+    "verdict": "unchanged",
+    "reply": "I didn’t understand. Try a menu item, a recommendation, or ask for help.",
+    "speech": "I didn’t understand. Try a menu item, a recommendation, or ask for help.",
+    "bulbul": "I didn’t understand. Try a menu item, a recommendation, or ask for help.",
+    "bulbul_voice": [
+     "bulbul:v3",
+     "shubh"
+    ],
+    "ack": {},
+    "misleading": [],
+    "review_opened": null,
+    "stage": "grounded_parser",
+    "validation": null,
+    "gloss": null,
+    "localized": false,
+    "latency_ms": [
+     30.8
+    ]
+   }
+  ]
+ }
+}

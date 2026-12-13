@@ -1,0 +1,16 @@
+{
+  "_about": "Round 4 prepared languages (Gujarati, Marathi, Bengali, Punjabi, Odia): one short conversation each, written before its first run, not native-reviewed. Automated validation only (status stays 'experimental' at best). Turn format as unseen-r4.json.",
+  "gujarati": {"gu": [["બે મસાલા ઢોસા આપો", "auto", [["masala-dosa", 2, ""]], true],
+                      ["એક ઓછો કરો", "auto", [["masala-dosa", 1, ""]], true],
+                      ["કુલ કેટલા થયા?", "auto", [["masala-dosa", 1, ""]], true]]},
+  "marathi": {"mr": [["मला एक फिल्टर कॉफी हवी, साखर नको", "auto", [["filter-coffee", 1, "no_sugar"]], true],
+                     ["आणि दोन इडली", "auto", [["filter-coffee", 1, "no_sugar"], ["idli", 2, ""]], true],
+                     ["ऑर्डर एकदा वाचून दाखवा", "auto", [["filter-coffee", 1, "no_sugar"], ["idli", 2, ""]], true, {"intent": ["REQUEST_CONFIRMATION", "VIEW_CART"]}]]},
+  "bengali": {"bn": [["একটা ভেজ বিরিয়ানি দিন", "auto", [["veg-biryani", 1, ""]], true],
+                     ["বিরিয়ানিটা কম ঝাল করবেন", "auto", [["veg-biryani", 1, "mild"]], true],
+                     ["মিষ্টি কিছু আছে?", "auto", [["veg-biryani", 1, "mild"]], true]]},
+  "punjabi": {"pa": [["ਦੋ ਬਟਰ ਨਾਨ ਤੇ ਇੱਕ ਦਾਲ ਤੜਕਾ", "auto", [["butter-naan", 2, ""], ["dal-tadka", 1, ""]], true],
+                     ["ਨਾਨ ਨਹੀਂ ਚਾਹੀਦੇ", "auto", [["dal-tadka", 1, ""]], true]]},
+  "odia": {"od": [["ଗୋଟିଏ ମସଲା ଚା ଦିଅନ୍ତୁ", "auto", [["masala-chai", 1, ""]], true],
+                  ["ମୋ ଅର୍ଡର କେତେ ହେଲା?", "auto", [["masala-chai", 1, ""]], true]]}
+}

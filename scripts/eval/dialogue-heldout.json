@@ -1,0 +1,69 @@
+{
+  "_about": "Held-out multi-turn conversation cases written before measurement, with phrasings deliberately different from backend/tests/test_dialogue.py. Each step: [text, locale, expected cart as [item, qty, instruction] lines (null = do not check), expect_clarification (true/false/null)]. Expected carts describe what a competent waiter would do. Not tuned against: report the first measured result.",
+  "context": {
+    "ctx-01": [["What would you suggest?", "en-IN", [], false], ["I'll have one of those", "en-IN", [["paneer-tikka", 1, ""]], false]],
+    "ctx-02": [["Any recommendations?", "en-IN", [], false], ["Sounds good, get me three of them", "en-IN", [["paneer-tikka", 3, ""]], false]],
+    "ctx-03": [["Two plain dosas please", "en-IN", [["plain-dosa", 2, ""]], false], ["Can you make both of them less spicy", "en-IN", [["plain-dosa", 2, "mild"]], false]],
+    "ctx-04": [["A masala chai and a medu vada", "en-IN", [["masala-chai", 1, ""], ["medu-vada", 1, ""]], false], ["One more chai", "en-IN", [["masala-chai", 2, ""], ["medu-vada", 1, ""]], false]],
+    "ctx-05": [["Get me a gobi manchurian", "en-IN", [["gobi-manchurian", 1, ""]], false], ["Add a veg biryani", "en-IN", [["gobi-manchurian", 1, ""], ["veg-biryani", 1, ""]], false], ["Take off the last thing I added", "en-IN", [["gobi-manchurian", 1, ""]], false]],
+    "ctx-06": [["Tell me about the rava dosa", "en-IN", [], false], ["OK add two of it", "en-IN", [["rava-dosa", 2, ""]], false]],
+    "ctx-07": [["Add a chicken tikka", "en-IN", [["chicken-tikka", 1, ""]], false], ["Make that extra spicy", "en-IN", [["chicken-tikka", 1, "extra_spicy"]], false]],
+    "ctx-08": [["Add an idli and a vada", "en-IN", [["idli", 1, ""], ["medu-vada", 1, ""]], false], ["Double the idli", "en-IN", [["idli", 2, ""], ["medu-vada", 1, ""]], false]],
+    "ctx-09": [["Add a lime soda and a masala dosa", "en-IN", [["lime-soda", 1, ""], ["masala-dosa", 1, ""]], false], ["Make one of those without onion", "en-IN", [["lime-soda", 1, ""], ["masala-dosa", 1, "no_onion"]], false]],
+    "ctx-10": [["What's good here?", "en-IN", [], false], ["How much is that?", "en-IN", [], false], ["Fine, add it", "en-IN", [["paneer-tikka", 1, ""]], false]]
+  },
+  "multi": {
+    "multi-01": [["Three idlis, two vadas and a filter coffee", "en-IN", [["idli", 3, ""], ["medu-vada", 2, ""], ["filter-coffee", 1, ""]], false]],
+    "multi-02": [["Add two chais", "en-IN", [["masala-chai", 2, ""]], false], ["Take away one chai and add a lime soda", "en-IN", [["masala-chai", 1, ""], ["lime-soda", 1, ""]], false]],
+    "multi-03": [["Add a dal tadka and two butter naans", "en-IN", [["dal-tadka", 1, ""], ["butter-naan", 2, ""]], false], ["Make the dal mild and add one more naan", "en-IN", [["dal-tadka", 1, "mild"], ["butter-naan", 3, ""]], false]],
+    "multi-04": [["Add a gulab jamun", "en-IN", [["gulab-jamun", 1, ""]], false], ["Switch the gulab jamun to kesari bath", "en-IN", [["kesari-bath", 1, ""]], false]],
+    "multi-05": [["Get us four coffees, two of them with no sugar", "en-IN", [["filter-coffee", 2, ""], ["filter-coffee", 2, "no_sugar"]], false]],
+    "multi-06": [["Add a veg biryani and a chicken biryani", "en-IN", [["veg-biryani", 1, ""], ["chicken-biryani", 1, ""]], false], ["Remove the chicken biryani, keep the rest", "en-IN", [["veg-biryani", 1, ""]], false]],
+    "multi-07": [["Add a paneer tikka, then a masala chai, then a gulab jamun", "en-IN", [["paneer-tikka", 1, ""], ["masala-chai", 1, ""], ["gulab-jamun", 1, ""]], false]],
+    "multi-08": [["Add two rava dosas", "en-IN", [["rava-dosa", 2, ""]], false], ["Make one without onion and the other less spicy", "en-IN", [["rava-dosa", 1, "no_onion"], ["rava-dosa", 1, "mild"]], false]],
+    "multi-09": [["Add one plain dosa and two coffees", "en-IN", [["plain-dosa", 1, ""], ["filter-coffee", 2, ""]], false], ["Drop the coffees and bring a lime soda instead", "en-IN", [["plain-dosa", 1, ""], ["lime-soda", 1, ""]], false]],
+    "multi-10": [["Add a biryani and a coffee", "en-IN", [], true]]
+  },
+  "correction": {
+    "corr-01": [["Four idlis, I mean two idlis", "en-IN", [["idli", 2, ""]], false]],
+    "corr-02": [["Add a chicken tikka, actually make it paneer tikka", "en-IN", [["paneer-tikka", 1, ""]], false]],
+    "corr-03": [["Add three vadas", "en-IN", [["medu-vada", 3, ""]], false], ["Oh sorry, I meant two", "en-IN", [["medu-vada", 2, ""]], false]],
+    "corr-04": [["A masala dosa and a lime soda. Scratch that, no lime soda.", "en-IN", [["masala-dosa", 1, ""]], false]],
+    "corr-05": [["Add two chais, wait, one chai and one coffee", "en-IN", [["masala-chai", 1, ""], ["filter-coffee", 1, ""]], false]],
+    "corr-06": [["Add a paneer butter masala", "en-IN", [["paneer-butter-masala", 1, ""]], false], ["Actually I don't want that", "en-IN", [], false]],
+    "corr-07": [["Add a gobi manchurian extra spicy, no, make it mild", "en-IN", [["gobi-manchurian", 1, "mild"]], false]],
+    "corr-08": [["Five coffees. Sorry, three.", "en-IN", [["filter-coffee", 3, ""]], false]]
+  },
+  "unfamiliar": {
+    "unf-01": [["I'm in the mood for a masala dosa", "en-IN", [["masala-dosa", 1, ""]], false]],
+    "unf-02": [["Put down two filter coffees for us", "en-IN", [["filter-coffee", 2, ""]], false]],
+    "unf-03": [["We'll go with the chicken biryani", "en-IN", [["chicken-biryani", 1, ""]], false]],
+    "unf-04": [["Add an idli", "en-IN", [["idli", 1, ""]], false], ["Get rid of the idli", "en-IN", [], false]],
+    "unf-05": [["Add a coffee", "en-IN", [["filter-coffee", 1, ""]], false], ["Could you make the coffee two", "en-IN", [["filter-coffee", 2, ""]], false]],
+    "unf-06": [["Let's do one dal tadka", "en-IN", [["dal-tadka", 1, ""]], false]],
+    "unf-07": [["I'd love a gulab jamun after this", "en-IN", [["gulab-jamun", 1, ""]], false]],
+    "unf-08": [["Grab me a lime soda", "en-IN", [["lime-soda", 1, ""]], false]]
+  },
+  "hindi": {
+    "hi-01": [["मुझे एक मसाला डोसा और दो चाय चाहिए", "hi-IN", [["masala-dosa", 1, ""], ["masala-chai", 2, ""]], false], ["एक चाय कम कर दो", "hi-IN", [["masala-dosa", 1, ""], ["masala-chai", 1, ""]], false]],
+    "hi-02": [["तीन इडली दीजिए, नहीं नहीं, दो इडली", "hi-IN", [["idli", 2, ""]], false]],
+    "hi-03": [["आपकी खास डिश क्या है?", "hi-IN", [], false], ["वही दो दे दो", "hi-IN", [["paneer-tikka", 2, ""]], false]],
+    "hi-04": [["दो कॉफ़ी दीजिए", "hi-IN", [["filter-coffee", 2, ""]], false], ["एक में चीनी नहीं", "hi-IN", [["filter-coffee", 1, ""], ["filter-coffee", 1, "no_sugar"]], false]],
+    "hi-05": [["एक पनीर टिक्का जोड़ो", "hi-IN", [["paneer-tikka", 1, ""]], false], ["पनीर टिक्का की जगह चिकन टिक्का दे दो", "hi-IN", [["chicken-tikka", 1, ""]], false]],
+    "hi-06": [["दो वडा और एक कॉफ़ी", "hi-IN", [["medu-vada", 2, ""], ["filter-coffee", 1, ""]], false], ["कॉफ़ी हटा दो और एक चाय जोड़ दो", "hi-IN", [["medu-vada", 2, ""], ["masala-chai", 1, ""]], false]]
+  },
+  "kannada": {
+    "kn-01": [["ಒಂದು ಮಸಾಲೆ ದೋಸೆ ಮತ್ತು ಎರಡು ಚಹಾ ಕೊಡಿ", "kn-IN", [["masala-dosa", 1, ""], ["masala-chai", 2, ""]], false], ["ಇನ್ನೊಂದು ಚಹಾ ಸೇರಿಸಿ", "kn-IN", [["masala-dosa", 1, ""], ["masala-chai", 3, ""]], false]],
+    "kn-02": [["ಮೂರು ಇಡ್ಲಿ, ಇಲ್ಲ ಇಲ್ಲ, ಎರಡು ಇಡ್ಲಿ", "kn-IN", [["idli", 2, ""]], false]],
+    "kn-03": [["ಎರಡು ವಡೆ ಕೊಡಿ", "kn-IN", [["medu-vada", 2, ""]], false], ["ವಡೆ ತೆಗೆದುಹಾಕಿ ಮತ್ತು ಒಂದು ಇಡ್ಲಿ ಸೇರಿಸಿ", "kn-IN", [["idli", 1, ""]], false]],
+    "kn-04": [["ಒಂದು ಪನೀರ್ ಟಿಕ್ಕಾ ಕೊಡಿ", "kn-IN", [["paneer-tikka", 1, ""]], false], ["ಅದನ್ನು ಕಡಿಮೆ ಖಾರ ಮಾಡಿ", "kn-IN", [["paneer-tikka", 1, "mild"]], false]],
+    "kn-05": [["ಪನೀರ್ ಟಿಕ್ಕಾ ಬದಲು ಚಿಕನ್ ಟಿಕ್ಕಾ ಕೊಡಿ", "kn-IN", [["chicken-tikka", 1, ""]], false]]
+  },
+  "codemix": {
+    "cm-01": [["ek masala dosa aur do chai dena", "hi-IN", [["masala-dosa", 1, ""], ["masala-chai", 2, ""]], false], ["ek chai aur add karo", "hi-IN", [["masala-dosa", 1, ""], ["masala-chai", 3, ""]], false]],
+    "cm-02": [["do coffee, nahi nahi, teen coffee", "hi-IN", [["filter-coffee", 3, ""]], false]],
+    "cm-03": [["ondu masala dose kodi", "kn-IN", [["masala-dosa", 1, ""]], false], ["innondu kodi", "kn-IN", [["masala-dosa", 2, ""]], false]],
+    "cm-04": [["paneer tikka hata do aur ek veg biryani add karo", "hi-IN", [["veg-biryani", 1, ""]], false]],
+    "cm-05": [["two masala dosa dijiye, ek kam teekha", "hi-IN", [["masala-dosa", 1, ""], ["masala-dosa", 1, "mild"]], false]]
+  }
+}

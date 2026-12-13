@@ -9,11 +9,13 @@ def recognition(text, *probabilities, no_speech=.01):
                                     for token, p in zip(text.split(), probabilities)]}]}
 
 
-def test_local_confidence_gates_confirmation_separately():
+def test_whisper_word_confidence_only_decides_review_never_consent():
     medium = analyze_transcript(recognition("Yes confirm", .91, .57), "en-IN")
     assert not medium["needs_review"] and not medium["confirmation_confident"]
     strong = analyze_transcript(recognition("Yes confirm", .91, .98), "en-IN")
-    assert strong["confirmation_confident"]
+    # Consent comes only from the dedicated verifier (app.consent_verifier), never from transcription confidence.
+    assert not strong["confirmation_confident"]
+    assert strong["word_probability"] == {"mean": .945, "min": .91}
 
 
 def test_unexpected_script_is_reviewed_but_kanglish_is_allowed():
@@ -83,19 +85,6 @@ def test_kannada_recovery_uses_acoustic_alternatives():
     assert not kannada_candidate({"language": "japanese"})
 
 
-@pytest.mark.parametrize(("text", "probabilities", "expected"), [
-    ("हाँ कन्फर्म", (.95, .98), True),
-    ("हाँ कन्फर्म", (.96, .42), False),
-    ("हाँ लेकिन अभी नहीं", (.98, .97, .96, .98), False),
-    ("नहीं", (.98,), False),
-])
-def test_regional_consent_requires_exact_whisper_corroboration(text, probabilities, expected):
-    from app.speech import matching_consent
-
-    corroboration = analyze_transcript(recognition(text, *probabilities), "hi-IN")
-    assert matching_consent({"transcript": "हाँ, कन्फर्म।"}, corroboration) == expected
-
-
 @pytest.mark.parametrize(("text", "needs_review"), [
     ("ಒಟ್ಟು ಎಷ್ಟು ಆಯಿತು?", False),
     ("ಎಷ್ಟು ಆಯಿತು", False),
@@ -122,7 +111,7 @@ def test_uncertain_acoustics_allow_only_exact_read_only_recovery(monkeypatch, te
         monkeypatch.setattr(router, "capability", lambda: {"available": True})
         monkeypatch.setattr(router.indic, "capability", lambda: ["kn-IN"])
         monkeypatch.setattr(router.indic, "model", lambda locale: "model" if locale == "kn-IN" else None)
-        monkeypatch.setattr(router.indic, "recognize", lambda *_: text)
+        monkeypatch.setattr(router.indic, "decode", lambda *_: (text, None))
 
         async def convert(contents, folder):
             return audio
@@ -142,3 +131,157 @@ def test_uncertain_acoustics_allow_only_exact_read_only_recovery(monkeypatch, te
     assert result["language"] == "kn-IN"
     assert result["needs_review"] == needs_review
     assert not result["confirmation_confident"]
+
+
+def recovered_kannada(monkeypatch, text, detection, *, prior_language=None):
+    import asyncio
+    import io
+    import wave
+
+    from app.config import Settings
+    from app.speech import LocalWhisper
+
+    recording = io.BytesIO()
+    with wave.open(recording, "wb") as out:
+        out.setparams((1, 2, 16000, 0, "NONE", "not compressed"))
+        out.writeframes(b"\x01\x00" * 16000)
+    audio = recording.getvalue()
+
+    async def run():
+        router = LocalWhisper(Settings())
+        monkeypatch.setattr(router, "capability", lambda: {"available": True})
+        monkeypatch.setattr(router.indic, "capability", lambda: ["kn-IN"])
+        monkeypatch.setattr(router.indic, "model", lambda locale: "model" if locale == "kn-IN" else None)
+        monkeypatch.setattr(router.indic, "decode", lambda *_: (text, None))
+
+        async def convert(contents, folder):
+            return audio
+
+        async def whisper(normalized, language, *, detect_only, probabilities=False):
+            return detection
+
+        monkeypatch.setattr(router, "_convert", convert)
+        monkeypatch.setattr(router, "_whisper", whisper)
+        try:
+            return await router.transcribe(audio, "auto", review_pending=True, prior_language=prior_language)
+        finally:
+            await router.close()
+
+    return asyncio.run(run())
+
+
+@pytest.mark.parametrize(("text", "detection"), [
+    ("ಸಸ್ಯಾಹಾರಿ ಆಯ್ಕೆಗಳನ್ನು ತೋರಿಸಿ", {"language": "telugu"}),  # "show vegetarian options" -- a real failing eval case
+    ("ಪನೀರ್ ಟಿಕ್ಕಾ ಬೆಲೆ ಎಷ್ಟು", {"language": "telugu"}),  # names a dish but asks its price, not an order
+    ("ದಯವಿಟ್ಟು ಆರ್ಡರ್ ದೃಢೀಕರಿಸಿ", {"language": "telugu"}),  # "please confirm order" -- reviews the cart, does not place it
+])
+def test_recovered_kannada_grounded_read_only_queries_are_trusted(monkeypatch, text, detection):
+    result = recovered_kannada(monkeypatch, text, detection)
+    assert result["needs_review"] is False
+    assert not result["confirmation_confident"]
+
+
+def test_recovered_kannada_bare_dish_mention_stays_conservative(monkeypatch):
+    # "paneer tikka" alone, no verb and no question word, is ambiguous -- a bare dish name is a
+    # real ADD_ITEM once routed (see understanding.py), so this must not be auto-trusted just
+    # because it's grounded in real menu vocabulary.
+    result = recovered_kannada(monkeypatch, "ಪನೀರ್ ಟಿಕ್ಕಾ", {"language": "telugu"})
+    assert result["needs_review"] is True
+
+
+def test_recovered_kannada_mutation_needs_corroboration_beyond_grounding(monkeypatch):
+    weak_detection = {"language": "bengali", "language_probabilities": {"kn": .4, "hi": .3, "en": .2}}
+    result = recovered_kannada(monkeypatch, "ಒಂದು ಕಾಫಿ ಕೊಡಿ", weak_detection)
+    assert result["needs_review"] is True
+
+    strong_detection = {"language": "bengali", "language_probabilities": {"kn": .9, "hi": .3, "en": .2}}
+    result = recovered_kannada(monkeypatch, "ಒಂದು ಕಾಫಿ ಕೊಡಿ", strong_detection)
+    assert result["needs_review"] is False
+    assert not result["confirmation_confident"]
+
+    result = recovered_kannada(monkeypatch, "ಒಂದು ಕಾಫಿ ಕೊಡಿ", weak_detection, prior_language="kn-IN")
+    assert result["needs_review"] is False
+    assert not result["confirmation_confident"]
+
+    result = recovered_kannada(monkeypatch, "ಒಂದು ಕಾಫಿ ಕೊಡಿ", weak_detection, prior_language="en-IN")
+    assert result["needs_review"] is True
+
+
+def test_recovered_kannada_confirmation_is_never_trusted_regardless_of_corroboration(monkeypatch):
+    strong_detection = {"language": "bengali", "language_probabilities": {"kn": .95, "hi": .02, "en": .01}}
+    result = recovered_kannada(monkeypatch, "ಹೌದು ದೃಢೀಕರಿಸಿ", strong_detection, prior_language="kn-IN")
+    assert result["needs_review"] is True
+    assert not result["confirmation_confident"]
+
+
+def test_kannada_margin_requires_kannada_to_be_the_outright_top_language(monkeypatch):
+    from app.speech import kannada_margin
+
+    assert kannada_margin({"language_probabilities": {"kn": .5, "hi": .4, "en": .1}}) == pytest.approx(.1)
+    assert kannada_margin({"language_probabilities": {"kn": .3, "hi": .5, "en": .2}}) == 0.0
+    assert kannada_margin({}) == 0.0
+
+
+def test_watchdog_restarts_whisper_after_it_dies_on_its_own(monkeypatch):
+    import asyncio as aio
+
+    from app.config import Settings
+    from app.speech import LocalWhisper
+
+    class FakeProcess:
+        def __init__(self):
+            self.returncode = None
+
+    async def run():
+        router = LocalWhisper(Settings())
+        restarted = aio.Event()
+
+        async def start():
+            restarted.set()
+
+        monkeypatch.setattr(router, "start", start)
+        router.process = FakeProcess()
+        router.ready = True
+        router.startup = None
+
+        # Still running: no restart.
+        assert not await router._check_process()
+        assert not restarted.is_set()
+
+        # Died on its own: restart, and mark not-ready so a slow relaunch isn't reported ready.
+        router.process.returncode = -9
+        assert await router._check_process()
+        assert restarted.is_set()
+        assert not router.ready
+
+    aio.run(run())
+
+
+def test_watchdog_does_not_restart_a_deliberate_stop_or_failed_startup(monkeypatch):
+    import asyncio as aio
+
+    from app.config import Settings
+    from app.speech import LocalWhisper
+
+    class FakeProcess:
+        def __init__(self, returncode):
+            self.returncode = returncode
+
+    async def run():
+        router = LocalWhisper(Settings())
+        calls = []
+        monkeypatch.setattr(router, "start", lambda: calls.append(1))
+
+        # A deliberate stop already set ready False before returncode flips.
+        router.process, router.ready, router.startup = FakeProcess(0), False, None
+        assert not await router._check_process()
+
+        # A startup attempt still in flight should not be treated as an unexpected death.
+        pending = aio.get_event_loop().create_future()
+        router.process, router.ready, router.startup = FakeProcess(1), True, pending
+        assert not await router._check_process()
+        pending.cancel()
+
+        assert calls == []
+
+    aio.run(run())

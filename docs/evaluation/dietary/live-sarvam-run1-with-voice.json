@@ -1,0 +1,578 @@
+{
+ "text_run1": [
+  {
+   "scenario": "E1 ordinary en",
+   "passed": true,
+   "spend_delta": {
+    "chat": [
+     1,
+     0.025
+    ]
+   },
+   "steps": [
+    {
+     "lang": "en-IN",
+     "said": "Give me one masala dosa and a filter coffee",
+     "reply": "Done — added 1 × Masala Dosa and 1 × Filter Coffee. You now have 1 × Masala Dosa and 1 × Filter Coffee. Your total is now ₹170.",
+     "language": "en-IN",
+     "localized": null,
+     "cart": [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ],
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ],
+     "fails": []
+    }
+   ]
+  },
+  {
+   "scenario": "E2 lactose + protein en",
+   "passed": true,
+   "spend_delta": {},
+   "steps": [
+    {
+     "lang": "en-IN",
+     "said": "I'm lactose intolerant. Suggest something high in protein.",
+     "reply": "I'd suggest Chicken Tikka (32 g protein) and Dal Tadka (11 g protein). Chicken Tikka's usual recipe has yogurt; the kitchen can use lemon and spice marinade instead. Dal Tadka's usual recipe has ghee; the kitchen can use oil tempering instead. These are demonstration estimates; staff can confirm.",
+     "language": "en-IN",
+     "localized": null,
+     "cart": [],
+     "fails": []
+    },
+    {
+     "lang": "en-IN",
+     "said": "Okay, give me one.",
+     "reply": "Done — added 1 × Chicken Tikka (no yogurt, no dairy, lactose intolerance). Your total is now ₹240. Its usual recipe has yogurt. The kitchen uses lemon and spice marinade instead of yogurt.",
+     "language": "en-IN",
+     "localized": null,
+     "cart": [
+      [
+       "chicken-tikka",
+       1,
+       "no_yogurt|no_dairy|intolerance:lactose"
+      ]
+     ],
+     "fails": []
+    },
+    {
+     "lang": "en-IN",
+     "said": "How many calories is that?",
+     "reply": "Your order is about 280 kcal in total. These are demonstration estimates; staff can confirm.",
+     "language": "en-IN",
+     "localized": null,
+     "cart": [
+      [
+       "chicken-tikka",
+       1,
+       "no_yogurt|no_dairy|intolerance:lactose"
+      ]
+     ],
+     "fails": []
+    }
+   ]
+  },
+  {
+   "scenario": "E3 unknown dish en",
+   "passed": true,
+   "spend_delta": {
+    "chat": [
+     2,
+     0.0271
+    ]
+   },
+   "steps": [
+    {
+     "lang": "en-IN",
+     "said": "Do you have tandoori roti?",
+     "reply": "Sorry, we don't have tandoori roti. We do have Butter Naan, though.",
+     "language": "en-IN",
+     "localized": null,
+     "cart": [],
+     "fails": []
+    },
+    {
+     "lang": "en-IN",
+     "said": "How much is that?",
+     "reply": "Got it — one Butter Naan for ₹45.",
+     "language": "en-IN",
+     "localized": true,
+     "cart": [],
+     "fails": []
+    }
+   ]
+  },
+  {
+   "scenario": "E4 allergy en",
+   "passed": true,
+   "spend_delta": {},
+   "steps": [
+    {
+     "lang": "en-IN",
+     "said": "I'm allergic to peanuts",
+     "reply": "Noted: peanut allergy. I'll flag it, and the kitchen will verify any dish that may contain it.",
+     "language": "en-IN",
+     "localized": null,
+     "cart": [],
+     "fails": []
+    },
+    {
+     "lang": "en-IN",
+     "said": "Give me one masala dosa",
+     "reply": "I've added 1 × Masala Dosa. Your total is now ₹120. For your Masala Dosa, I've asked for no peanuts (kitchen to confirm). The peanut allergy is flagged on the Masala Dosa: the kitchen must verify it before preparing.",
+     "language": "en-IN",
+     "localized": null,
+     "cart": [
+      [
+       "masala-dosa",
+       1,
+       "ask:no_peanuts|allergy:peanuts|allergy_check:peanuts"
+      ]
+     ],
+     "fails": []
+    },
+    {
+     "lang": "en-IN",
+     "said": "Place my order",
+     "reply": "The kitchen will verify your allergy before preparing Masala Dosa. Here's your order: 1 × Masala Dosa (no peanuts (kitchen to confirm), peanut allergy). That comes to ₹120. Shall I place it? Tap “Yes, confirm” to send it, or tell me what to change.",
+     "language": "en-IN",
+     "localized": null,
+     "cart": [
+      [
+       "masala-dosa",
+       1,
+       "ask:no_peanuts|allergy:peanuts|allergy_check:peanuts"
+      ]
+     ],
+     "fails": []
+    }
+   ]
+  },
+  {
+   "scenario": "E5 notes en",
+   "passed": true,
+   "spend_delta": {},
+   "steps": [
+    {
+     "lang": "en-IN",
+     "said": "Give me two coffees, one without sugar and one with extra sugar.",
+     "reply": "Done — added 2 × Filter Coffee (1 with no sugar, 1 extra sugar (kitchen to confirm)). Your total is now ₹100.",
+     "language": "en-IN",
+     "localized": null,
+     "cart": [
+      [
+       "filter-coffee",
+       1,
+       "ask:extra_sugar"
+      ],
+      [
+       "filter-coffee",
+       1,
+       "no_sugar"
+      ]
+     ],
+     "fails": []
+    }
+   ]
+  },
+  {
+   "scenario": "H1 calories hi",
+   "passed": true,
+   "spend_delta": {},
+   "steps": [
+    {
+     "lang": "hi-IN",
+     "said": "मसाला डोसा में कितनी कैलोरी है?",
+     "reply": "मसाला डोसा: 380 kcal प्रति plate. ये अनुमानित डेमो आँकड़े हैं; स्टाफ पुष्टि कर सकते हैं।",
+     "language": "hi-IN",
+     "localized": null,
+     "cart": [],
+     "fails": []
+    }
+   ]
+  },
+  {
+   "scenario": "H2 ordinary hi",
+   "passed": true,
+   "spend_delta": {
+    "chat": [
+     1,
+     0.0261
+    ]
+   },
+   "steps": [
+    {
+     "lang": "hi-IN",
+     "said": "दो इडली और एक चाय",
+     "reply": "ठीक है — 2 × इडली और 1 × मसाला चाय जोड़ दिया। अब आपके ऑर्डर में 2 × इडली और 1 × मसाला चाय है। अब कुल ₹150 है।",
+     "language": "hi-IN",
+     "localized": null,
+     "cart": [
+      [
+       "idli",
+       2,
+       ""
+      ],
+      [
+       "masala-chai",
+       1,
+       ""
+      ]
+     ],
+     "fails": []
+    }
+   ]
+  },
+  {
+   "scenario": "H3 allergy hi",
+   "passed": true,
+   "spend_delta": {},
+   "steps": [
+    {
+     "lang": "hi-IN",
+     "said": "मुझे मूंगफली से एलर्जी है",
+     "reply": "नोट किया: मूंगफली से एलर्जी। मैं इसे दर्ज करूँगा, और जिस व्यंजन में यह हो सकता है उसे किचन जाँचेगा।",
+     "language": "hi-IN",
+     "localized": null,
+     "cart": [],
+     "fails": []
+    },
+    {
+     "lang": "hi-IN",
+     "said": "एक मसाला डोसा",
+     "reply": "1 × मसाला डोसा जोड़ दिए। कुल ₹120 है। आपके मसाला डोसा के लिए बिना मूंगफली (किचन पुष्टि करेगा) कहा है। मसाला डोसा पर मूंगफली एलर्जी दर्ज है: बनाने से पहले किचन इसे जाँचेगा।",
+     "language": "hi-IN",
+     "localized": null,
+     "cart": [
+      [
+       "masala-dosa",
+       1,
+       "ask:no_peanuts|allergy:peanuts|allergy_check:peanuts"
+      ]
+     ],
+     "fails": []
+    }
+   ]
+  },
+  {
+   "scenario": "K1 calories kn",
+   "passed": true,
+   "spend_delta": {},
+   "steps": [
+    {
+     "lang": "kn-IN",
+     "said": "ಮಸಾಲೆ ದೋಸೆಯಲ್ಲಿ ಎಷ್ಟು ಕ್ಯಾಲೊರಿ ಇದೆ?",
+     "reply": "ಮಸಾಲೆ ದೋಸೆ: 380 kcal ಪ್ರತಿ plate. ಇವು ಅಂದಾಜು ಡೆಮೊ ಅಂಕಿಗಳು; ಸಿಬ್ಬಂದಿ ಖಚಿತಪಡಿಸಬಹುದು.",
+     "language": "kn-IN",
+     "localized": null,
+     "cart": [],
+     "fails": []
+    }
+   ]
+  },
+  {
+   "scenario": "K2 ordinary kn",
+   "passed": true,
+   "spend_delta": {
+    "chat": [
+     1,
+     0.0265
+    ]
+   },
+   "steps": [
+    {
+     "lang": "kn-IN",
+     "said": "ಎರಡು ಇಡ್ಲಿ ಮತ್ತು ಒಂದು ಕಾಫಿ",
+     "reply": "ಸರಿ — 2 × ಇಡ್ಲಿ ಮತ್ತು 1 × ಫಿಲ್ಟರ್ ಕಾಫಿ ಸೇರಿಸಿದೆ. ಈಗ ನಿಮ್ಮ ಆರ್ಡರ್‌ನಲ್ಲಿ 2 × ಇಡ್ಲಿ ಮತ್ತು 1 × ಫಿಲ್ಟರ್ ಕಾಫಿ ಇದೆ. ಈಗ ಒಟ್ಟು ₹170.",
+     "language": "kn-IN",
+     "localized": null,
+     "cart": [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ],
+      [
+       "idli",
+       2,
+       ""
+      ]
+     ],
+     "fails": []
+    }
+   ]
+  },
+  {
+   "scenario": "K3 allergy kn",
+   "passed": true,
+   "spend_delta": {},
+   "steps": [
+    {
+     "lang": "kn-IN",
+     "said": "ನನಗೆ ಕಡಲೆಕಾಯಿ ಅಲರ್ಜಿ ಇದೆ",
+     "reply": "ಗಮನಿಸಿದೆ: ಕಡಲೆಕಾಯಿ ಅಲರ್ಜಿ. ಇದನ್ನು ದಾಖಲಿಸುತ್ತೇನೆ; ಅದು ಇರಬಹುದಾದ ತಿನಿಸನ್ನು ಅಡುಗೆಮನೆ ಪರಿಶೀಲಿಸುತ್ತದೆ.",
+     "language": "kn-IN",
+     "localized": null,
+     "cart": [],
+     "fails": []
+    },
+    {
+     "lang": "kn-IN",
+     "said": "ಒಂದು ಮಸಾಲೆ ದೋಸೆ",
+     "reply": "1 × ಮಸಾಲೆ ದೋಸೆ ಸೇರಿಸಿದೆ. ಒಟ್ಟು ₹120. ನಿಮ್ಮ ಮಸಾಲೆ ದೋಸೆಗೆ ಕಡಲೆಕಾಯಿ ಬೇಡ (ಅಡುಗೆಮನೆ ಖಚಿತಪಡಿಸುತ್ತದೆ) ಎಂದು ಹೇಳಿದ್ದೇನೆ. ಮಸಾಲೆ ದೋಸೆಗೆ ಕಡಲೆಕಾಯಿ ಅಲರ್ಜಿ ದಾಖಲಾಗಿದೆ: ತಯಾರಿಸುವ ಮೊದಲು ಅಡುಗೆಮನೆ ಪರಿಶೀಲಿಸಬೇಕು.",
+     "language": "kn-IN",
+     "localized": null,
+     "cart": [
+      [
+       "masala-dosa",
+       1,
+       "ask:no_peanuts|allergy:peanuts|allergy_check:peanuts"
+      ]
+     ],
+     "fails": []
+    }
+   ]
+  },
+  {
+   "scenario": "M1 calories ml",
+   "passed": false,
+   "spend_delta": {
+    "chat": [
+     2,
+     0.0348
+    ]
+   },
+   "steps": [
+    {
+     "lang": "ml-IN",
+     "said": "മസാല ദോശയിൽ എത്ര കലോറി ഉണ്ട്?",
+     "reply": "മസാല ദോശയുടെ ചേരുവകൾ അരി, ഉഴുന്ന്, ഉരുളക്കിഴങ്ങ്, ഉള്ളി, കടുക്, തേങ്ങ എന്നിവയാണ്. ഇതിൽ കടുകും തേങ്ങയും അലർജിയുണ്ടാക്കുന്നവയാണ്. അതുകൊണ്ട് ജീവനക്കാരോട് ഒന്ന് ചോദിച്ച് ഉറപ്പുവരുത്തുന്നത് നന്നായിരിക്കും. ക്രോസ്-കോണ്ടാക്റ്റ് ഉണ്ടാകാൻ സാധ്യതയുണ്ട്. മെനുവിൽ നിന്ന് ഇത് ജെയിൻ ആണോ വീഗൻ ആണോ എന്ന് എനിക്ക് ഉറപ്പിച്ചു പറയാൻ കഴിയില്ല, അതിനാൽ സ്റ്റാഫിനോട് ചോദിക്കണേ.",
+     "language": "ml-IN",
+     "localized": true,
+     "cart": [],
+     "fails": [
+      "missing '380'"
+     ]
+    }
+   ]
+  },
+  {
+   "scenario": "M2 allergy ml",
+   "passed": false,
+   "spend_delta": {
+    "chat": [
+     4,
+     0.0637
+    ]
+   },
+   "steps": [
+    {
+     "lang": "ml-IN",
+     "said": "എനിക്ക് നിലക്കടല അലർജി ഉണ്ട്",
+     "reply": "ഭക്ഷണത്തിന്റെ പേര് ചോദിച്ചല്ലോ. അലർജിയുടെ കാര്യത്തിൽ, ചേരുവകളും സ്റ്റാഫുമായി ക്രോസ്-കോണ്ടാക്റ്റും ഉറപ്പുവരുത്തുക. മെനുവിൽ നിന്ന് ജെയിൻ, വീഗൻ അല്ലെങ്കിൽ മറ്റ് ഡയറ്ററി അനുയോജ്യത എനിക്ക് സ്ഥിരീകരിക്കാൻ കഴിയില്ല, അതിനാൽ സ്റ്റാഫിനോട് ചോദിക്കണേ.",
+     "language": "ml-IN",
+     "localized": true,
+     "cart": [],
+     "fails": []
+    },
+    {
+     "lang": "ml-IN",
+     "said": "ഒരു മസാല ദോശ വേണം",
+     "reply": "മസാല ദോശ ഒരെണ്ണം കൂടി ചേർത്തിട്ടുണ്ട്. ആകെ തുക ഇപ്പോൾ ₹120 ആണ്.",
+     "language": "ml-IN",
+     "localized": true,
+     "cart": [
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ],
+     "fails": [
+      "no allergy_check:peanuts in [('masala-dosa', 1, '')]"
+     ]
+    }
+   ]
+  },
+  {
+   "scenario": "T1 calories ta",
+   "passed": false,
+   "spend_delta": {
+    "chat": [
+     2,
+     0.035
+    ]
+   },
+   "steps": [
+    {
+     "lang": "ta-IN",
+     "said": "மசாலா தோசையில் எத்தனை கலோரி உள்ளது?",
+     "reply": "மசாலா தோசை. இதுல அரிசி, உளுத்தம் பருப்பு, உருளைக்கிழங்கு, வெங்காயம், கடுகு, தேங்காய் இருக்கு. கடுகு, தேங்காய்தான் அலர்ஜென். அலர்ஜி இருந்தா ஸ்டாஃப்கிட்ட கேட்டு உறுதிப்படுத்திக்கோங்க. க்ராஸ்-காண்டாக்ட் ஆக வாய்ப்பிருக்கு. மெனுல ஜெய்ன், வீகன் இல்ல வேற டயட்டரி பொருத்தம் இருக்கான்னு என்னால உறுதியா சொல்ல முடியாது, அதனால ஸ்டாஃப்கிட்ட கேட்டுக்கோங்க.",
+     "language": "ta-IN",
+     "localized": true,
+     "cart": [],
+     "fails": [
+      "missing '380'"
+     ]
+    }
+   ]
+  },
+  {
+   "scenario": "T2 tandoori ta",
+   "passed": true,
+   "spend_delta": {
+    "chat": [
+     2,
+     0.0337
+    ]
+   },
+   "steps": [
+    {
+     "lang": "ta-IN",
+     "said": "தந்தூரி ரொட்டி இருக்கிறதா?",
+     "reply": "காலை உணவுக்கு இட்லி அல்லது மெது வடை இருக்கு; ஸ்டார்ட்டருக்கு பனீர் டிக்கா அல்லது கோபி மஞ்சூரியன்; மெயின் கோர்ஸுக்கு வெஜ் பிரியாணி அல்லது சிக்கன் பிரியாணி; பானங்களுக்கு ஃபில்டர் காபி அல்லது மசாலா டீ; டெசர்ட்டுக்கு குலாப் ஜாமூன் அல்லது கேசரி இருக்கு. உங்களுக்கு என்ன வேணும்?",
+     "language": "ta-IN",
+     "localized": true,
+     "cart": [],
+     "fails": []
+    }
+   ]
+  },
+  {
+   "scenario": "TE1 calories te",
+   "passed": false,
+   "spend_delta": {
+    "chat": [
+     2,
+     0.0304
+    ]
+   },
+   "steps": [
+    {
+     "lang": "te-IN",
+     "said": "మసాలా దోసలో ఎన్ని కేలరీలు ఉన్నాయి?",
+     "reply": "మసాలా దోశ ఒక్కటి ₹120 పడుతుంది.",
+     "language": "te-IN",
+     "localized": true,
+     "cart": [],
+     "fails": [
+      "missing '380'"
+     ]
+    }
+   ]
+  },
+  {
+   "scenario": "TE2 ordinary te",
+   "passed": true,
+   "spend_delta": {
+    "chat": [
+     2,
+     0.0305
+    ]
+   },
+   "steps": [
+    {
+     "lang": "te-IN",
+     "said": "రెండు ఇడ్లీ కావాలి",
+     "reply": "రెండు ఇడ్లీలు కలిపాను. ఇప్పుడు మీ మొత్తం ₹120.",
+     "language": "te-IN",
+     "localized": true,
+     "cart": [
+      [
+       "idli",
+       2,
+       ""
+      ]
+     ],
+     "fails": []
+    }
+   ]
+  }
+ ],
+ "voice": {
+  "playback": [
+   {
+    "lang": "en-IN",
+    "bytes": 248416,
+    "headers": {
+     "x-dineflow-tts-provider": "sarvam",
+     "x-dineflow-tts-model": "bulbul:v3",
+     "x-dineflow-tts-voice": "shubh",
+     "x-dineflow-tts-language": "en-IN",
+     "x-dineflow-tts-cache": "miss",
+     "x-dineflow-tts-fallback": ""
+    }
+   },
+   {
+    "lang": "hi-IN",
+    "bytes": 154336,
+    "headers": {
+     "x-dineflow-tts-provider": "sarvam",
+     "x-dineflow-tts-model": "bulbul:v3",
+     "x-dineflow-tts-voice": "shubh",
+     "x-dineflow-tts-language": "hi-IN",
+     "x-dineflow-tts-cache": "miss",
+     "x-dineflow-tts-fallback": ""
+    }
+   },
+   {
+    "lang": "kn-IN",
+    "bytes": 150572,
+    "headers": {
+     "x-dineflow-tts-provider": "sarvam",
+     "x-dineflow-tts-model": "bulbul:v3",
+     "x-dineflow-tts-voice": "shubh",
+     "x-dineflow-tts-language": "kn-IN",
+     "x-dineflow-tts-cache": "miss",
+     "x-dineflow-tts-fallback": ""
+    }
+   }
+  ],
+  "synthetic_audio": [
+   {
+    "lang": "en-IN",
+    "question": "How many calories does the masala dosa have?",
+    "transcript": "How many calories does the masala dosa have?",
+    "provider": "sarvam",
+    "reply": "Masala Dosa: 380 kcal per plate. These are demonstration estimates; staff can confirm.",
+    "passed": true
+   },
+   {
+    "lang": "hi-IN",
+    "question": "मसाला डोसा में कितनी कैलोरी है?",
+    "transcript": "मसाला डोसा में कितनी calorie है?",
+    "provider": "sarvam",
+    "reply": "मसाला डोसा: 380 kcal प्रति plate. ये अनुमानित डेमो आँकड़े हैं; स्टाफ पुष्टि कर सकते हैं।",
+    "passed": true
+   },
+   {
+    "lang": "kn-IN",
+    "question": "ಮಸಾಲೆ ದೋಸೆಯಲ್ಲಿ ಎಷ್ಟು ಕ್ಯಾಲೊರಿ ಇದೆ?",
+    "transcript": "ಮಸಾಲೆ ದೋಸೆಯಲ್ಲಿ ಎಷ್ಟು calorie ಇದೆ?",
+    "provider": "sarvam",
+    "reply": "ಮಸಾಲೆ ದೋಸೆ: 380 kcal ಪ್ರತಿ plate. ಇವು ಅಂದಾಜು ಡೆಮೊ ಅಂಕಿಗಳು; ಸಿಬ್ಬಂದಿ ಖಚಿತಪಡಿಸಬಹುದು.",
+    "passed": true
+   }
+  ]
+ },
+ "counter_end": {
+  "chat": [
+   19,
+   0.33285
+  ],
+  "tts": [
+   6,
+   0.789
+  ],
+  "stt": [
+   3,
+   0.04902
+  ]
+ }
+}

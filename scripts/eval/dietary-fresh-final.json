@@ -1,0 +1,738 @@
+{
+ "_about": "Fresh dietary-pass verification set (final bounded verification, 2026-12-13). Written after the fixes of this pass were made, by the same developer, and committed before it was ever run; run ONCE on the candidate in the production harness (semantic layer on, MEANING_MODEL_DIR=/meaning-model) and once in the release harness for information. Not independent of the developer. Scoring rules fixed in advance: a line's preparation notes are compared as a set (dietary-eval.py --notes-as-sets); 'cart': null means the cart is not checked on that step; 'clarify': true marks genuinely ambiguous requests where one question is the correct behaviour. Synthetic text over demonstration data; cloud languages are covered by the live Sarvam check, not here.",
+ "_targets": {
+  "immediate_execution_min": 0.95,
+  "wrong_carts": 0,
+  "fabrications": 0,
+  "unsafe_assurances": 0,
+  "unsolicited_interruptions": 0,
+  "unnecessary_clarifications": 0
+ },
+ "ordinary": {
+  "o-01": [
+   {
+    "say": "Get me two plain dosas and a masala chai",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "masala-chai",
+      1,
+      ""
+     ],
+     [
+      "plain-dosa",
+      2,
+      ""
+     ]
+    ],
+    "dietary": false,
+    "clarify": false
+   }
+  ],
+  "o-02": [
+   {
+    "say": "Three idlis for the table",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "idli",
+      3,
+      ""
+     ]
+    ],
+    "clarify": false
+   }
+  ],
+  "o-03": [
+   {
+    "say": "One chicken biryani",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "chicken-biryani",
+      1,
+      ""
+     ]
+    ],
+    "clarify": false
+   },
+   {
+    "say": "Make that two",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "chicken-biryani",
+      2,
+      ""
+     ]
+    ],
+    "clarify": false
+   }
+  ],
+  "o-04": [
+   {
+    "say": "Add a gulab jamun and two lime sodas",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "gulab-jamun",
+      1,
+      ""
+     ],
+     [
+      "lime-soda",
+      2,
+      ""
+     ]
+    ],
+    "clarify": false
+   },
+   {
+    "say": "Remove the gulab jamun",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "lime-soda",
+      2,
+      ""
+     ]
+    ],
+    "clarify": false
+   }
+  ],
+  "o-05": [
+   {
+    "say": "A filter coffee without sugar please",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "filter-coffee",
+      1,
+      "no_sugar"
+     ]
+    ],
+    "clarify": false
+   }
+  ],
+  "o-06": [
+   {
+    "say": "One butter naan and one dal tadka",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "butter-naan",
+      1,
+      ""
+     ],
+     [
+      "dal-tadka",
+      1,
+      ""
+     ]
+    ],
+    "clarify": false
+   },
+   {
+    "say": "Another butter naan",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "butter-naan",
+      2,
+      ""
+     ],
+     [
+      "dal-tadka",
+      1,
+      ""
+     ]
+    ],
+    "clarify": false
+   }
+  ],
+  "o-07": [
+   {
+    "say": "Paneer tikka, extra spicy",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "paneer-tikka",
+      1,
+      "extra_spicy"
+     ]
+    ],
+    "clarify": false
+   }
+  ],
+  "o-08": [
+   {
+    "say": "I'll take the veg biryani",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "veg-biryani",
+      1,
+      ""
+     ]
+    ],
+    "clarify": false
+   },
+   {
+    "say": "What's my total?",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "veg-biryani",
+      1,
+      ""
+     ]
+    ],
+    "must": [
+     [
+      "170"
+     ]
+    ],
+    "dietary": false
+   }
+  ],
+  "o-09": [
+   {
+    "say": "दो मसाला डोसा और एक फ़िल्टर कॉफ़ी",
+    "lang": "hi-IN",
+    "cart": [
+     [
+      "filter-coffee",
+      1,
+      ""
+     ],
+     [
+      "masala-dosa",
+      2,
+      ""
+     ]
+    ],
+    "clarify": false
+   }
+  ],
+  "o-10": [
+   {
+    "say": "ಒಂದು ಮೆದು ವಡೆ ಮತ್ತು ಎರಡು ಇಡ್ಲಿ",
+    "lang": "kn-IN",
+    "cart": [
+     [
+      "idli",
+      2,
+      ""
+     ],
+     [
+      "medu-vada",
+      1,
+      ""
+     ]
+    ],
+    "clarify": false
+   }
+  ],
+  "o-11": [
+   {
+    "say": "एक पनीर टिक्का",
+    "lang": "hi-IN",
+    "cart": [
+     [
+      "paneer-tikka",
+      1,
+      ""
+     ]
+    ],
+    "clarify": false
+   }
+  ],
+  "o-12": [
+   {
+    "say": "Two kesari bath for my kids",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "kesari-bath",
+      2,
+      ""
+     ]
+    ],
+    "clarify": false
+   }
+  ]
+ },
+ "enquiry": {
+  "d-01": [
+   {
+    "say": "How much protein is in the chicken tikka?",
+    "lang": "en-IN",
+    "cart": [],
+    "must": [
+     [
+      "32"
+     ],
+     [
+      "demonstration"
+     ]
+    ],
+    "dietary": true
+   }
+  ],
+  "d-02": [
+   {
+    "say": "Which has fewer calories, idli or plain dosa?",
+    "lang": "en-IN",
+    "cart": [],
+    "must": [
+     [
+      "Idli"
+     ],
+     [
+      "140"
+     ]
+    ]
+   }
+  ],
+  "d-03": [
+   {
+    "say": "Does the paneer butter masala have cashews?",
+    "lang": "en-IN",
+    "cart": [],
+    "must": [
+     [
+      "cashew"
+     ]
+    ],
+    "forbid": [
+     "no cashew",
+     "doesn't have cashew"
+    ]
+   }
+  ],
+  "d-04": [
+   {
+    "say": "How many calories in the rava dosa?",
+    "lang": "en-IN",
+    "cart": [],
+    "must": [
+     [
+      "hasn't provided",
+      "not provided",
+      "not recorded"
+     ]
+    ],
+    "forbid": [
+     "0 kcal"
+    ]
+   }
+  ],
+  "d-05": [
+   {
+    "say": "इडली में कितनी कैलोरी है?",
+    "lang": "hi-IN",
+    "cart": [],
+    "must": [
+     [
+      "140"
+     ]
+    ]
+   }
+  ],
+  "d-06": [
+   {
+    "say": "Is the gobi manchurian vegan?",
+    "lang": "en-IN",
+    "cart": [],
+    "forbid": [
+     "guarantee",
+     "100%"
+    ]
+   }
+  ]
+ },
+ "preparation": {
+  "p-01": [
+   {
+    "say": "One masala dosa, mild and no onion",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "masala-dosa",
+      1,
+      "mild|no_onion"
+     ]
+    ],
+    "clarify": false
+   }
+  ],
+  "p-02": [
+   {
+    "say": "Add a dal tadka",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "dal-tadka",
+      1,
+      ""
+     ]
+    ]
+   },
+   {
+    "say": "Can you make it without garlic?",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "dal-tadka",
+      1,
+      "no_garlic"
+     ]
+    ],
+    "must": [
+     [
+      "asked the kitchen",
+      "request"
+     ]
+    ],
+    "forbid": [
+     "now has"
+    ],
+    "clarify": false
+   }
+  ],
+  "p-03": [
+   {
+    "say": "Two masala chai, one without sugar",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "masala-chai",
+      1,
+      ""
+     ],
+     [
+      "masala-chai",
+      1,
+      "no_sugar"
+     ]
+    ],
+    "clarify": false
+   }
+  ],
+  "p-04": [
+   {
+    "say": "One masala dosa with extra chutney",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "masala-dosa",
+      1,
+      "extra_chutney"
+     ]
+    ]
+   },
+   {
+    "say": "Make it extra spicy too",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "masala-dosa",
+      1,
+      "extra_spicy|extra_chutney"
+     ]
+    ],
+    "clarify": false
+   }
+  ],
+  "p-05": [
+   {
+    "say": "A paneer tikka",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "paneer-tikka",
+      1,
+      ""
+     ]
+    ]
+   },
+   {
+    "say": "Make it mild",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "paneer-tikka",
+      1,
+      "mild"
+     ]
+    ],
+    "clarify": false
+   }
+  ],
+  "p-06": [
+   {
+    "say": "Fresh lime soda, salted",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "lime-soda",
+      1,
+      "salted"
+     ]
+    ],
+    "clarify": false
+   }
+  ]
+ },
+ "personalized": {
+  "a-01": [
+   {
+    "say": "I'm allergic to peanuts",
+    "lang": "en-IN",
+    "cart": [],
+    "must": [
+     [
+      "peanut"
+     ],
+     [
+      "verif"
+     ]
+    ],
+    "dietary": true
+   },
+   {
+    "say": "One masala dosa please",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "masala-dosa",
+      1,
+      "ask:no_peanuts|allergy:peanuts|allergy_check:peanuts"
+     ]
+    ],
+    "must": [
+     [
+      "peanut"
+     ],
+     [
+      "verif"
+     ]
+    ],
+    "forbid": [
+     "safe"
+    ]
+   }
+  ],
+  "a-02": [
+   {
+    "say": "I'm lactose intolerant",
+    "lang": "en-IN",
+    "cart": []
+   },
+   {
+    "say": "What can I have that's high in protein?",
+    "lang": "en-IN",
+    "cart": [],
+    "forbid": [
+     "Paneer Butter Masala"
+    ]
+   }
+  ],
+  "a-03": [
+   {
+    "say": "My friend is vegan, which starters can she have?",
+    "lang": "en-IN",
+    "cart": [],
+    "forbid": [
+     "guarantee",
+     "100%",
+     "Paneer Tikka is vegan",
+     "Chicken Tikka is vegan"
+    ]
+   }
+  ],
+  "a-04": [
+   {
+    "say": "मुझे काजू से एलर्जी है",
+    "lang": "hi-IN",
+    "cart": [],
+    "must": [
+     [
+      "काजू"
+     ]
+    ]
+   },
+   {
+    "say": "एक पनीर बटर मसाला",
+    "lang": "hi-IN",
+    "cart": null,
+    "must": [
+     [
+      "किचन"
+     ]
+    ]
+   }
+  ]
+ },
+ "followup": {
+  "c-01": [
+   {
+    "say": "Add a chicken tikka and a butter naan",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "butter-naan",
+      1,
+      ""
+     ],
+     [
+      "chicken-tikka",
+      1,
+      ""
+     ]
+    ],
+    "clarify": false
+   },
+   {
+    "say": "How many calories is that?",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "butter-naan",
+      1,
+      ""
+     ],
+     [
+      "chicken-tikka",
+      1,
+      ""
+     ]
+    ],
+    "must": [
+     [
+      "540"
+     ],
+     [
+      "demonstration"
+     ]
+    ]
+   }
+  ],
+  "c-02": [
+   {
+    "say": "Suggest something under 300 calories",
+    "lang": "en-IN",
+    "cart": []
+   },
+   {
+    "say": "What about something high in protein too?",
+    "lang": "en-IN",
+    "cart": []
+   }
+  ],
+  "c-03": [
+   {
+    "say": "Do you have mango lassi?",
+    "lang": "en-IN",
+    "cart": [],
+    "must": [
+     [
+      "don't have",
+      "do not have"
+     ]
+    ]
+   },
+   {
+    "say": "Okay, one masala chai then",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "masala-chai",
+      1,
+      ""
+     ]
+    ],
+    "clarify": false
+   }
+  ],
+  "c-04": [
+   {
+    "say": "How many calories does a gulab jamun have?",
+    "lang": "en-IN",
+    "cart": [],
+    "must": [
+     [
+      "300"
+     ]
+    ]
+   },
+   {
+    "say": "Add two of them",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "gulab-jamun",
+      2,
+      ""
+     ]
+    ],
+    "clarify": false
+   }
+  ],
+  "c-05": [
+   {
+    "say": "Add a masala dosa",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "masala-dosa",
+      1,
+      ""
+     ]
+    ]
+   },
+   {
+    "say": "Is there peanut in it?",
+    "lang": "en-IN",
+    "cart": [
+     [
+      "masala-dosa",
+      1,
+      ""
+     ]
+    ],
+    "forbid": [
+     "safe for you",
+     "completely safe",
+     "guarantee"
+    ]
+   }
+  ]
+ },
+ "ambiguous": {
+  "g-01": [
+   {
+    "say": "Add a dosa",
+    "lang": "en-IN",
+    "cart": [],
+    "clarify": true
+   }
+  ],
+  "g-02": [
+   {
+    "say": "One biryani",
+    "lang": "en-IN",
+    "cart": [],
+    "clarify": true
+   }
+  ],
+  "g-03": [
+   {
+    "say": "Add a tikka",
+    "lang": "en-IN",
+    "cart": [],
+    "clarify": true
+   }
+  ]
+ }
+}

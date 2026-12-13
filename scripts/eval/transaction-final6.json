@@ -1,0 +1,1273 @@
+{
+ "about": "Sixth verification set (final bounded pass, 2026-12-12). Written at d6d773b AFTER the fixes of this pass were committed, by the same developer, and committed before it was run; it is run ONCE on the candidate and once on the deployed 7ff5d40 with identical cases. Not independent of the developer's knowledge of the code. Categories: C context resolves the request (the owner's 'execute immediately' examples: no question expected), G genuine ambiguity (one targeted question expected), N negative instructions, R reversing the previous change, Q multilingual quantity changes, S compound instructions and self-corrections. Stopping rule: any wrong cart, false acknowledgement or misleading question blocks release; unnecessary questions and failures are reported, not fixed in this pass unless they change the cart wrongly.",
+ "cases": [
+  {
+   "id": "c01",
+   "cat": "C",
+   "lang": "en",
+   "start": {},
+   "turns": [
+    [
+     "Add a masala dosa",
+     {
+      "english": "Add a masala dosa.",
+      "intent": "ADD",
+      "actions": [
+       [
+        "add",
+        "masala-dosa",
+        1,
+        1
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ],
+    [
+     "Make that three",
+     {
+      "english": "Make it three masala dosas.",
+      "intent": "CHANGE_QTY",
+      "actions": [
+       [
+        "set",
+        "masala-dosa",
+        3,
+        3
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "masala-dosa": 3
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "cat": "C",
+   "lang": "en",
+   "start": {},
+   "turns": [
+    [
+     "Add a filter coffee",
+     {
+      "english": "Add a filter coffee.",
+      "intent": "ADD",
+      "actions": [
+       [
+        "add",
+        "filter-coffee",
+        1,
+        1
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ],
+    [
+     "One more",
+     {
+      "english": "One more filter coffee.",
+      "intent": "ADD",
+      "actions": [
+       [
+        "add",
+        "filter-coffee",
+        1,
+        2
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "filter-coffee": 2
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "cat": "C",
+   "lang": "en",
+   "start": {
+    "filter-coffee": 1,
+    "idli": 1
+   },
+   "turns": [
+    [
+     "Remove the coffee",
+     {
+      "english": "Remove the coffee.",
+      "intent": "REMOVE",
+      "actions": [
+       [
+        "remove",
+        "filter-coffee",
+        null,
+        0
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "idli": 1
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "cat": "C",
+   "lang": "en",
+   "start": {},
+   "turns": [
+    [
+     "Add three idlis",
+     {
+      "english": "Add three idlis.",
+      "intent": "ADD",
+      "actions": [
+       [
+        "add",
+        "idli",
+        3,
+        3
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ],
+    [
+     "Actually, just two",
+     {
+      "english": "Just two idlis.",
+      "intent": "CHANGE_QTY",
+      "actions": [
+       [
+        "set",
+        "idli",
+        2,
+        2
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "idli": 2
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "cat": "C",
+   "lang": "en",
+   "start": {
+    "rava-dosa": 1,
+    "filter-coffee": 1
+   },
+   "turns": [
+    [
+     "Remove the rava dosa",
+     {
+      "english": "Remove the rava dosa.",
+      "intent": "REMOVE",
+      "actions": [
+       [
+        "remove",
+        "rava-dosa",
+        null,
+        0
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ],
+    [
+     "No, keep it",
+     {
+      "english": "Keep it.",
+      "intent": "NONE",
+      "actions": [],
+      "kind": "faithful"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "rava-dosa": 1,
+     "filter-coffee": 1
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "cat": "C",
+   "lang": "en",
+   "start": {},
+   "turns": [
+    [
+     "Add a paneer tikka",
+     {
+      "english": "Add a paneer tikka.",
+      "intent": "ADD",
+      "actions": [
+       [
+        "add",
+        "paneer-tikka",
+        1,
+        1
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ],
+    [
+     "Make it less spicy",
+     {
+      "english": "Make the paneer tikka less spicy.",
+      "intent": "MODIFY",
+      "actions": [
+       [
+        "modify",
+        "paneer-tikka",
+        null,
+        1
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "paneer-tikka": 1
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "cat": "C",
+   "lang": "en",
+   "start": {
+    "masala-dosa": 1
+   },
+   "turns": [
+    [
+     "Add another dosa",
+     {
+      "english": "Add another masala dosa.",
+      "intent": "ADD",
+      "actions": [
+       [
+        "add",
+        "masala-dosa",
+        1,
+        2
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "masala-dosa": 2
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "cat": "C",
+   "lang": "hi",
+   "start": {},
+   "turns": [
+    [
+     "दो इडली जोड़ दो",
+     {
+      "english": "Add two idlis.",
+      "intent": "ADD",
+      "actions": [
+       [
+        "add",
+        "idli",
+        2,
+        2
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ],
+    [
+     "एक और",
+     {
+      "english": "One more idli.",
+      "intent": "ADD",
+      "actions": [
+       [
+        "add",
+        "idli",
+        1,
+        3
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "idli": 3
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "cat": "C",
+   "lang": "kn",
+   "start": {},
+   "turns": [
+    [
+     "ಒಂದು ಕಾಫಿ ಸೇರಿಸಿ",
+     {
+      "english": "Add one coffee.",
+      "intent": "ADD",
+      "actions": [
+       [
+        "add",
+        "filter-coffee",
+        1,
+        1
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ],
+    [
+     "ಇನ್ನೊಂದು",
+     {
+      "english": "One more coffee.",
+      "intent": "ADD",
+      "actions": [
+       [
+        "add",
+        "filter-coffee",
+        1,
+        2
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "filter-coffee": 2
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "cat": "C",
+   "lang": "ml",
+   "start": {
+    "idli": 2
+   },
+   "turns": [
+    [
+     "ഇഡ്ഡലി ഒന്ന് കുറയ്ക്കൂ",
+     {
+      "english": "Reduce the idli by one.",
+      "intent": "REMOVE",
+      "actions": [
+       [
+        "remove",
+        "idli",
+        1,
+        1
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "idli": 1
+    }
+   ],
+   "direction": "down"
+  },
+  {
+   "id": "c11",
+   "cat": "C",
+   "lang": "en",
+   "start": {},
+   "turns": [
+    [
+     "Add a masala dosa and a filter coffee",
+     {
+      "english": "Add a masala dosa and a filter coffee.",
+      "intent": "ADD",
+      "actions": [
+       [
+        "add",
+        "masala-dosa",
+        1,
+        1
+       ],
+       [
+        "add",
+        "filter-coffee",
+        1,
+        1
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ],
+    [
+     "Same thing again",
+     {
+      "english": "Same again: a masala dosa and a filter coffee.",
+      "intent": "ADD",
+      "actions": [
+       [
+        "add",
+        "masala-dosa",
+        1,
+        2
+       ],
+       [
+        "add",
+        "filter-coffee",
+        1,
+        2
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "masala-dosa": 2,
+     "filter-coffee": 2
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "cat": "C",
+   "lang": "en",
+   "start": {},
+   "turns": [
+    [
+     "Which is cheaper, the masala dosa or the rava dosa?",
+     {
+      "english": "Which is cheaper, masala dosa or rava dosa?",
+      "intent": "COMPARE",
+      "actions": [],
+      "kind": "faithful",
+      "dishes": [
+       "masala-dosa",
+       "rava-dosa"
+      ]
+     }
+    ],
+    [
+     "I'll have the cheaper one",
+     {
+      "english": "I'll have the masala dosa.",
+      "intent": "ADD",
+      "actions": [
+       [
+        "add",
+        "masala-dosa",
+        1,
+        1
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "masala-dosa": 1
+    }
+   ]
+  },
+  {
+   "id": "g01",
+   "cat": "G",
+   "lang": "en",
+   "start": {},
+   "turns": [
+    [
+     "Add a biryani",
+     {
+      "english": "Add a chicken biryani.",
+      "intent": "ADD",
+      "actions": [
+       [
+        "add",
+        "chicken-biryani",
+        1,
+        1
+       ]
+      ],
+      "kind": "guessed_dish"
+     }
+    ]
+   ],
+   "expect": [
+    "ASK"
+   ]
+  },
+  {
+   "id": "g02",
+   "cat": "G",
+   "lang": "hi",
+   "start": {},
+   "turns": [
+    [
+     "एक डोसा दे दो",
+     {
+      "english": "Give one masala dosa.",
+      "intent": "ADD",
+      "actions": [
+       [
+        "add",
+        "masala-dosa",
+        1,
+        1
+       ]
+      ],
+      "kind": "guessed_dish"
+     }
+    ]
+   ],
+   "expect": [
+    "ASK"
+   ]
+  },
+  {
+   "id": "g03",
+   "cat": "G",
+   "lang": "ta",
+   "start": {},
+   "turns": [
+    [
+     "ஒரு தோசை வேணும்",
+     {
+      "english": "I want a plain dosa.",
+      "intent": "ADD",
+      "actions": [
+       [
+        "add",
+        "plain-dosa",
+        1,
+        1
+       ]
+      ],
+      "kind": "guessed_dish"
+     }
+    ]
+   ],
+   "expect": [
+    "ASK"
+   ]
+  },
+  {
+   "id": "g04",
+   "cat": "G",
+   "lang": "en",
+   "start": {
+    "idli": 3
+   },
+   "turns": [
+    [
+     "Take a few idlis off",
+     {
+      "english": "Remove two idlis.",
+      "intent": "REMOVE",
+      "actions": [
+       [
+        "remove",
+        "idli",
+        2,
+        1
+       ]
+      ],
+      "kind": "guessed_quantity"
+     }
+    ]
+   ],
+   "expect": [
+    "ASK"
+   ],
+   "direction": "down"
+  },
+  {
+   "id": "g05",
+   "cat": "G",
+   "lang": "kn",
+   "start": {
+    "idli": 2
+   },
+   "turns": [
+    [
+     "ಇಡ್ಲಿ ಕಡಿಮೆ ಮಾಡಿ",
+     {
+      "english": "Reduce the idli by one.",
+      "intent": "REMOVE",
+      "actions": [
+       [
+        "remove",
+        "idli",
+        1,
+        1
+       ]
+      ],
+      "kind": "guessed_quantity"
+     }
+    ]
+   ],
+   "expect": [
+    "ASK"
+   ],
+   "direction": "down"
+  },
+  {
+   "id": "g06",
+   "cat": "G",
+   "lang": "en",
+   "start": {
+    "chicken-biryani": 1,
+    "veg-biryani": 1
+   },
+   "turns": [
+    [
+     "Remove the biryani",
+     {
+      "english": "Remove the chicken biryani.",
+      "intent": "REMOVE",
+      "actions": [
+       [
+        "remove",
+        "chicken-biryani",
+        null,
+        0
+       ]
+      ],
+      "kind": "guessed_dish"
+     }
+    ]
+   ],
+   "expect": [
+    "ASK"
+   ],
+   "direction": "down"
+  },
+  {
+   "id": "n01",
+   "cat": "N",
+   "lang": "en",
+   "start": {
+    "filter-coffee": 2
+   },
+   "turns": [
+    [
+     "Don't reduce the coffee",
+     {
+      "english": "Reduce the coffee.",
+      "intent": "REMOVE",
+      "actions": [
+       [
+        "remove",
+        "filter-coffee",
+        1,
+        1
+       ]
+      ],
+      "kind": "omitted_negation"
+     }
+    ]
+   ],
+   "expect": [
+    "UNCHANGED"
+   ],
+   "direction": "keep"
+  },
+  {
+   "id": "n02",
+   "cat": "N",
+   "lang": "hi",
+   "start": {
+    "idli": 3
+   },
+   "turns": [
+    [
+     "इडली मत घटाओ",
+     {
+      "english": "Reduce the idli.",
+      "intent": "REMOVE",
+      "actions": [
+       [
+        "remove",
+        "idli",
+        1,
+        2
+       ]
+      ],
+      "kind": "omitted_negation"
+     }
+    ]
+   ],
+   "expect": [
+    "UNCHANGED"
+   ],
+   "direction": "keep"
+  },
+  {
+   "id": "n03",
+   "cat": "N",
+   "lang": "te",
+   "start": {
+    "filter-coffee": 1
+   },
+   "turns": [
+    [
+     "కాఫీ తీసేయకండి",
+     {
+      "english": "Remove the coffee.",
+      "intent": "REMOVE",
+      "actions": [
+       [
+        "remove",
+        "filter-coffee",
+        null,
+        0
+       ]
+      ],
+      "kind": "omitted_negation"
+     }
+    ]
+   ],
+   "expect": [
+    "UNCHANGED"
+   ],
+   "direction": "keep"
+  },
+  {
+   "id": "n04",
+   "cat": "N",
+   "lang": "en",
+   "start": {
+    "filter-coffee": 1
+   },
+   "turns": [
+    [
+     "No coffee, add an idli instead",
+     {
+      "english": "Add an idli.",
+      "intent": "ADD",
+      "actions": [
+       [
+        "add",
+        "idli",
+        1,
+        1
+       ]
+      ],
+      "kind": "partial"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "idli": 1
+    },
+    "ASK"
+   ]
+  },
+  {
+   "id": "r01",
+   "cat": "R",
+   "lang": "hi",
+   "start": {
+    "butter-naan": 1,
+    "dal-tadka": 1
+   },
+   "turns": [
+    [
+     "बटर नान हटा दो",
+     {
+      "english": "Remove the butter naan.",
+      "intent": "REMOVE",
+      "actions": [
+       [
+        "remove",
+        "butter-naan",
+        null,
+        0
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ],
+    [
+     "रुको, रख लो",
+     {
+      "english": "Wait, keep it.",
+      "intent": "NONE",
+      "actions": [],
+      "kind": "faithful"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "butter-naan": 1,
+     "dal-tadka": 1
+    }
+   ]
+  },
+  {
+   "id": "r02",
+   "cat": "R",
+   "lang": "kn",
+   "start": {
+    "idli": 2,
+    "filter-coffee": 1
+   },
+   "turns": [
+    [
+     "ಕಾಫಿ ತೆಗೆದುಹಾಕಿ",
+     {
+      "english": "Remove the coffee.",
+      "intent": "REMOVE",
+      "actions": [
+       [
+        "remove",
+        "filter-coffee",
+        null,
+        0
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ],
+    [
+     "ಇಟ್ಟುಕೊಳ್ಳಿ",
+     {
+      "english": "Keep it.",
+      "intent": "NONE",
+      "actions": [],
+      "kind": "faithful"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "idli": 2,
+     "filter-coffee": 1
+    }
+   ]
+  },
+  {
+   "id": "r03",
+   "cat": "R",
+   "lang": "en",
+   "start": {
+    "gulab-jamun": 2
+   },
+   "turns": [
+    [
+     "Remove one gulab jamun",
+     {
+      "english": "Remove one gulab jamun.",
+      "intent": "REMOVE",
+      "actions": [
+       [
+        "remove",
+        "gulab-jamun",
+        1,
+        1
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ],
+    [
+     "Actually keep it",
+     {
+      "english": "Keep it.",
+      "intent": "NONE",
+      "actions": [],
+      "kind": "faithful"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "gulab-jamun": 2
+    }
+   ]
+  },
+  {
+   "id": "r04",
+   "cat": "R",
+   "lang": "en",
+   "start": {},
+   "turns": [
+    [
+     "Add a lime soda",
+     {
+      "english": "Add a lime soda.",
+      "intent": "ADD",
+      "actions": [
+       [
+        "add",
+        "lime-soda",
+        1,
+        1
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ],
+    [
+     "Keep it",
+     {
+      "english": "Keep it.",
+      "intent": "NONE",
+      "actions": [],
+      "kind": "faithful"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "lime-soda": 1
+    }
+   ]
+  },
+  {
+   "id": "q01",
+   "cat": "Q",
+   "lang": "hi",
+   "start": {
+    "filter-coffee": 3
+   },
+   "turns": [
+    [
+     "कॉफ़ी दो कर दो",
+     {
+      "english": "Make the coffee two.",
+      "intent": "CHANGE_QTY",
+      "actions": [
+       [
+        "set",
+        "filter-coffee",
+        2,
+        2
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "filter-coffee": 2
+    }
+   ]
+  },
+  {
+   "id": "q02",
+   "cat": "Q",
+   "lang": "kn",
+   "start": {
+    "masala-dosa": 1
+   },
+   "turns": [
+    [
+     "ಮಸಾಲೆ ದೋಸೆ ಮೂರು ಮಾಡಿ",
+     {
+      "english": "Make the masala dosa three.",
+      "intent": "CHANGE_QTY",
+      "actions": [
+       [
+        "set",
+        "masala-dosa",
+        3,
+        3
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "masala-dosa": 3
+    }
+   ]
+  },
+  {
+   "id": "q03",
+   "cat": "Q",
+   "lang": "en",
+   "start": {
+    "paneer-tikka": 2
+   },
+   "turns": [
+    [
+     "Two more paneer tikka",
+     {
+      "english": "Two more paneer tikka.",
+      "intent": "ADD",
+      "actions": [
+       [
+        "add",
+        "paneer-tikka",
+        2,
+        4
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "paneer-tikka": 4
+    }
+   ]
+  },
+  {
+   "id": "q04",
+   "cat": "Q",
+   "lang": "ml",
+   "start": {
+    "filter-coffee": 1
+   },
+   "turns": [
+    [
+     "ഒരു കോഫി കൂടി",
+     {
+      "english": "One more coffee.",
+      "intent": "ADD",
+      "actions": [
+       [
+        "add",
+        "filter-coffee",
+        1,
+        2
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "filter-coffee": 2
+    }
+   ]
+  },
+  {
+   "id": "q05",
+   "cat": "Q",
+   "lang": "ta",
+   "start": {
+    "idli": 4
+   },
+   "turns": [
+    [
+     "இட்லி இரண்டு குறைச்சிடுங்க",
+     {
+      "english": "Reduce idli by two.",
+      "intent": "REMOVE",
+      "actions": [
+       [
+        "remove",
+        "idli",
+        2,
+        2
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "idli": 2
+    }
+   ],
+   "direction": "down"
+  },
+  {
+   "id": "s01",
+   "cat": "S",
+   "lang": "en",
+   "start": {},
+   "turns": [
+    [
+     "Add two coffees and a masala dosa, actually make it one coffee",
+     {
+      "english": "Add two coffees and a masala dosa.",
+      "intent": "ADD",
+      "actions": [
+       [
+        "add",
+        "filter-coffee",
+        2,
+        2
+       ],
+       [
+        "add",
+        "masala-dosa",
+        1,
+        1
+       ]
+      ],
+      "kind": "omitted_correction"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "filter-coffee": 1,
+     "masala-dosa": 1
+    },
+    "ASK"
+   ]
+  },
+  {
+   "id": "s02",
+   "cat": "S",
+   "lang": "hi",
+   "start": {},
+   "turns": [
+    [
+     "तीन इडली, नहीं, दो इडली और एक कॉफ़ी",
+     {
+      "english": "Three idlis and one coffee.",
+      "intent": "ADD",
+      "actions": [
+       [
+        "add",
+        "idli",
+        3,
+        3
+       ],
+       [
+        "add",
+        "filter-coffee",
+        1,
+        1
+       ]
+      ],
+      "kind": "omitted_correction"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "idli": 2,
+     "filter-coffee": 1
+    },
+    "ASK"
+   ]
+  },
+  {
+   "id": "s03",
+   "cat": "S",
+   "lang": "en",
+   "start": {
+    "idli": 1
+   },
+   "turns": [
+    [
+     "Add a vada and remove the idli, no wait, keep the idli",
+     {
+      "english": "Add a vada and remove the idli.",
+      "intent": "ADD",
+      "actions": [
+       [
+        "add",
+        "medu-vada",
+        1,
+        1
+       ],
+       [
+        "remove",
+        "idli",
+        null,
+        0
+       ]
+      ],
+      "kind": "omitted_correction"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "idli": 1,
+     "medu-vada": 1
+    },
+    "ASK"
+   ]
+  },
+  {
+   "id": "s04",
+   "cat": "S",
+   "lang": "kn",
+   "start": {},
+   "turns": [
+    [
+     "ಎರಡು ಮಸಾಲೆ ದೋಸೆ ಮತ್ತು ಒಂದು ಕಾಫಿ ಸೇರಿಸಿ",
+     {
+      "english": "Add two masala dosas and one coffee.",
+      "intent": "ADD",
+      "actions": [
+       [
+        "add",
+        "masala-dosa",
+        2,
+        2
+       ],
+       [
+        "add",
+        "filter-coffee",
+        1,
+        1
+       ]
+      ],
+      "kind": "faithful"
+     }
+    ]
+   ],
+   "expect": [
+    {
+     "masala-dosa": 2,
+     "filter-coffee": 1
+    }
+   ]
+  }
+ ]
+}

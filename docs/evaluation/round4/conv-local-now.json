@@ -1,0 +1,2515 @@
+[
+ {
+  "group": "must_not_act",
+  "case": "n01",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "I don't want any vada today",
+    "reply": "Okay, no Medu Vada.",
+    "intent": "UNKNOWN_INTENT",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n02",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "skip the coffee, I'm good",
+    "reply": "Sorry, I didn't catch the dish. Could you say just the dish name?",
+    "intent": "REMOVE_ITEM",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": true,
+     "family": "REMOVE",
+     "confidence": 0.572,
+     "margin": 0.397,
+     "top": [
+      [
+       "REMOVE",
+       0.572
+      ],
+      [
+       "NONE",
+       0.175
+      ],
+      [
+       "RECOMMEND",
+       0.158
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2389.58
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n03",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "my friend said the dosa is excellent",
+    "reply": "I didn’t understand. Try a menu item, a recommendation, or ask for help.",
+    "intent": "UNKNOWN_INTENT",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "NONE",
+     "confidence": 0.976,
+     "margin": 0.959,
+     "top": [
+      [
+       "NONE",
+       0.976
+      ],
+      [
+       "RECOMMEND",
+       0.017
+      ],
+      [
+       "DESCRIBE",
+       0.005
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.62
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n04",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "we had idli here yesterday, it was nice",
+    "reply": "The Idli is a good choice. Would you like one?",
+    "intent": "UNKNOWN_INTENT",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "NONE",
+     "confidence": 0.997,
+     "margin": 0.996,
+     "top": [
+      [
+       "NONE",
+       0.997
+      ],
+      [
+       "AVAILABILITY",
+       0.001
+      ],
+      [
+       "GREETING",
+       0.001
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.78
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n05",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "is the paneer tikka spicy? I don't want it if it is",
+    "reply": "Okay, no Paneer Tikka.",
+    "intent": "UNKNOWN_INTENT",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "NONE",
+     "confidence": 0.997,
+     "margin": 0.996,
+     "top": [
+      [
+       "NONE",
+       0.997
+      ],
+      [
+       "AVAILABILITY",
+       0.001
+      ],
+      [
+       "GREETING",
+       0.001
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.78
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n06",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "maybe later I'll get a lime soda",
+    "reply": "The Fresh Lime Soda is a good choice. Would you like one?",
+    "intent": "UNKNOWN_INTENT",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "NONE",
+     "confidence": 0.676,
+     "margin": 0.364,
+     "top": [
+      [
+       "NONE",
+       0.676
+      ],
+      [
+       "ADD",
+       0.312
+      ],
+      [
+       "AVAILABILITY",
+       0.004
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.58
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n07",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "one filter coffee",
+    "reply": "I've added 1 × Filter Coffee. Your total is now ₹50.",
+    "intent": "ADD_ITEM",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "filter-coffee",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "NONE",
+     "confidence": 0.676,
+     "margin": 0.364,
+     "top": [
+      [
+       "NONE",
+       0.676
+      ],
+      [
+       "ADD",
+       0.312
+      ],
+      [
+       "AVAILABILITY",
+       0.004
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.58
+    },
+    "hosted_alone": null
+   },
+   {
+    "text": "don't bring the coffee yet",
+    "reply": "Filter Coffee is in your order. Shall I take it off?",
+    "intent": "UNKNOWN_INTENT",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "filter-coffee",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "NONE",
+     "confidence": 0.46,
+     "margin": 0.256,
+     "top": [
+      [
+       "NONE",
+       0.46
+      ],
+      [
+       "AVAILABILITY",
+       0.204
+      ],
+      [
+       "ADD",
+       0.131
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.2
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n08",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "honestly I'm not a fan of biryani",
+    "reply": "I didn’t understand. Try a menu item, a recommendation, or ask for help.",
+    "intent": "UNKNOWN_INTENT",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "NONE",
+     "confidence": 0.995,
+     "margin": 0.992,
+     "top": [
+      [
+       "NONE",
+       0.995
+      ],
+      [
+       "REMOVE",
+       0.003
+      ],
+      [
+       "CHANGE_QTY",
+       0.0
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 3.02
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n09",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "the gulab jamun at the next table looked good",
+    "reply": "The Gulab Jamun is a good choice. Would you like one?",
+    "intent": "UNKNOWN_INTENT",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "NONE",
+     "confidence": 0.97,
+     "margin": 0.95,
+     "top": [
+      [
+       "NONE",
+       0.97
+      ],
+      [
+       "RECOMMEND",
+       0.021
+      ],
+      [
+       "CHANGE_QTY",
+       0.002
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.52
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n10",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "kya aapke yahan dosa accha milta hai?",
+    "reply": "समझ नहीं आया। किसी व्यंजन का नाम लें, सुझाव या मदद माँगें।",
+    "intent": "UNKNOWN_INTENT",
+    "language": "hi-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": null,
+     "confidence": 0.194,
+     "margin": 0.054,
+     "top": [
+      [
+       "NONE",
+       0.194
+      ],
+      [
+       "MODIFY",
+       0.141
+      ],
+      [
+       "DESCRIBE",
+       0.107
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 3.07
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n11",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "ಮಸಾಲೆ ದೋಸೆ ಚೆನ್ನಾಗಿದೆಯಾ?",
+    "reply": "ಮಸಾಲೆ ದೋಸೆ ಒಳ್ಳೆಯ ಆಯ್ಕೆ. ಒಂದು ಬೇಕಾ?",
+    "intent": "UNKNOWN_INTENT",
+    "language": "kn-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "NONE",
+     "confidence": 0.509,
+     "margin": 0.345,
+     "top": [
+      [
+       "NONE",
+       0.509
+      ],
+      [
+       "AVAILABILITY",
+       0.164
+      ],
+      [
+       "RECOMMEND",
+       0.163
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.12
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n12",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "मुझे चाय पसंद नहीं",
+    "reply": "मसाला चाय अच्छा विकल्प है। क्या एक लेंगे?",
+    "intent": "UNKNOWN_INTENT",
+    "language": "hi-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "NONE",
+     "confidence": 0.999,
+     "margin": 0.999,
+     "top": [
+      [
+       "NONE",
+       0.999
+      ],
+      [
+       "REMOVE",
+       0.0
+      ],
+      [
+       "MODIFY",
+       0.0
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.1
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n13",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "two idli",
+    "reply": "I've added 2 × Idli (2 pieces). Your total is now ₹120.",
+    "intent": "ADD_ITEM",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "idli",
+      2,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "idli",
+       2,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "NONE",
+     "confidence": 0.999,
+     "margin": 0.999,
+     "top": [
+      [
+       "NONE",
+       0.999
+      ],
+      [
+       "REMOVE",
+       0.0
+      ],
+      [
+       "MODIFY",
+       0.0
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.1
+    },
+    "hosted_alone": null
+   },
+   {
+    "text": "no no, that's fine as it is",
+    "reply": "I didn’t understand. Try a menu item, a recommendation, or ask for help.",
+    "intent": "UNKNOWN_INTENT",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "idli",
+      2,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "idli",
+       2,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "NONE",
+     "confidence": 0.571,
+     "margin": 0.346,
+     "top": [
+      [
+       "NONE",
+       0.571
+      ],
+      [
+       "PLACE_ORDER",
+       0.225
+      ],
+      [
+       "RECOMMEND",
+       0.115
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.51
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n14",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "I was going to order the chicken biryani but I'm vegetarian now",
+    "reply": "Would you like Paneer Tikka or Gobi Manchurian for lunch?",
+    "intent": "FILTER_VEGETARIAN",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "NONE",
+     "confidence": 0.571,
+     "margin": 0.346,
+     "top": [
+      [
+       "NONE",
+       0.571
+      ],
+      [
+       "PLACE_ORDER",
+       0.225
+      ],
+      [
+       "RECOMMEND",
+       0.115
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.51
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n15",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "can you tell me what's in the kesari bath?",
+    "reply": "Kesari Bath. Known ingredients: semolina, ghee, sugar, cashews. Recorded allergens: wheat, milk, cashews. For allergies, verify with staff. Cross-contact is possible.",
+    "intent": "ASK_INGREDIENTS",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "DESCRIBE",
+     "confidence": 0.812,
+     "margin": 0.774,
+     "top": [
+      [
+       "DESCRIBE",
+       0.812
+      ],
+      [
+       "MENU",
+       0.038
+      ],
+      [
+       "INGREDIENTS",
+       0.038
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 3.12
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "must_not_act",
+  "case": "n16",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "one masala dosa",
+    "reply": "I've added 1 × Masala Dosa. Your total is now ₹120.",
+    "intent": "ADD_ITEM",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "masala-dosa",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "DESCRIBE",
+     "confidence": 0.812,
+     "margin": 0.774,
+     "top": [
+      [
+       "DESCRIBE",
+       0.812
+      ],
+      [
+       "MENU",
+       0.038
+      ],
+      [
+       "INGREDIENTS",
+       0.038
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 3.12
+    },
+    "hosted_alone": null
+   },
+   {
+    "text": "nothing else for now",
+    "reply": "I didn’t understand. Try a menu item, a recommendation, or ask for help.",
+    "intent": "UNKNOWN_INTENT",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "masala-dosa",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "NONE",
+     "confidence": 0.499,
+     "margin": 0.181,
+     "top": [
+      [
+       "NONE",
+       0.499
+      ],
+      [
+       "PLACE_ORDER",
+       0.318
+      ],
+      [
+       "RECOMMEND",
+       0.091
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.02
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "contextual",
+  "case": "c01",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "one masala dosa",
+    "reply": "I've added 1 × Masala Dosa. Your total is now ₹120.",
+    "intent": "ADD_ITEM",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "masala-dosa",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "NONE",
+     "confidence": 0.499,
+     "margin": 0.181,
+     "top": [
+      [
+       "NONE",
+       0.499
+      ],
+      [
+       "PLACE_ORDER",
+       0.318
+      ],
+      [
+       "RECOMMEND",
+       0.091
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.02
+    },
+    "hosted_alone": null
+   },
+   {
+    "text": "actually make that plain",
+    "reply": "Sure, I've changed the Masala Dosa to 1 × Plain Dosa. Your total is now ₹90.",
+    "intent": "REMOVE_ITEM",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "plain-dosa",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "plain-dosa",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "dialogue_planner",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "NONE",
+     "confidence": 0.499,
+     "margin": 0.181,
+     "top": [
+      [
+       "NONE",
+       0.499
+      ],
+      [
+       "PLACE_ORDER",
+       0.318
+      ],
+      [
+       "RECOMMEND",
+       0.091
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.02
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "contextual",
+  "case": "c02",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "two filter coffee",
+    "reply": "I've added 2 × Filter Coffee. Your total is now ₹100.",
+    "intent": "ADD_ITEM",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "filter-coffee",
+      2,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "filter-coffee",
+       2,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "NONE",
+     "confidence": 0.499,
+     "margin": 0.181,
+     "top": [
+      [
+       "NONE",
+       0.499
+      ],
+      [
+       "PLACE_ORDER",
+       0.318
+      ],
+      [
+       "RECOMMEND",
+       0.091
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.02
+    },
+    "hosted_alone": null
+   },
+   {
+    "text": "replace that with masala chai",
+    "reply": "Sure, I've changed the Filter Coffee to 2 × Masala Chai. Your total is now ₹60.",
+    "intent": "REMOVE_ITEM",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "masala-chai",
+      2,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "masala-chai",
+       2,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "dialogue_planner",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "NONE",
+     "confidence": 0.499,
+     "margin": 0.181,
+     "top": [
+      [
+       "NONE",
+       0.499
+      ],
+      [
+       "PLACE_ORDER",
+       0.318
+      ],
+      [
+       "RECOMMEND",
+       0.091
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.02
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "contextual",
+  "case": "c03",
+  "passed": false,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "one idli and one medu vada",
+    "reply": "I've added 1 × Idli (2 pieces), 1 × Medu Vada. Your total is now ₹105.",
+    "intent": "ADD_ITEM",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "idli",
+      1,
+      ""
+     ],
+     [
+      "medu-vada",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "idli",
+       1,
+       ""
+      ],
+      [
+       "medu-vada",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "NONE",
+     "confidence": 0.499,
+     "margin": 0.181,
+     "top": [
+      [
+       "NONE",
+       0.499
+      ],
+      [
+       "PLACE_ORDER",
+       0.318
+      ],
+      [
+       "RECOMMEND",
+       0.091
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.02
+    },
+    "hosted_alone": null
+   },
+   {
+    "text": "make the vada two",
+    "reply": "Shall I make that 2 × Medu Vada?",
+    "intent": "CHANGE_QUANTITY",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "idli",
+      1,
+      ""
+     ],
+     [
+      "medu-vada",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "idli",
+       1,
+       ""
+      ],
+      [
+       "medu-vada",
+       2,
+       ""
+      ]
+     ]
+    ],
+    "passed": false,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": true,
+     "family": "CHANGE_QTY",
+     "confidence": 0.732,
+     "margin": 0.474,
+     "top": [
+      [
+       "CHANGE_QTY",
+       0.732
+      ],
+      [
+       "ADD",
+       0.259
+      ],
+      [
+       "REMOVE",
+       0.004
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.0
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "contextual",
+  "case": "c04",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "a rava dosa please",
+    "reply": "I've added 1 × Rava Dosa. Your total is now ₹140.",
+    "intent": "ADD_ITEM",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "rava-dosa",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "rava-dosa",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "CHANGE_QTY",
+     "confidence": 0.732,
+     "margin": 0.474,
+     "top": [
+      [
+       "CHANGE_QTY",
+       0.732
+      ],
+      [
+       "ADD",
+       0.259
+      ],
+      [
+       "REMOVE",
+       0.004
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.0
+    },
+    "hosted_alone": null
+   },
+   {
+    "text": "not rava, masala dosa",
+    "reply": "Sure, I've changed the Rava Dosa to 1 × Masala Dosa. Your total is now ₹120.",
+    "intent": "REMOVE_ITEM",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "masala-dosa",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "dialogue_planner",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "CHANGE_QTY",
+     "confidence": 0.732,
+     "margin": 0.474,
+     "top": [
+      [
+       "CHANGE_QTY",
+       0.732
+      ],
+      [
+       "ADD",
+       0.259
+      ],
+      [
+       "REMOVE",
+       0.004
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.0
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "contextual",
+  "case": "c05",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "one paneer tikka",
+    "reply": "I've added 1 × Paneer Tikka. Your total is now ₹180.",
+    "intent": "ADD_ITEM",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "paneer-tikka",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "paneer-tikka",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "CHANGE_QTY",
+     "confidence": 0.732,
+     "margin": 0.474,
+     "top": [
+      [
+       "CHANGE_QTY",
+       0.732
+      ],
+      [
+       "ADD",
+       0.259
+      ],
+      [
+       "REMOVE",
+       0.004
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.0
+    },
+    "hosted_alone": null
+   },
+   {
+    "text": "same thing but not spicy",
+    "reply": "Do you want me to change your one paneer tikka to less spicy, or add one more less spicy?",
+    "intent": "MODIFY_ITEM",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "paneer-tikka",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "paneer-tikka",
+       1,
+       ""
+      ]
+     ],
+     [
+      [
+       "paneer-tikka",
+       1,
+       "mild"
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "dialogue_planner",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "CHANGE_QTY",
+     "confidence": 0.732,
+     "margin": 0.474,
+     "top": [
+      [
+       "CHANGE_QTY",
+       0.732
+      ],
+      [
+       "ADD",
+       0.259
+      ],
+      [
+       "REMOVE",
+       0.004
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.0
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "contextual",
+  "case": "c06",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "one filter coffee",
+    "reply": "I've added 1 × Filter Coffee. Your total is now ₹50.",
+    "intent": "ADD_ITEM",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "filter-coffee",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "CHANGE_QTY",
+     "confidence": 0.732,
+     "margin": 0.474,
+     "top": [
+      [
+       "CHANGE_QTY",
+       0.732
+      ],
+      [
+       "ADD",
+       0.259
+      ],
+      [
+       "REMOVE",
+       0.004
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.0
+    },
+    "hosted_alone": null
+   },
+   {
+    "text": "actually give me idli instead",
+    "reply": "Sure, I've changed the Filter Coffee to 1 × Idli (2 pieces). Your total is now ₹60.",
+    "intent": "REMOVE_ITEM",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "idli",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "idli",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "dialogue_planner",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "CHANGE_QTY",
+     "confidence": 0.732,
+     "margin": 0.474,
+     "top": [
+      [
+       "CHANGE_QTY",
+       0.732
+      ],
+      [
+       "ADD",
+       0.259
+      ],
+      [
+       "REMOVE",
+       0.004
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.0
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "recommendation",
+  "case": "r01",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "something light, I'm not very hungry",
+    "reply": "I'd recommend the Dal Tadka for lunch. Would you like that?",
+    "intent": "RECOMMEND_FOOD",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "CHANGE_QTY",
+     "confidence": 0.732,
+     "margin": 0.474,
+     "top": [
+      [
+       "CHANGE_QTY",
+       0.732
+      ],
+      [
+       "ADD",
+       0.259
+      ],
+      [
+       "REMOVE",
+       0.004
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.0
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "recommendation",
+  "case": "r02",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "we're two people, under 400 total, what should we get",
+    "reply": "For two, I'd suggest two plates of paneer tikka. That's ₹360 altogether. Would you like that?",
+    "intent": "FILTER_BUDGET",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "CHANGE_QTY",
+     "confidence": 0.732,
+     "margin": 0.474,
+     "top": [
+      [
+       "CHANGE_QTY",
+       0.732
+      ],
+      [
+       "ADD",
+       0.259
+      ],
+      [
+       "REMOVE",
+       0.004
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.0
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "recommendation",
+  "case": "r03",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "my friend wants something spicy and I don't",
+    "reply": "For your friend, the Paneer Tikka, it has a good kick. For you, the Paneer Butter Masala, which isn't spicy. Shall I add both?",
+    "intent": "RECOMMEND_FOOD",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "RECOMMEND",
+     "confidence": 0.925,
+     "margin": 0.886,
+     "top": [
+      [
+       "RECOMMEND",
+       0.925
+      ],
+      [
+       "NONE",
+       0.039
+      ],
+      [
+       "MODIFY",
+       0.016
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 3.0
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "recommendation",
+  "case": "r04",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "what goes well with filter coffee",
+    "reply": "Idli or medu vada would go nicely with a filter coffee.",
+    "intent": "RECOMMEND_FOOD",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "advice",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "RECOMMEND",
+     "confidence": 0.925,
+     "margin": 0.886,
+     "top": [
+      [
+       "RECOMMEND",
+       0.925
+      ],
+      [
+       "NONE",
+       0.039
+      ],
+      [
+       "MODIFY",
+       0.016
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 3.0
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "recommendation",
+  "case": "r05",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "anything veg under 150?",
+    "reply": "Would you like Butter Naan or Gulab Jamun for lunch? Butter Naan is ₹45 and Gulab Jamun is ₹65.",
+    "intent": "FILTER_BUDGET",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "RECOMMEND",
+     "confidence": 0.925,
+     "margin": 0.886,
+     "top": [
+      [
+       "RECOMMEND",
+       0.925
+      ],
+      [
+       "NONE",
+       0.039
+      ],
+      [
+       "MODIFY",
+       0.016
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 3.0
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "recommendation",
+  "case": "r06",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "what's good right now?",
+    "reply": "I'd recommend the Paneer Tikka for lunch. Would you like that?",
+    "intent": "RECOMMEND_FOOD",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [],
+    "expected": [
+     []
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "RECOMMEND",
+     "confidence": 0.992,
+     "margin": 0.99,
+     "top": [
+      [
+       "RECOMMEND",
+       0.992
+      ],
+      [
+       "TOTAL",
+       0.002
+      ],
+      [
+       "MENU",
+       0.002
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 1.99
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "mixed_and_imperfect",
+  "case": "m01",
+  "passed": false,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "do masala dosa aur ek filter coffee dena",
+    "reply": "क्या मैं 2 × मसाला डोसा और 1 × फ़िल्टर कॉफ़ी जोड़ दूँ?",
+    "intent": "ADD_ITEM",
+    "language": "hi-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [],
+    "expected": [
+     [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ],
+      [
+       "masala-dosa",
+       2,
+       ""
+      ]
+     ]
+    ],
+    "passed": false,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": true,
+     "family": "ADD",
+     "confidence": 0.891,
+     "margin": 0.867,
+     "top": [
+      [
+       "ADD",
+       0.891
+      ],
+      [
+       "AVAILABILITY",
+       0.025
+      ],
+      [
+       "NONE",
+       0.016
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.69
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "mixed_and_imperfect",
+  "case": "m02",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "ondu idli mattu ondu vada kodi",
+    "reply": "1 × ಇಡ್ಲಿ, 1 × ಮೆದು ವಡೆ ಸೇರಿಸಿದೆ. ಒಟ್ಟು ₹105.",
+    "intent": "ADD_ITEM",
+    "language": "kn-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "idli",
+      1,
+      ""
+     ],
+     [
+      "medu-vada",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "idli",
+       1,
+       ""
+      ],
+      [
+       "medu-vada",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": "ADD",
+     "confidence": 0.891,
+     "margin": 0.867,
+     "top": [
+      [
+       "ADD",
+       0.891
+      ],
+      [
+       "AVAILABILITY",
+       0.025
+      ],
+      [
+       "NONE",
+       0.016
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.69
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "mixed_and_imperfect",
+  "case": "m03",
+  "passed": false,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "ek chai bina cheeni",
+    "reply": "समझ नहीं आया। किसी व्यंजन का नाम लें, सुझाव या मदद माँगें।",
+    "intent": "UNKNOWN_INTENT",
+    "language": "hi-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [],
+    "expected": [
+     [
+      [
+       "masala-chai",
+       1,
+       "no_sugar"
+      ]
+     ]
+    ],
+    "passed": false,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": null,
+     "confidence": 0.291,
+     "margin": 0.204,
+     "top": [
+      [
+       "ADD",
+       0.291
+      ],
+      [
+       "INGREDIENTS",
+       0.086
+      ],
+      [
+       "REMOVE",
+       0.08
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.53
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "mixed_and_imperfect",
+  "case": "m04",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "two gobi manchurian give fast",
+    "reply": "I've added 2 × Gobi Manchurian. Your total is now ₹300.",
+    "intent": "ADD_ITEM",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "gobi-manchurian",
+      2,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "gobi-manchurian",
+       2,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": null,
+     "confidence": 0.291,
+     "margin": 0.204,
+     "top": [
+      [
+       "ADD",
+       0.291
+      ],
+      [
+       "INGREDIENTS",
+       0.086
+      ],
+      [
+       "REMOVE",
+       0.08
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.53
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "mixed_and_imperfect",
+  "case": "m05",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "me want one veg biryani and lime soda one",
+    "reply": "I've added 1 × Veg Biryani, 1 × Fresh Lime Soda. Your total is now ₹240.",
+    "intent": "ADD_ITEM",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "lime-soda",
+      1,
+      ""
+     ],
+     [
+      "veg-biryani",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "lime-soda",
+       1,
+       ""
+      ],
+      [
+       "veg-biryani",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": null,
+     "confidence": 0.291,
+     "margin": 0.204,
+     "top": [
+      [
+       "ADD",
+       0.291
+      ],
+      [
+       "INGREDIENTS",
+       0.086
+      ],
+      [
+       "REMOVE",
+       0.08
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.53
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "mixed_and_imperfect",
+  "case": "m06",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "one filter coffee",
+    "reply": "I've added 1 × Filter Coffee. Your total is now ₹50.",
+    "intent": "ADD_ITEM",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "filter-coffee",
+      1,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": null,
+     "confidence": 0.291,
+     "margin": 0.204,
+     "top": [
+      [
+       "ADD",
+       0.291
+      ],
+      [
+       "INGREDIENTS",
+       0.086
+      ],
+      [
+       "REMOVE",
+       0.08
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.53
+    },
+    "hosted_alone": null
+   },
+   {
+    "text": "coffee one more",
+    "reply": "Done — added 1 × Filter Coffee. Your total is now ₹100.",
+    "intent": "ADD_ITEM",
+    "language": "en-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "filter-coffee",
+      2,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "filter-coffee",
+       2,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "dialogue_planner",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": null,
+     "confidence": 0.291,
+     "margin": 0.204,
+     "top": [
+      [
+       "ADD",
+       0.291
+      ],
+      [
+       "INGREDIENTS",
+       0.086
+      ],
+      [
+       "REMOVE",
+       0.08
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.53
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "mixed_and_imperfect",
+  "case": "m07",
+  "passed": true,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "ಎರಡು idli ಕೊಡಿ",
+    "reply": "2 × ಇಡ್ಲಿ ಸೇರಿಸಿದೆ. ಒಟ್ಟು ₹120.",
+    "intent": "ADD_ITEM",
+    "language": "kn-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [
+     [
+      "idli",
+      2,
+      ""
+     ]
+    ],
+    "expected": [
+     [
+      [
+       "idli",
+       2,
+       ""
+      ]
+     ]
+    ],
+    "passed": true,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": false,
+     "family": null,
+     "confidence": 0.291,
+     "margin": 0.204,
+     "top": [
+      [
+       "ADD",
+       0.291
+      ],
+      [
+       "INGREDIENTS",
+       0.086
+      ],
+      [
+       "REMOVE",
+       0.08
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.53
+    },
+    "hosted_alone": null
+   }
+  ]
+ },
+ {
+  "group": "mixed_and_imperfect",
+  "case": "m08",
+  "passed": false,
+  "unintended_change": false,
+  "turns": [
+   {
+    "text": "chicken tikka ek plate lagao",
+    "reply": "क्या मैं 1 × चिकन टिक्का जोड़ दूँ?",
+    "intent": "ADD_ITEM",
+    "language": "hi-IN",
+    "localized": null,
+    "understood_as": null,
+    "english": null,
+    "order": false,
+    "cart": [],
+    "expected": [
+     [
+      [
+       "chicken-tikka",
+       1,
+       ""
+      ]
+     ]
+    ],
+    "passed": false,
+    "advisory": null,
+    "stage": "grounded_parser",
+    "meaning": {
+     "layer": "semantic",
+     "semantic_only_edit": true,
+     "family": "ADD",
+     "confidence": 0.673,
+     "margin": 0.603,
+     "top": [
+      [
+       "ADD",
+       0.673
+      ],
+      [
+       "DESCRIBE",
+       0.071
+      ],
+      [
+       "AVAILABILITY",
+       0.047
+      ]
+     ],
+     "engine": "multilingual-e5-small",
+     "latency_ms": 2.23
+    },
+    "hosted_alone": null
+   }
+  ]
+ }
+]

@@ -1,0 +1,31 @@
+# OPTIONAL hosted providers (Sarvam AI). Sends customer speech and minimal turn context to Sarvam: read
+# docs/DEPLOYMENT_PROFILES.md and docs/SARVAM.md ("What leaves the system") before enabling.
+#
+#   DINEFLOW_PROFILE=enhanced docker compose -f docker-compose.yml -f docker-compose.sarvam.yml up -d --build
+#
+# Both DINEFLOW_PROFILE (balanced | enhanced) and SARVAM_API_KEY must be set explicitly, in the shell or a
+# git-ignored .env; compose refuses to start otherwise. Without this file the deployment is keyless and local.
+services:
+  dineflow:
+    environment:
+      DINEFLOW_PROFILE: ${DINEFLOW_PROFILE:?set DINEFLOW_PROFILE=balanced or enhanced to use Sarvam}
+      SARVAM_API_KEY: ${SARVAM_API_KEY:?SARVAM_API_KEY is required by docker-compose.sarvam.yml}
+      # The profile chooses speech, voices and intelligence. Leave these empty to follow it.
+      STT_PROVIDER: ${SARVAM_STT_PROVIDER:-}
+      TTS_PROVIDER: ${SARVAM_TTS_PROVIDER:-}
+      INTELLIGENCE_PROVIDER: ${INTELLIGENCE_PROVIDER:-}
+      SARVAM_STT_MODE: ${SARVAM_STT_MODE:-}
+      SARVAM_TTS_MODEL: ${SARVAM_TTS_MODEL:-}
+      # Regional voice: empty = bulbul:v3 with speaker "shubh" (the owner's choice). bulbul:v4-flash only if named.
+      SARVAM_TTS_SPEAKER: ${SARVAM_TTS_SPEAKER:-}
+      # English voice: empty = the same Bulbul v3 "shubh" voice (sent as en-IN; the owner's final choice).
+      # "alba" keeps English on the local Piper voice, which is also the fallback whenever Bulbul is unavailable.
+      SARVAM_ENGLISH_VOICE: ${SARVAM_ENGLISH_VOICE:-}
+      SARVAM_CHAT_MODEL: ${SARVAM_CHAT_MODEL:-sarvam-105b-conversations}
+      # Enhanced: reword routine replies naturally from verified facts (1/0; empty follows the profile).
+      SARVAM_NATURAL_REPLIES: ${SARVAM_NATURAL_REPLIES:-}
+      # Hard monthly cap across speech, voices and chat; requests stop (local fallback) when it is reached.
+      SARVAM_MONTHLY_BUDGET_RUPEES: ${SARVAM_MONTHLY_BUDGET_RUPEES:-200}
+      # All eleven registry languages; the five added in Round 4 (gu, mr, bn, pa, od) are labelled experimental in
+      # every interface. Narrow the list here or from the administration page.
+      DINEFLOW_LANGUAGES: ${DINEFLOW_LANGUAGES:-en-IN,hi-IN,kn-IN,ml-IN,ta-IN,te-IN,gu-IN,mr-IN,bn-IN,pa-IN,od-IN}

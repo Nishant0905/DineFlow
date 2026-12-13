@@ -1,0 +1,738 @@
+{
+ "summary": {
+  "cases": 16,
+  "passed": 13,
+  "leaked_sentences": [
+   "one filter coffee",
+   "what have I ordered so far",
+   "confirm my order",
+   "confirm my order",
+   "ನನ್ನ ಆರ್ಡರ್‌ನಲ್ಲಿ ಏನಿದೆ"
+  ],
+  "inspector_checked": true,
+  "inspector_mismatches": 0,
+  "by_language": {
+   "ml": {
+    "cases": 5,
+    "passed": 4
+   },
+   "ta": {
+    "cases": 6,
+    "passed": 6
+   },
+   "te": {
+    "cases": 5,
+    "passed": 3
+   }
+  }
+ },
+ "results": [
+  {
+   "id": "ml-add-1",
+   "category": "Malayalam add",
+   "cloud": true,
+   "passed": true,
+   "turns": [
+    {
+     "text": "രണ്ട് ഇഡ്ഡലിയും ഒരു ഫിൽട്ടർ കോഫിയും വേണം",
+     "language": "ml-IN",
+     "status": 200,
+     "ms": 999,
+     "reply": "രണ്ട് ഇഡ്ഡലിയും ഒരു ഫിൽട്ടർ കോഫിയും ചേർത്തിട്ടുണ്ട്. ഇപ്പോൾ നിങ്ങളുടെ ഓർഡറിൽ 2 ഇഡ്ഡലിയും 1 ഫിൽട്ടർ കോഫിയും ഉണ്ട്. ആകെ തുക ₹170 ആണ്.",
+     "intent": "ADD_ITEM",
+     "routed_language": "ml-IN",
+     "persisted_cart": [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ],
+      [
+       "idli",
+       2,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "ml-remove-1",
+   "category": "Malayalam remove",
+   "cloud": true,
+   "passed": false,
+   "turns": [
+    {
+     "text": "ഒരു മസാല ദോശയും ഒരു ലൈം സോഡയും",
+     "language": "ml-IN",
+     "status": 200,
+     "ms": 952,
+     "reply": "ശരി, 1 മസാല ദോശയും 1 നാരങ്ങ സോഡയും ചേർത്തിട്ടുണ്ട്. ഇപ്പോൾ നിങ്ങളുടെ ഓർഡറിൽ 1 മസാല ദോശയും 1 നാരങ്ങ സോഡയുമുണ്ട്. ആകെ തുക ഇപ്പോൾ ₹190 ആണ്.",
+     "intent": "ADD_ITEM",
+     "routed_language": "ml-IN",
+     "persisted_cart": [
+      [
+       "lime-soda",
+       1,
+       ""
+      ],
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "ലൈം സോഡ വേണ്ട",
+     "language": "ml-IN",
+     "status": 200,
+     "ms": 829,
+     "reply": "നാരങ്ങ സോഡ ഒഴിവാക്കണോ?",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "ml-IN",
+     "persisted_cart": [
+      [
+       "lime-soda",
+       1,
+       ""
+      ],
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": [
+      "cart [['lime-soda', 1, ''], ['masala-dosa', 1, '']] != [['masala-dosa', 1, '']]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ml-negative-1",
+   "category": "Malayalam negative",
+   "cloud": true,
+   "passed": true,
+   "turns": [
+    {
+     "text": "എനിക്ക് ചിക്കൻ വിഭവങ്ങൾ വേണ്ട",
+     "language": "ml-IN",
+     "status": 200,
+     "ms": 805,
+     "reply": "ശരി, ചിക്കൻ ടിക്കയും ചിക്കൻ ബിരിയാണിയും വേണ്ട.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "ml-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "ml-staff-1",
+   "category": "Malayalam staff",
+   "cloud": true,
+   "passed": true,
+   "turns": [
+    {
+     "text": "ഒരു വെയിറ്ററെ വിളിക്കാമോ",
+     "language": "ml-IN",
+     "status": 200,
+     "ms": 1099,
+     "reply": "ടേബിൾ 4-ലേക്ക് ഒരു സ്റ്റാഫ് അംഗത്തോട് വരാൻ ആവശ്യപ്പെട്ടിട്ടുണ്ട്. നിങ്ങളുടെ കാർട്ടിൽ മാറ്റങ്ങളൊന്നുമില്ല.",
+     "intent": "CALL_STAFF",
+     "routed_language": "ml-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "staff_request": {
+      "id": 4,
+      "session_id": "3b80fccd-58a4-480f-b8d5-1d8465521726",
+      "table_number": 4,
+      "reason": "assistance",
+      "language": "en-IN",
+      "status": "OPEN",
+      "created_at": "2026-12-12T11:41:46.841+00:00",
+      "resolved_at": null,
+      "attended_at": null,
+      "attended_by": null,
+      "resolved_by": null,
+      "detail": "Can I call a waiter?"
+     },
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "ml-relative-1",
+   "category": "Malayalam relative quantity",
+   "cloud": true,
+   "passed": true,
+   "turns": [
+    {
+     "text": "ഒരു പനീർ ടിക്ക",
+     "language": "ml-IN",
+     "status": 200,
+     "ms": 907,
+     "reply": "പനീർ ടിക്ക ഒന്ന് ചേർത്തിട്ടുണ്ട്. ആകെ തുക ₹180 ആണ്.",
+     "intent": "ADD_ITEM",
+     "routed_language": "ml-IN",
+     "persisted_cart": [
+      [
+       "paneer-tikka",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "ഒരു പനീർ ടിക്ക കൂടി",
+     "language": "ml-IN",
+     "status": 200,
+     "ms": 1367,
+     "reply": "ശരി, 1 പനീർ ടിക്ക കൂടി ചേർത്തു. ഇപ്പോൾ ആകെ 2 പനീർ ടിക്ക ഉണ്ട്. ആകെ തുക ₹360 ആണ്.",
+     "intent": "ADD_ITEM",
+     "routed_language": "ml-IN",
+     "persisted_cart": [
+      [
+       "paneer-tikka",
+       2,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "ta-add-1",
+   "category": "Tamil add",
+   "cloud": true,
+   "passed": true,
+   "turns": [
+    {
+     "text": "இரண்டு இட்லி ஒரு வடை கொடுங்க",
+     "language": "ta-IN",
+     "status": 200,
+     "ms": 1114,
+     "reply": "இரண்டு இட்லி மற்றும் ஒரு மெது வடை சேர்த்திருக்கேன். இப்போ உங்ககிட்ட 2 இட்லி, 1 மெது வடை இருக்கு. மொத்தம் ₹165 ஆச்சு.",
+     "intent": "ADD_ITEM",
+     "routed_language": "ta-IN",
+     "persisted_cart": [
+      [
+       "idli",
+       2,
+       ""
+      ],
+      [
+       "medu-vada",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "ta-absolute-1",
+   "category": "Tamil absolute quantity",
+   "cloud": true,
+   "passed": true,
+   "turns": [
+    {
+     "text": "மூன்று மசாலா டீ",
+     "language": "ta-IN",
+     "status": 200,
+     "ms": 850,
+     "reply": "3 மசாலா டீ சேர்த்திருக்கேன். இப்போ உங்க மொத்தம் ₹90.",
+     "intent": "ADD_ITEM",
+     "routed_language": "ta-IN",
+     "persisted_cart": [
+      [
+       "masala-chai",
+       3,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "டீ ரெண்டு போதும்",
+     "language": "ta-IN",
+     "status": 200,
+     "ms": 838,
+     "reply": "மசாலா டீ-யின் அளவு இப்போது 2 ஆக உள்ளது. உங்கள் மொத்தம் இப்போது ₹60.",
+     "intent": "CHANGE_QUANTITY",
+     "routed_language": "ta-IN",
+     "persisted_cart": [
+      [
+       "masala-chai",
+       2,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "ta-remove-1",
+   "category": "Tamil remove",
+   "cloud": true,
+   "passed": true,
+   "turns": [
+    {
+     "text": "ஒரு வெஜ் பிரியாணி, ஒரு லைம் சோடா",
+     "language": "ta-IN",
+     "status": 200,
+     "ms": 965,
+     "reply": "உங்க ஆர்டரில் 1 வெஜ் பிரியாணி மற்றும் 1 எலுமிச்சை சோடா சேர்த்திருக்கேன். இப்போ உங்ககிட்ட 1 வெஜ் பிரியாணி மற்றும் 1 எலுமிச்சை சோடா இருக்கு. மொத்த பில் ₹240.",
+     "intent": "ADD_ITEM",
+     "routed_language": "ta-IN",
+     "persisted_cart": [
+      [
+       "lime-soda",
+       1,
+       ""
+      ],
+      [
+       "veg-biryani",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "சோடா வேண்டாம்",
+     "language": "ta-IN",
+     "status": 200,
+     "ms": 985,
+     "reply": "எலுமிச்சை சோடாவை நீக்கிட்டேன். இப்போ உங்க மொத்த பில் ₹170.",
+     "intent": "REMOVE_ITEM",
+     "routed_language": "ta-IN",
+     "persisted_cart": [
+      [
+       "veg-biryani",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "ta-staff-1",
+   "category": "Tamil staff",
+   "cloud": true,
+   "passed": true,
+   "turns": [
+    {
+     "text": "ஒரு வெயிட்டரை கூப்பிடுங்க",
+     "language": "ta-IN",
+     "status": 200,
+     "ms": 705,
+     "reply": "அட்டவணை 9-க்கு ஒரு பணியாளரை வரச் சொல்லியிருக்கேன். உங்க கார்ட் அப்படியேதான் இருக்கு.",
+     "intent": "CALL_STAFF",
+     "routed_language": "ta-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "staff_request": {
+      "id": 5,
+      "session_id": "eef72475-2d59-4ca5-abb9-61041c3d86aa",
+      "table_number": 9,
+      "reason": "assistance",
+      "language": "en-IN",
+      "status": "OPEN",
+      "created_at": "2026-12-12T11:42:35.175+00:00",
+      "resolved_at": null,
+      "attended_at": null,
+      "attended_by": null,
+      "resolved_by": null,
+      "detail": "Call a waiter."
+     },
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "ta-budget-1",
+   "category": "Tamil budget",
+   "cloud": true,
+   "passed": true,
+   "turns": [
+    {
+     "text": "நூறு ரூபாய்க்குள் சைவமா ஏதாவது சொல்லுங்க",
+     "language": "ta-IN",
+     "status": 200,
+     "ms": 1342,
+     "reply": "I'd go with the Idli and Filter Coffee this afternoon. That's ₹110. Would you like that?",
+     "intent": "RECOMMEND_FOOD",
+     "routed_language": "ta-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "recommended": [
+      "idli",
+      "filter-coffee"
+     ],
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "ta-switch-1",
+   "category": "language switch to Tamil",
+   "cloud": true,
+   "passed": true,
+   "turns": [
+    {
+     "text": "two idli",
+     "language": "auto",
+     "status": 200,
+     "ms": 664,
+     "reply": "Sure thing — I've added two Idli (2 pieces) to your order. Your total is now ₹120.",
+     "intent": "ADD_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "idli",
+       2,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "ஒரு காபி சேர்த்துக்கோங்க",
+     "language": "auto",
+     "status": 200,
+     "ms": 729,
+     "reply": "ஃபில்டர் காபியை ஒண்ணு சேர்த்திருக்கேன். இப்போ உங்க மொத்தம் ₹170.",
+     "intent": "ADD_ITEM",
+     "routed_language": "ta-IN",
+     "persisted_cart": [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ],
+      [
+       "idli",
+       2,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "te-add-1",
+   "category": "Telugu add",
+   "cloud": true,
+   "passed": true,
+   "turns": [
+    {
+     "text": "రెండు ఇడ్లీ, ఒక ఫిల్టర్ కాఫీ కావాలి",
+     "language": "te-IN",
+     "status": 200,
+     "ms": 1046,
+     "reply": "మీ ఆర్డర్‌కు 2 ఇడ్లీ, 1 ఫిల్టర్ కాఫీ యాడ్ చేశాను. ఇప్పుడు మీ దగ్గర 2 ఇడ్లీ, 1 ఫిల్టర్ కాఫీ ఉన్నాయి. మొత్తం ₹170 అయింది.",
+     "intent": "ADD_ITEM",
+     "routed_language": "te-IN",
+     "persisted_cart": [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ],
+      [
+       "idli",
+       2,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "te-relative-1",
+   "category": "Telugu relative quantity",
+   "cloud": true,
+   "passed": false,
+   "turns": [
+    {
+     "text": "ఒక మసాలా దోశ",
+     "language": "te-IN",
+     "status": 200,
+     "ms": 939,
+     "reply": "మీ ఆర్డర్‌కు 1 మసాలా దోశ చేర్చాను. ఇప్పుడు మీ మొత్తం ₹120.",
+     "intent": "ADD_ITEM",
+     "routed_language": "te-IN",
+     "persisted_cart": [
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "ఇంకో మసాలా దోశ",
+     "language": "te-IN",
+     "status": 200,
+     "ms": 776,
+     "reply": "ఇంకొక మసాలా దోశ యాడ్ చేయమంటారా? అలా చేస్తే మీ ఆర్డర్‌లో 2 మసాలా దోశ ఉంటాయి.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "te-IN",
+     "persisted_cart": [
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": [
+      "cart [['masala-dosa', 1, '']] != [['masala-dosa', 2, '']]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "te-negative-1",
+   "category": "Telugu negative",
+   "cloud": true,
+   "passed": true,
+   "turns": [
+    {
+     "text": "నాకు బిర్యానీ వద్దు",
+     "language": "te-IN",
+     "status": 200,
+     "ms": 915,
+     "reply": "సరే, వెజ్ బిర్యానీ మరియు చికెన్ బిర్యానీ వద్దు.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "te-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "te-staff-1",
+   "category": "Telugu staff",
+   "cloud": true,
+   "passed": true,
+   "turns": [
+    {
+     "text": "వెయిటర్‌ని పిలవండి",
+     "language": "te-IN",
+     "status": 200,
+     "ms": 1070,
+     "reply": "టేబుల్ 3 దగ్గరకు ఒక స్టాఫ్ మెంబర్‌ను పిలిపించాను. మీ కార్ట్‌లో ఎలాంటి మార్పూ చేయలేదు.",
+     "intent": "CALL_STAFF",
+     "routed_language": "te-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "staff_request": {
+      "id": 6,
+      "session_id": "d8ee863d-003b-4a5f-af9f-2a7fa94a44e5",
+      "table_number": 3,
+      "reason": "assistance",
+      "language": "en-IN",
+      "status": "OPEN",
+      "created_at": "2026-12-12T11:43:22.712+00:00",
+      "resolved_at": null,
+      "attended_at": null,
+      "attended_by": null,
+      "resolved_by": null,
+      "detail": "Call the waiter."
+     },
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "te-cancel-1",
+   "category": "Telugu cancellation",
+   "cloud": true,
+   "passed": false,
+   "turns": [
+    {
+     "text": "ఒక గులాబ్ జామూన్",
+     "language": "te-IN",
+     "status": 200,
+     "ms": 747,
+     "reply": "ఒక గులాబ్ జామూన్ యాడ్ చేశాను, మీ మొత్తం ఇప్పుడు ₹65.",
+     "intent": "ADD_ITEM",
+     "routed_language": "te-IN",
+     "persisted_cart": [
+      [
+       "gulab-jamun",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "ఆర్డర్ కన్ఫర్మ్ చేయండి",
+     "language": "te-IN",
+     "status": 200,
+     "ms": 922,
+     "reply": "మీ ఆర్డర్ గులాబ్ జామూన్ 1. దానికి ₹65 అవుతుంది. నేను దాన్ని కన్ఫర్మ్ చేయమంటారా? పంపడానికి “అవును, నిర్ధారించండి” నొక్కండి, లేదా ఏమైనా మార్చమని చెప్పండి.",
+     "intent": "REQUEST_CONFIRMATION",
+     "routed_language": "te-IN",
+     "persisted_cart": [
+      [
+       "gulab-jamun",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": true,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    },
+    {
+     "text": "వద్దు, రద్దు చేయండి",
+     "language": "te-IN",
+     "status": 200,
+     "ms": 1191,
+     "reply": "మీ ఆర్డర్ గులాబ్ జామూన్ 1. దానికి ₹65 అవుతుంది. నేను దాన్ని కన్ఫర్మ్ చేయమంటారా? పంపడానికి “అవును, నిర్ధారించండి” నొక్కండి, లేదా ఏమైనా మార్చమని చెప్పండి.",
+     "intent": "REQUEST_CONFIRMATION",
+     "routed_language": "te-IN",
+     "persisted_cart": [
+      [
+       "gulab-jamun",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": true,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": [
+      "review pending=True"
+     ]
+    }
+   ]
+  }
+ ]
+}

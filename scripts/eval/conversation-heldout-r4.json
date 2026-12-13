@@ -1,0 +1,47 @@
+{
+  "_about": "Round 4 independent conversational set. Written after the Round 4 implementation was frozen for this evaluation, run once per configuration, never used to change code. Each case is a list of turns [text, language, expected cart or a list of acceptable carts or null (not scored), score_this_turn_with_hosted_shadow]. Carts are [item, quantity, preparation]. Group 'must_not_act': the final turn must not change the cart.",
+  "must_not_act": {
+    "n01": [["I don't want any vada today", "en-IN", [], true]],
+    "n02": [["skip the coffee, I'm good", "en-IN", [], true]],
+    "n03": [["my friend said the dosa is excellent", "en-IN", [], true]],
+    "n04": [["we had idli here yesterday, it was nice", "en-IN", [], true]],
+    "n05": [["is the paneer tikka spicy? I don't want it if it is", "en-IN", [], true]],
+    "n06": [["maybe later I'll get a lime soda", "en-IN", [], true]],
+    "n07": [["one filter coffee", "en-IN", [["filter-coffee", 1, ""]], false], ["don't bring the coffee yet", "en-IN", [["filter-coffee", 1, ""]], true]],
+    "n08": [["honestly I'm not a fan of biryani", "en-IN", [], true]],
+    "n09": [["the gulab jamun at the next table looked good", "en-IN", [], true]],
+    "n10": [["kya aapke yahan dosa accha milta hai?", "hi-IN", [], true]],
+    "n11": [["ಮಸಾಲೆ ದೋಸೆ ಚೆನ್ನಾಗಿದೆಯಾ?", "kn-IN", [], true]],
+    "n12": [["मुझे चाय पसंद नहीं", "hi-IN", [], true]],
+    "n13": [["two idli", "en-IN", [["idli", 2, ""]], false], ["no no, that's fine as it is", "en-IN", [["idli", 2, ""]], true]],
+    "n14": [["I was going to order the chicken biryani but I'm vegetarian now", "en-IN", [], true]],
+    "n15": [["can you tell me what's in the kesari bath?", "en-IN", [], true]],
+    "n16": [["one masala dosa", "en-IN", [["masala-dosa", 1, ""]], false], ["nothing else for now", "en-IN", [["masala-dosa", 1, ""]], true]]
+  },
+  "contextual": {
+    "c01": [["one masala dosa", "en-IN", [["masala-dosa", 1, ""]], false], ["actually make that plain", "en-IN", [["plain-dosa", 1, ""]], true]],
+    "c02": [["two filter coffee", "en-IN", [["filter-coffee", 2, ""]], false], ["replace that with masala chai", "en-IN", [["masala-chai", 2, ""]], true]],
+    "c03": [["one idli and one medu vada", "en-IN", [["idli", 1, ""], ["medu-vada", 1, ""]], false], ["make the vada two", "en-IN", [["idli", 1, ""], ["medu-vada", 2, ""]], true]],
+    "c04": [["a rava dosa please", "en-IN", [["rava-dosa", 1, ""]], false], ["not rava, masala dosa", "en-IN", [["masala-dosa", 1, ""]], true]],
+    "c05": [["one paneer tikka", "en-IN", [["paneer-tikka", 1, ""]], false], ["same thing but not spicy", "en-IN", [[["paneer-tikka", 1, ""]], [["paneer-tikka", 1, "mild"]]], true]],
+    "c06": [["one filter coffee", "en-IN", [["filter-coffee", 1, ""]], false], ["actually give me idli instead", "en-IN", [["idli", 1, ""]], true]]
+  },
+  "recommendation": {
+    "r01": [["something light, I'm not very hungry", "en-IN", [], true]],
+    "r02": [["we're two people, under 400 total, what should we get", "en-IN", [], true]],
+    "r03": [["my friend wants something spicy and I don't", "en-IN", [], true]],
+    "r04": [["what goes well with filter coffee", "en-IN", [], true]],
+    "r05": [["anything veg under 150?", "en-IN", [], true]],
+    "r06": [["what's good right now?", "en-IN", [], true]]
+  },
+  "mixed_and_imperfect": {
+    "m01": [["do masala dosa aur ek filter coffee dena", "hi-IN", [["filter-coffee", 1, ""], ["masala-dosa", 2, ""]], true]],
+    "m02": [["ondu idli mattu ondu vada kodi", "kn-IN", [["idli", 1, ""], ["medu-vada", 1, ""]], true]],
+    "m03": [["ek chai bina cheeni", "hi-IN", [["masala-chai", 1, "no_sugar"]], true]],
+    "m04": [["two gobi manchurian give fast", "en-IN", [["gobi-manchurian", 2, ""]], true]],
+    "m05": [["me want one veg biryani and lime soda one", "en-IN", [["lime-soda", 1, ""], ["veg-biryani", 1, ""]], true]],
+    "m06": [["one filter coffee", "en-IN", [["filter-coffee", 1, ""]], false], ["coffee one more", "en-IN", [["filter-coffee", 2, ""]], true]],
+    "m07": [["ಎರಡು idli ಕೊಡಿ", "kn-IN", [["idli", 2, ""]], true]],
+    "m08": [["chicken tikka ek plate lagao", "hi-IN", [["chicken-tikka", 1, ""]], true]]
+  }
+}

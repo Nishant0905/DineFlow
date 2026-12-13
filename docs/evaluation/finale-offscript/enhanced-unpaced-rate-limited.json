@@ -1,0 +1,2311 @@
+{
+ "summary": {
+  "cases": 55,
+  "passed": 39,
+  "leaked_sentences": [
+   "one filter coffee",
+   "what have I ordered so far",
+   "confirm my order",
+   "confirm my order",
+   "ನನ್ನ ಆರ್ಡರ್‌ನಲ್ಲಿ ಏನಿದೆ"
+  ],
+  "inspector_checked": true,
+  "inspector_mismatches": 0,
+  "by_language": {
+   "en": {
+    "cases": 26,
+    "passed": 25
+   },
+   "hi": {
+    "cases": 7,
+    "passed": 7
+   },
+   "kn": {
+    "cases": 6,
+    "passed": 5
+   },
+   "ml": {
+    "cases": 5,
+    "passed": 1
+   },
+   "ta": {
+    "cases": 6,
+    "passed": 0
+   },
+   "te": {
+    "cases": 5,
+    "passed": 1
+   }
+  }
+ },
+ "results": [
+  {
+   "id": "en-grammar-1",
+   "category": "imperfect grammar",
+   "cloud": false,
+   "passed": false,
+   "turns": [
+    {
+     "text": "me want two idly and one vada pls",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 1164,
+     "reply": "Shall I add two Idli (2 pieces) and one Medu Vada?",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "en-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": [
+      "cart [] != [['idli', 2, ''], ['medu-vada', 1, '']]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "en-indirect-1",
+   "category": "indirect request",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "we are quite hungry, could you get us a veg biryani and two butter naans",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 754,
+     "reply": "I've added two butter naans to your order, so you now have one veg biryani and two butter naans. Your total comes to ₹260.",
+     "intent": "ADD_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "butter-naan",
+       2,
+       ""
+      ],
+      [
+       "veg-biryani",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "en-compound-1",
+   "category": "compound add and remove",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "one masala dosa and two filter coffees",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 712,
+     "reply": "Got it — I've added two masala dosas and two filter coffees. So you now have two masala dosas and two filter coffees, and your total comes to ₹220.",
+     "intent": "ADD_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "filter-coffee",
+       2,
+       ""
+      ],
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "drop one of the coffees and throw in a plain dosa",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 876,
+     "reply": "I took out one Filter Coffee and added one Plain Dosa. You now have one Filter Coffee and one Plain Dosa, so your total is ₹260.",
+     "intent": "REMOVE_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ],
+      [
+       "masala-dosa",
+       1,
+       ""
+      ],
+      [
+       "plain-dosa",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "en-relative-1",
+   "category": "relative quantity",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "two masala chai",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 1337,
+     "reply": "Sure thing — I've added two Masala Chai. Your total is now ₹60.",
+     "intent": "ADD_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "masala-chai",
+       2,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "one more chai please",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 580,
+     "reply": "I've added one Masala Chai. You now have three Masala Chai, and your total is ₹90.",
+     "intent": "ADD_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "masala-chai",
+       3,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "en-absolute-1",
+   "category": "absolute quantity",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "three gulab jamun",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 1190,
+     "reply": "Got it — added 3 Gulab Jamun. Your total is now ₹195.",
+     "intent": "ADD_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "gulab-jamun",
+       3,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "actually just make that two gulab jamuns",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 664,
+     "reply": "Got it — your Gulab Jamun count is now 2, and your total comes to ₹130.",
+     "intent": "CHANGE_QUANTITY",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "gulab-jamun",
+       2,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "en-context-1",
+   "category": "contextual reference",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "one rava dosa",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 735,
+     "reply": "Sure, I've added 1 Rava Dosa. Your total is now ₹140.",
+     "intent": "ADD_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "rava-dosa",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "add another one of those",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 613,
+     "reply": "Got it, I've added one Rava Dosa. You now have two Rava Dosas, and your total comes to ₹280.",
+     "intent": "ADD_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "rava-dosa",
+       2,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "en-context-2",
+   "category": "contextual customization",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "one paneer tikka",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 860,
+     "reply": "All set — I've added 1 Paneer Tikka. Your total is now ₹180.",
+     "intent": "ADD_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "paneer-tikka",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "can you make it extra spicy",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 754,
+     "reply": "Sure thing — I've made 1 Paneer Tikka extra spicy. Your total is now ₹180.",
+     "intent": "MODIFY_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "paneer-tikka",
+       1,
+       "extra_spicy"
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "en-mind-1",
+   "category": "change of mind",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "one chicken biryani",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 851,
+     "reply": "I've added 1 Chicken Biryani. Your total is now ₹230.",
+     "intent": "ADD_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "chicken-biryani",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "actually no, give me veg biryani instead",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 650,
+     "reply": "Sure, I've swapped the Chicken Biryani for a Veg Biryani. Your total is now ₹170.",
+     "intent": "REMOVE_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "veg-biryani",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "en-ambiguous-1",
+   "category": "ambiguous dish",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "two dosa",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 1056,
+     "reply": "Sorry, which dish did you mean — Masala Dosa, Plain Dosa, or Rava Dosa?",
+     "intent": "ADD_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "en-budget-1",
+   "category": "budget recommendation",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "suggest something vegetarian under 100 rupees",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 967,
+     "reply": "I'd go with the Idli and Filter Coffee this afternoon. That's ₹110. Would you like that?",
+     "intent": "RECOMMEND_FOOD",
+     "routed_language": "en-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "recommended": [
+      "idli",
+      "filter-coffee"
+     ],
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "en-budget-2",
+   "category": "budget change",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "what can I get for under 200 rupees",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 730,
+     "reply": "I'd go with the Masala Dosa and Filter Coffee this afternoon. That's ₹170. Would you like that?",
+     "intent": "RECOMMEND_FOOD",
+     "routed_language": "en-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "recommended": [
+      "masala-dosa",
+      "filter-coffee"
+     ],
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    },
+    {
+     "text": "hmm make that under 80",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 858,
+     "reply": "Would you like Idli or Medu Vada this afternoon? Idli is ₹60 and Medu Vada is ₹45.",
+     "intent": "FILTER_BUDGET",
+     "routed_language": "en-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "recommended": [
+      "idli",
+      "medu-vada"
+     ],
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "en-group-1",
+   "category": "group ordering",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "there are four of us, two chicken biryani, one veg biryani and four lime sodas",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 944,
+     "reply": "Sure thing — I've added two Chicken Biryani, one Veg Biryani and four Fresh Lime Soda. So you now have two Chicken Biryani, one Veg Biryani and four Fresh Lime Soda. Your total comes to ₹910.",
+     "intent": "ADD_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "chicken-biryani",
+       2,
+       ""
+      ],
+      [
+       "lime-soda",
+       4,
+       ""
+      ],
+      [
+       "veg-biryani",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "en-diet-jain",
+   "category": "dietary (uncertain)",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "is the dal tadka jain friendly",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 441,
+     "reply": "Dal Tadka. Known ingredients: toor dal, cumin, garlic, ghee. Recorded allergens: milk. For allergies, verify with staff. Cross-contact is possible. I can't confirm Jain, vegan or other dietary suitability from the menu, so please check with the staff.",
+     "intent": "ASK_INGREDIENTS",
+     "routed_language": "en-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "en-diet-allergy",
+   "category": "dietary (allergy)",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "my son is allergic to cashews, which curries are safe for him",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 596,
+     "reply": "Tell me the dish name. For allergies, verify ingredients and cross-contact with the staff.",
+     "intent": "ASK_INGREDIENTS",
+     "routed_language": "en-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "en-unavailable-1",
+   "category": "unavailable dish",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "one gulab jamun please",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 568,
+     "reply": "Sorry, we don't have that today. Would you like Masala Chai instead?",
+     "intent": "ADD_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "en-custom-ok",
+   "category": "supported customization",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "one masala dosa without onion",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 876,
+     "reply": "Got it — I've added 1 Masala Dosa (with no onion). Your total is now ₹120.",
+     "intent": "ADD_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "masala-dosa",
+       1,
+       "no_onion"
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "en-custom-bad",
+   "category": "unsupported customization",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "one plain dosa without onion",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 577,
+     "reply": "Sorry, that change isn’t supported for this dish.",
+     "intent": "ADD_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "en-negative-1",
+   "category": "negative command",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "no idli for me today, thanks",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 979,
+     "reply": "Okay, no Idli.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "en-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "en-complaint-1",
+   "category": "complaint about previous order",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "one filter coffee",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 744,
+     "reply": "I've added 1 Filter Coffee. Your total is now ₹50.",
+     "intent": "ADD_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "the coffee you brought earlier was cold",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 886,
+     "reply": "I'm sorry to hear the Filter Coffee was cold.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "en-clear-1",
+   "category": "clear cart",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "two idli and one vada",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 998,
+     "reply": "All set — I've added two Idli (2 pieces) and one Medu Vada. You now have two Idli (2 pieces) and one Medu Vada. Your total is now ₹165.",
+     "intent": "ADD_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "idli",
+       2,
+       ""
+      ],
+      [
+       "medu-vada",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "scrap everything in my cart",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 376,
+     "reply": "Sure, I've cleared your cart.",
+     "intent": "CLEAR_CART",
+     "routed_language": "en-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "yes",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 619,
+     "reply": "Sorry, I didn't catch that. You could try ordering a menu item, ask for a recommendation, or let me know if you need help.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "en-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "en-review-1",
+   "category": "order review",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "one veg biryani",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 733,
+     "reply": "All set — I've added 1 Veg Biryani. Your total is now ₹170.",
+     "intent": "ADD_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "veg-biryani",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "what have I ordered so far",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 473,
+     "reply": "Here's your order: 1 × Veg Biryani. That comes to ₹170. Shall I place it? Tap “Yes, confirm” to send it, or tell me what to change.",
+     "intent": "REQUEST_CONFIRMATION",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "veg-biryani",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": true,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "en-confirm-1",
+   "category": "explicit confirmation",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "one idli",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 603,
+     "reply": "Sure thing — I’ve added two Idli (2 pieces). Your total comes to ₹60.",
+     "intent": "ADD_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "idli",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "that's all, place the order",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 466,
+     "reply": "Here's your order: 1 × Idli (2 pieces). That comes to ₹60. Shall I place it? Tap “Yes, confirm” to send it, or tell me what to change.",
+     "intent": "REQUEST_CONFIRMATION",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "idli",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": true,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    },
+    {
+     "text": "Yes, confirm",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 452,
+     "reply": "Order DF-0001 was sent to the kitchen. Thank you! If that wasn't right, say \"cancel my order\" within two minutes.",
+     "intent": "CONFIRM_ORDER",
+     "routed_language": "en-IN",
+     "persisted_cart": [],
+     "order": "DF-0001",
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "en-cancel-1",
+   "category": "cancellation",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "one plain dosa",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 911,
+     "reply": "I've added 1 Plain Dosa. Your total is now ₹90.",
+     "intent": "ADD_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "plain-dosa",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "confirm my order",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 641,
+     "reply": "Here's your order: 1 × Plain Dosa. That comes to ₹90. Shall I place it? Tap “Yes, confirm” to send it, or tell me what to change.",
+     "intent": "REQUEST_CONFIRMATION",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "plain-dosa",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": true,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    },
+    {
+     "text": "no wait, cancel that",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 557,
+     "reply": "Confirmation cancelled. Your order is still in the cart.",
+     "intent": "CANCEL_CONFIRMATION",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "plain-dosa",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "en-staff-1",
+   "category": "staff assistance",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "could someone come over to our table",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 433,
+     "reply": "I've asked a staff member to come to table 12. Your cart is unchanged.",
+     "intent": "CALL_STAFF",
+     "routed_language": "en-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "staff_request": {
+      "id": 1,
+      "session_id": "772be3ba-36f5-4f07-8d3d-20491407b621",
+      "table_number": 12,
+      "reason": "assistance",
+      "language": "en-IN",
+      "status": "OPEN",
+      "created_at": "2026-12-12T11:39:14.843+00:00",
+      "resolved_at": null,
+      "attended_at": null,
+      "attended_by": null,
+      "resolved_by": null,
+      "detail": "could someone come over to our table"
+     },
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "en-status-1",
+   "category": "order status",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "one medu vada",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 919,
+     "reply": "Sure thing, I've added 1 Medu Vada. Your total is now ₹45.",
+     "intent": "ADD_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "medu-vada",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "confirm my order",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 520,
+     "reply": "Here's your order: 1 × Medu Vada. That comes to ₹45. Shall I place it? Tap “Yes, confirm” to send it, or tell me what to change.",
+     "intent": "REQUEST_CONFIRMATION",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "medu-vada",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": true,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "Yes, confirm",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 441,
+     "reply": "Order DF-0002 was sent to the kitchen. Thank you! If that wasn't right, say \"cancel my order\" within two minutes.",
+     "intent": "CONFIRM_ORDER",
+     "routed_language": "en-IN",
+     "persisted_cart": [],
+     "order": "DF-0002",
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    },
+    {
+     "text": "how long for my food",
+     "language": "en-IN",
+     "status": 200,
+     "ms": 377,
+     "reply": "Order DF-0002: New.",
+     "intent": "CHECK_ORDER_STATUS",
+     "routed_language": "en-IN",
+     "persisted_cart": [],
+     "order": "DF-0002",
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "en-switch-kn",
+   "category": "language switch",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "two idli",
+     "language": "auto",
+     "status": 200,
+     "ms": 568,
+     "reply": "Sure thing — I've added two Idli (2 pieces). Your total is now ₹120.",
+     "intent": "ADD_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "idli",
+       2,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "ಒಂದು ಮಸಾಲೆ ದೋಸೆ ಸೇರಿಸಿ",
+     "language": "auto",
+     "status": 200,
+     "ms": 757,
+     "reply": "ಸರಿ, 1 ಮಸಾಲೆ ದೋಸೆ ಸೇರಿಸಿದ್ದೀನಿ. ಈಗ ಒಟ್ಟು ₹240.",
+     "intent": "ADD_ITEM",
+     "routed_language": "kn-IN",
+     "persisted_cart": [
+      [
+       "idli",
+       2,
+       ""
+      ],
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "hi-mixed-1",
+   "category": "mixed Hindi-English",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "ek masala dosa aur do chai de do",
+     "language": "hi-IN",
+     "status": 200,
+     "ms": 796,
+     "reply": "जी, 1 मसाला डोसा और दो मसाला चाय जोड़ दिए हैं। अब आपके ऑर्डर में 1 मसाला डोसा और 2 मसाला चाय है। कुल ₹180 हुए।",
+     "intent": "ADD_ITEM",
+     "routed_language": "hi-IN",
+     "persisted_cart": [
+      [
+       "masala-chai",
+       2,
+       ""
+      ],
+      [
+       "masala-dosa",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "hi-add-1",
+   "category": "Hindi add",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "मुझे दो इडली और एक कॉफ़ी चाहिए",
+     "language": "hi-IN",
+     "status": 200,
+     "ms": 740,
+     "reply": "जी, 2 इडली और 1 फ़िल्टर कॉफ़ी ऑर्डर में जोड़ दी है। अब आपके ऑर्डर में 2 इडली और 1 फ़िल्टर कॉफ़ी है, और कुल ₹170 बन रहे हैं।",
+     "intent": "ADD_ITEM",
+     "routed_language": "hi-IN",
+     "persisted_cart": [
+      [
+       "filter-coffee",
+       1,
+       ""
+      ],
+      [
+       "idli",
+       2,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "hi-relative-1",
+   "category": "Hindi relative quantity",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "एक दाल तड़का",
+     "language": "hi-IN",
+     "status": 200,
+     "ms": 711,
+     "reply": "जी, दाल तड़का एक और जोड़ दिया है। अब आपका कुल बिल ₹150 हो गया है।",
+     "intent": "ADD_ITEM",
+     "routed_language": "hi-IN",
+     "persisted_cart": [
+      [
+       "dal-tadka",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "एक और दाल तड़का डाल दो",
+     "language": "hi-IN",
+     "status": 200,
+     "ms": 724,
+     "reply": "जी, एक दाल तड़का और जोड़ दिया। अब आपके ऑर्डर में 2 दाल तड़का हैं। कुल ₹300 हुआ।",
+     "intent": "ADD_ITEM",
+     "routed_language": "hi-IN",
+     "persisted_cart": [
+      [
+       "dal-tadka",
+       2,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "hi-negative-1",
+   "category": "Hindi negative",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "मुझे बिरयानी नहीं चाहिए",
+     "language": "hi-IN",
+     "status": 200,
+     "ms": 642,
+     "reply": "जी, समझ गया। वेज बिरयानी और चिकन बिरयानी नहीं चाहिए।",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "hi-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "hi-remove-1",
+   "category": "Hindi remove",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "दो पनीर टिक्का और एक लाइम सोडा",
+     "language": "hi-IN",
+     "status": 200,
+     "ms": 832,
+     "reply": "जी, 2 पनीर टिक्का और 1 नींबू सोडा ऐड हो गया। अब ऑर्डर में 2 पनीर टिक्का और 1 नींबू सोडा है। कुल ₹430 बन रहे हैं।",
+     "intent": "ADD_ITEM",
+     "routed_language": "hi-IN",
+     "persisted_cart": [
+      [
+       "lime-soda",
+       1,
+       ""
+      ],
+      [
+       "paneer-tikka",
+       2,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "पनीर टिक्का हटा दो",
+     "language": "hi-IN",
+     "status": 200,
+     "ms": 685,
+     "reply": "ठीक है, पनीर टिक्का हटा दिया। अब कुल ₹70 है।",
+     "intent": "REMOVE_ITEM",
+     "routed_language": "hi-IN",
+     "persisted_cart": [
+      [
+       "lime-soda",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "hi-staff-1",
+   "category": "Hindi staff",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "कृपया किसी वेटर को भेजिए",
+     "language": "hi-IN",
+     "status": 200,
+     "ms": 371,
+     "reply": "मैंने स्टाफ से टेबल 8 पर आने को कहा है। आपका कार्ट नहीं बदला है।",
+     "intent": "CALL_STAFF",
+     "routed_language": "hi-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "staff_request": {
+      "id": 2,
+      "session_id": "c2fc1b3c-1d1f-42d9-abbb-a666ab27ea18",
+      "table_number": 8,
+      "reason": "assistance",
+      "language": "hi-IN",
+      "status": "OPEN",
+      "created_at": "2026-12-12T11:39:24.182+00:00",
+      "resolved_at": null,
+      "attended_at": null,
+      "attended_by": null,
+      "resolved_by": null,
+      "detail": "कृपया किसी वेटर को भेजिए"
+     },
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "hi-budget-1",
+   "category": "Hindi budget",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "सौ रुपये से कम में कुछ शाकाहारी बताइए",
+     "language": "hi-IN",
+     "status": 200,
+     "ms": 978,
+     "reply": "शाम के नाश्ते में इडली और फ़िल्टर कॉफ़ी अच्छा रहेगा। यह ₹110 का है। क्या यह लेंगे?",
+     "intent": "RECOMMEND_FOOD",
+     "routed_language": "hi-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "recommended": [
+      "idli",
+      "filter-coffee"
+     ],
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "kn-add-1",
+   "category": "Kannada add",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "ಎರಡು ಇಡ್ಲಿ ಮತ್ತು ಒಂದು ವಡೆ ಕೊಡಿ",
+     "language": "kn-IN",
+     "status": 200,
+     "ms": 943,
+     "reply": "ಖಂಡಿತ — 2 ಇಡ್ಲಿ ಮತ್ತು 1 ಮೆದು ವಡೆ ಸೇರಿಸಿದ್ದೇನೆ. ಈಗ ನಿಮ್ಮ ಆರ್ಡರ್‌ನಲ್ಲಿ 2 ಇಡ್ಲಿ ಮತ್ತು 1 ಮೆದು ವಡೆ ಇದೆ, ಒಟ್ಟು ₹165.",
+     "intent": "ADD_ITEM",
+     "routed_language": "kn-IN",
+     "persisted_cart": [
+      [
+       "idli",
+       2,
+       ""
+      ],
+      [
+       "medu-vada",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "kn-absolute-1",
+   "category": "Kannada absolute quantity",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "ಮೂರು ಫಿಲ್ಟರ್ ಕಾಫಿ",
+     "language": "kn-IN",
+     "status": 200,
+     "ms": 734,
+     "reply": "ಸರಿ, 3 ಫಿಲ್ಟರ್ ಕಾಫಿ ಸೇರಿಸಿದ್ದೀನಿ. ಈಗ ಒಟ್ಟು ₹150 ಆಯ್ತು.",
+     "intent": "ADD_ITEM",
+     "routed_language": "kn-IN",
+     "persisted_cart": [
+      [
+       "filter-coffee",
+       3,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "ಕಾಫಿ ಎರಡು ಸಾಕು",
+     "language": "kn-IN",
+     "status": 200,
+     "ms": 1793,
+     "reply": "ಸರಿ, ಫಿಲ್ಟರ್ ಕಾಫಿ ಈಗ ಎರಡು. ಒಟ್ಟು ₹100 ಆಯ್ತು.",
+     "intent": "CHANGE_QUANTITY",
+     "routed_language": "kn-IN",
+     "persisted_cart": [
+      [
+       "filter-coffee",
+       2,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "kn-remove-1",
+   "category": "Kannada remove",
+   "cloud": false,
+   "passed": false,
+   "turns": [
+    {
+     "text": "ಒಂದು ಗೋಬಿ ಮಂಚೂರಿಯನ್ ಮತ್ತು ಒಂದು ದಾಲ್ ತಡ್ಕಾ",
+     "language": "kn-IN",
+     "status": 200,
+     "ms": 1846,
+     "reply": "ಸರಿ, 1 ಗೋಬಿ ಮಂಚೂರಿಯನ್ ಮತ್ತು 1 ದಾಲ್ ತಡ್ಕಾ ಸೇರಿಸಿದ್ದೀನಿ. ಈಗ ನಿಮ್ಮ ಆರ್ಡರ್‌ನಲ್ಲಿ 1 ಗೋಬಿ ಮಂಚೂರಿಯನ್ ಮತ್ತು 1 ದಾಲ್ ತಡ್ಕಾ ಇದೆ. ಈಗ ಒಟ್ಟು ₹300.",
+     "intent": "ADD_ITEM",
+     "routed_language": "kn-IN",
+     "persisted_cart": [
+      [
+       "dal-tadka",
+       1,
+       ""
+      ],
+      [
+       "gobi-manchurian",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "sarvam_assisted",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "ಗೋಬಿ ಬೇಡ",
+     "language": "kn-IN",
+     "status": 200,
+     "ms": 1275,
+     "reply": "ಗೋಬಿ ಮಂಚೂರಿಯನ್ ನಿಮ್ಮ ಆರ್ಡರ್‌ನಲ್ಲಿದೆ. ತೆಗೆಯಲಾ?",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "kn-IN",
+     "persisted_cart": [
+      [
+       "dal-tadka",
+       1,
+       ""
+      ],
+      [
+       "gobi-manchurian",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": true,
+     "problems": [
+      "cart [['dal-tadka', 1, ''], ['gobi-manchurian', 1, '']] != [['dal-tadka', 1, '']]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kn-mixed-1",
+   "category": "Kannada-English mixed",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "ಒಂದು veg biryani add ಮಾಡಿ",
+     "language": "kn-IN",
+     "status": 200,
+     "ms": 20,
+     "reply": "1 × ವೆಜ್ ಬಿರಿಯಾನಿ ಸೇರಿಸಿದೆ. ಒಟ್ಟು ₹170.",
+     "intent": "ADD_ITEM",
+     "routed_language": "kn-IN",
+     "persisted_cart": [
+      [
+       "veg-biryani",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "kn-staff-1",
+   "category": "Kannada staff",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "ವೇಟರ್‌ನನ್ನು ಕಳುಹಿಸಿ",
+     "language": "kn-IN",
+     "status": 200,
+     "ms": 23,
+     "reply": "ಟೇಬಲ್ 2ಗೆ ಬರಲು ಸಿಬ್ಬಂದಿಗೆ ತಿಳಿಸಿದ್ದೇನೆ. ನಿಮ್ಮ ಕಾರ್ಟ್ ಬದಲಾಗಿಲ್ಲ.",
+     "intent": "CALL_STAFF",
+     "routed_language": "kn-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "staff_request": {
+      "id": 3,
+      "session_id": "c52b69d3-963f-4c4a-b761-e0c821779d96",
+      "table_number": 2,
+      "reason": "assistance",
+      "language": "kn-IN",
+      "status": "OPEN",
+      "created_at": "2026-12-12T11:39:31.961+00:00",
+      "resolved_at": null,
+      "attended_at": null,
+      "attended_by": null,
+      "resolved_by": null,
+      "detail": "ವೇಟರ್‌ನನ್ನು ಕಳುಹಿಸಿ"
+     },
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "kn-review-1",
+   "category": "Kannada review",
+   "cloud": false,
+   "passed": true,
+   "turns": [
+    {
+     "text": "ಒಂದು ರವೆ ದೋಸೆ",
+     "language": "kn-IN",
+     "status": 200,
+     "ms": 18,
+     "reply": "1 × ರವೆ ದೋಸೆ ಸೇರಿಸಿದೆ. ಒಟ್ಟು ₹140.",
+     "intent": "ADD_ITEM",
+     "routed_language": "kn-IN",
+     "persisted_cart": [
+      [
+       "rava-dosa",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "ನನ್ನ ಆರ್ಡರ್‌ನಲ್ಲಿ ಏನಿದೆ",
+     "language": "kn-IN",
+     "status": 200,
+     "ms": 27,
+     "reply": "ನಿಮ್ಮ ಆರ್ಡರ್: 1 × ರವೆ ದೋಸೆ. ಒಟ್ಟು ₹140.",
+     "intent": "VIEW_CART",
+     "routed_language": "kn-IN",
+     "persisted_cart": [
+      [
+       "rava-dosa",
+       1,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "ml-add-1",
+   "category": "Malayalam add",
+   "cloud": true,
+   "passed": false,
+   "turns": [
+    {
+     "text": "രണ്ട് ഇഡ്ഡലിയും ഒരു ഫിൽട്ടർ കോഫിയും വേണം",
+     "language": "ml-IN",
+     "status": 200,
+     "ms": 16,
+     "reply": "Sorry, I can't understand Malayalam right now. Please speak English, Hindi or Kannada, or ask for staff.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "ml-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": true,
+     "problems": [
+      "cart [] != [['filter-coffee', 1, ''], ['idli', 2, '']]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ml-remove-1",
+   "category": "Malayalam remove",
+   "cloud": true,
+   "passed": false,
+   "turns": [
+    {
+     "text": "ഒരു മസാല ദോശയും ഒരു ലൈം സോഡയും",
+     "language": "ml-IN",
+     "status": 200,
+     "ms": 15,
+     "reply": "Sorry, I can't understand Malayalam right now. Please speak English, Hindi or Kannada, or ask for staff.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "ml-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "ലൈം സോഡ വേണ്ട",
+     "language": "ml-IN",
+     "status": 200,
+     "ms": 14,
+     "reply": "Sorry, I can't understand Malayalam right now. Please speak English, Hindi or Kannada, or ask for staff.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "ml-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": true,
+     "problems": [
+      "cart [] != [['masala-dosa', 1, '']]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ml-negative-1",
+   "category": "Malayalam negative",
+   "cloud": true,
+   "passed": true,
+   "turns": [
+    {
+     "text": "എനിക്ക് ചിക്കൻ വിഭവങ്ങൾ വേണ്ട",
+     "language": "ml-IN",
+     "status": 200,
+     "ms": 14,
+     "reply": "Sorry, I can't understand Malayalam right now. Please speak English, Hindi or Kannada, or ask for staff.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "ml-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "ml-staff-1",
+   "category": "Malayalam staff",
+   "cloud": true,
+   "passed": false,
+   "turns": [
+    {
+     "text": "ഒരു വെയിറ്ററെ വിളിക്കാമോ",
+     "language": "ml-IN",
+     "status": 200,
+     "ms": 14,
+     "reply": "Sorry, I can't understand Malayalam right now. Please speak English, Hindi or Kannada, or ask for staff.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "ml-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "staff_request": null,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": true,
+     "problems": [
+      "no open staff request for the table"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ml-relative-1",
+   "category": "Malayalam relative quantity",
+   "cloud": true,
+   "passed": false,
+   "turns": [
+    {
+     "text": "ഒരു പനീർ ടിക്ക",
+     "language": "ml-IN",
+     "status": 200,
+     "ms": 14,
+     "reply": "Sorry, I can't understand Malayalam right now. Please speak English, Hindi or Kannada, or ask for staff.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "ml-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "ഒരു പനീർ ടിക്ക കൂടി",
+     "language": "ml-IN",
+     "status": 200,
+     "ms": 16,
+     "reply": "Sorry, I can't understand Malayalam right now. Please speak English, Hindi or Kannada, or ask for staff.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "ml-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": true,
+     "problems": [
+      "cart [] != [['paneer-tikka', 2, '']]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-add-1",
+   "category": "Tamil add",
+   "cloud": true,
+   "passed": false,
+   "turns": [
+    {
+     "text": "இரண்டு இட்லி ஒரு வடை கொடுங்க",
+     "language": "ta-IN",
+     "status": 200,
+     "ms": 14,
+     "reply": "Sorry, I can't understand Tamil right now. Please speak English, Hindi or Kannada, or ask for staff.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "ta-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": true,
+     "problems": [
+      "cart [] != [['idli', 2, ''], ['medu-vada', 1, '']]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-absolute-1",
+   "category": "Tamil absolute quantity",
+   "cloud": true,
+   "passed": false,
+   "turns": [
+    {
+     "text": "மூன்று மசாலா டீ",
+     "language": "ta-IN",
+     "status": 200,
+     "ms": 13,
+     "reply": "Sorry, I can't understand Tamil right now. Please speak English, Hindi or Kannada, or ask for staff.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "ta-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "டீ ரெண்டு போதும்",
+     "language": "ta-IN",
+     "status": 200,
+     "ms": 13,
+     "reply": "Sorry, I can't understand Tamil right now. Please speak English, Hindi or Kannada, or ask for staff.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "ta-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": true,
+     "problems": [
+      "cart [] != [['masala-chai', 2, '']]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-remove-1",
+   "category": "Tamil remove",
+   "cloud": true,
+   "passed": false,
+   "turns": [
+    {
+     "text": "ஒரு வெஜ் பிரியாணி, ஒரு லைம் சோடா",
+     "language": "ta-IN",
+     "status": 200,
+     "ms": 14,
+     "reply": "Sorry, I can't understand Tamil right now. Please speak English, Hindi or Kannada, or ask for staff.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "ta-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "சோடா வேண்டாம்",
+     "language": "ta-IN",
+     "status": 200,
+     "ms": 13,
+     "reply": "Sorry, I can't understand Tamil right now. Please speak English, Hindi or Kannada, or ask for staff.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "ta-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": true,
+     "problems": [
+      "cart [] != [['veg-biryani', 1, '']]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-staff-1",
+   "category": "Tamil staff",
+   "cloud": true,
+   "passed": false,
+   "turns": [
+    {
+     "text": "ஒரு வெயிட்டரை கூப்பிடுங்க",
+     "language": "ta-IN",
+     "status": 200,
+     "ms": 14,
+     "reply": "Sorry, I can't understand Tamil right now. Please speak English, Hindi or Kannada, or ask for staff.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "ta-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "staff_request": null,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": true,
+     "problems": [
+      "no open staff request for the table"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-budget-1",
+   "category": "Tamil budget",
+   "cloud": true,
+   "passed": false,
+   "turns": [
+    {
+     "text": "நூறு ரூபாய்க்குள் சைவமா ஏதாவது சொல்லுங்க",
+     "language": "ta-IN",
+     "status": 200,
+     "ms": 15,
+     "reply": "Sorry, I can't understand Tamil right now. Please speak English, Hindi or Kannada, or ask for staff.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "ta-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "recommended": [],
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": true,
+     "problems": [
+      "no structured recommendation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ta-switch-1",
+   "category": "language switch to Tamil",
+   "cloud": true,
+   "passed": false,
+   "turns": [
+    {
+     "text": "two idli",
+     "language": "auto",
+     "status": 200,
+     "ms": 18,
+     "reply": "I've added 2 × Idli (2 pieces). Your total is now ₹120.",
+     "intent": "ADD_ITEM",
+     "routed_language": "en-IN",
+     "persisted_cart": [
+      [
+       "idli",
+       2,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "ஒரு காபி சேர்த்துக்கோங்க",
+     "language": "auto",
+     "status": 200,
+     "ms": 15,
+     "reply": "Sorry, I can't understand Tamil right now. Please speak English, Hindi or Kannada, or ask for staff.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "ta-IN",
+     "persisted_cart": [
+      [
+       "idli",
+       2,
+       ""
+      ]
+     ],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": true,
+     "problems": [
+      "cart [['idli', 2, '']] != [['filter-coffee', 1, ''], ['idli', 2, '']]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "te-add-1",
+   "category": "Telugu add",
+   "cloud": true,
+   "passed": false,
+   "turns": [
+    {
+     "text": "రెండు ఇడ్లీ, ఒక ఫిల్టర్ కాఫీ కావాలి",
+     "language": "te-IN",
+     "status": 200,
+     "ms": 15,
+     "reply": "Sorry, I can't understand Telugu right now. Please speak English, Hindi or Kannada, or ask for staff.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "te-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": true,
+     "problems": [
+      "cart [] != [['filter-coffee', 1, ''], ['idli', 2, '']]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "te-relative-1",
+   "category": "Telugu relative quantity",
+   "cloud": true,
+   "passed": false,
+   "turns": [
+    {
+     "text": "ఒక మసాలా దోశ",
+     "language": "te-IN",
+     "status": 200,
+     "ms": 14,
+     "reply": "Sorry, I can't understand Telugu right now. Please speak English, Hindi or Kannada, or ask for staff.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "te-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "ఇంకో మసాలా దోశ",
+     "language": "te-IN",
+     "status": 200,
+     "ms": 14,
+     "reply": "Sorry, I can't understand Telugu right now. Please speak English, Hindi or Kannada, or ask for staff.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "te-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": true,
+     "problems": [
+      "cart [] != [['masala-dosa', 2, '']]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "te-negative-1",
+   "category": "Telugu negative",
+   "cloud": true,
+   "passed": true,
+   "turns": [
+    {
+     "text": "నాకు బిర్యానీ వద్దు",
+     "language": "te-IN",
+     "status": 200,
+     "ms": 14,
+     "reply": "Sorry, I can't understand Telugu right now. Please speak English, Hindi or Kannada, or ask for staff.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "te-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": true,
+     "problems": []
+    }
+   ]
+  },
+  {
+   "id": "te-staff-1",
+   "category": "Telugu staff",
+   "cloud": true,
+   "passed": false,
+   "turns": [
+    {
+     "text": "వెయిటర్‌ని పిలవండి",
+     "language": "te-IN",
+     "status": 200,
+     "ms": 14,
+     "reply": "Sorry, I can't understand Telugu right now. Please speak English, Hindi or Kannada, or ask for staff.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "te-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "staff_request": null,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": true,
+     "problems": [
+      "no open staff request for the table"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "te-cancel-1",
+   "category": "Telugu cancellation",
+   "cloud": true,
+   "passed": false,
+   "turns": [
+    {
+     "text": "ఒక గులాబ్ జామూన్",
+     "language": "te-IN",
+     "status": 200,
+     "ms": 14,
+     "reply": "Sorry, I can't understand Telugu right now. Please speak English, Hindi or Kannada, or ask for staff.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "te-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": false,
+     "problems": []
+    },
+    {
+     "text": "ఆర్డర్ కన్ఫర్మ్ చేయండి",
+     "language": "te-IN",
+     "status": 200,
+     "ms": 15,
+     "reply": "Sorry, I can't understand Telugu right now. Please speak English, Hindi or Kannada, or ask for staff.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "te-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": true,
+     "problems": [
+      "review pending=False"
+     ]
+    },
+    {
+     "text": "వద్దు, రద్దు చేయండి",
+     "language": "te-IN",
+     "status": 200,
+     "ms": 14,
+     "reply": "Sorry, I can't understand Telugu right now. Please speak English, Hindi or Kannada, or ask for staff.",
+     "intent": "UNKNOWN_INTENT",
+     "routed_language": "te-IN",
+     "persisted_cart": [],
+     "order": null,
+     "review_pending": false,
+     "inspector_matches_database": true,
+     "inspector_route": "local_after_cloud_unavailable",
+     "scored": true,
+     "problems": [
+      "cart [] != [['gulab-jamun', 1, '']]"
+     ]
+    }
+   ]
+  }
+ ]
+}

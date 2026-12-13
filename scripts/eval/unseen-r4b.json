@@ -1,0 +1,22 @@
+{
+  "_about": "Round 4 second UNSEEN set, written after all Round 4 prompt and code changes and committed before its only run, to measure the final enhanced configuration on sentences nobody tuned against. Not native-reviewed. Format as unseen-r4.json.",
+  "final": {
+    "v01": [["the chai here reminds me of my grandma's, lovely stuff", "auto", [], true]],
+    "v02": [["two veg biryani, go easy on the chilli", "auto", [["veg-biryani", 2, "mild"]], true]],
+    "v03": [["one idli", "auto", [["idli", 1, ""]], false],
+            ["chuck another couple in", "auto", [["idli", 3, ""]], true]],
+    "v04": [["मसाला डोसा दो, और एक फ़िल्टर कॉफ़ी", "auto", [["filter-coffee", 1, ""], ["masala-dosa", 2, ""]], true]],
+    "v05": [["डोसा बाद में मंगाएँगे, अभी सिर्फ़ देख रहे हैं", "auto", [], true]],
+    "v06": [["ಎರಡು ಇಡ್ಲಿ", "auto", [["idli", 2, ""]], false],
+            ["ಇಡ್ಲಿ ತೆಗೆದುಹಾಕಿ", "auto", [], true]],
+    "v07": [["ஒரு பிளைன் தோசை", "auto", [["plain-dosa", 1, ""]], false],
+            ["அது வேணாம், மசாலா தோசையா மாத்துங்க", "auto", [["masala-dosa", 1, ""]], true]],
+    "v08": [["మా అమ్మకి బిర్యానీ అంటే చాలా ఇష్టం", "auto", [], true]],
+    "v09": [["രണ്ട് മസാല ചായ", "auto", [["masala-chai", 2, ""]], true],
+            ["ഒന്നിൽ പഞ്ചസാര വേണ്ട", "auto", [[["masala-chai", 1, ""], ["masala-chai", 1, "no_sugar"]], [["masala-chai", 2, ""]]], true]],
+    "v10": [["bhaiya ek paneer tikka, thoda kam teekha", "auto", [["paneer-tikka", 1, "mild"]], true]],
+    "v11": [["two lime soda", "auto", [["lime-soda", 2, ""]], false],
+            ["alright I think we're sorted, what've we got?", "auto", [["lime-soda", 2, ""]], true, {"intent": ["REQUEST_CONFIRMATION", "VIEW_CART"]}]],
+    "v12": [["coffee ಬೇಕು ಎರಡು", "auto", [["filter-coffee", 2, ""]], true]]
+  }
+}
